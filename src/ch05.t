@@ -61,9 +61,9 @@ as the
 and
 .CW me
 as the Pascal).
-The
+This book does not describe the
 .CW me
-package is not described in this book.
+package.
 .PP
 In addition, there are specialized packages\(em\c
 .CW mv ,
@@ -100,10 +100,10 @@ arrangement between a macro package and
 Macros are application programs of sorts.
 They organize the types of functions
 that you need to be able to do.
-The actual work is accomplished by
+But
 .CW nroff /\c
 .CW troff
-requests.
+requests do the actual work.
 .PP
 In other words,
 .CW nroff
@@ -195,7 +195,7 @@ no matter how scrambled the output looks.
 Sometimes, the problems do get corrected within a page or two;
 other times the problem continues, making the remaining pages worthless.
 Usually, this is because the formatter had a problem
-executing the codes as they were entered in the input file.
+executing the macros or requests in the input file.
 Most of the time, mismatched macro pairs cause input errors.
 .PP
 Because
@@ -270,7 +270,7 @@ In the case of
 and
 .CW FM ,
 they do not take effect until the
-next page unless they are specified at
+next page unless you specify them at
 the very beginning of the file.\**
 .FS
 These \(lqreset\(rq macros (those that call the internal macro
@@ -291,21 +291,21 @@ and
 .CW .TE .
 In the original version,
 the very first reset macro calls a special initialization macro called
-.CW \&.BG
+.CW \&.BG ,
 .ix [.BG] macro ([ms]) %key BG macro (ms)
 .ix [ms] macros, [.BG] macro %key ms macros, BG macro
-that is used only once, on the first page.
+used only once, on the first page.
 This macro prints the cover sheet, if any
 (see \(lqCover Sheet Macros\(rq later
 in this chapter), as well as performing some special first-page
 initialization.
 .CW Groff
-Uses the first call of a paragraph
+uses the first call of a paragraph
 or cover page macro
 to begin initialization.
 Thus, you should always start a
 .CW "groff -ms"
-document with either a cover or a call to
+document with either a cover macro or a call to
 .CW \&.LP .
 .FE
 .
@@ -348,7 +348,7 @@ The
 .ix %begin [.PP] macro ([ms]) %key PP macro ms
 .ix %begin [ms] macros, [.PP] macro %key ms macros, PP macro
 macro produces a paragraph with a temporary indent for the first line.
-This paragraph type is commonly used in
+This paragraph type is common in
 published books and magazines, as
 well as in typewritten correspondence.
 .PP
@@ -547,16 +547,15 @@ In the next couple of days, I'll be putting together a ...
 The
 .CW .QP
 macro produces a paragraph indented on both sides.
-Use the pair of macros
+To mark a quoted section longer than one paragraph,
+use the pair of macros
 .CW .QS
 .ix [.QS] macro ([ms]) %key QS macro ms
 .ix [ms] macros, [.QS] macro %key ms macros, QS macro
 and
-.CW .QE
+.CW .QE .
 .ix [.QE] macro ([ms]) %key QE macro ms
 .ix [ms] macros, [.QE] macro %key ms macros, QE macro
-to mark a section longer than one paragraph
-that is quoted.
 This is useful in reports and proposals
 that quote at length from another source.
 .Ps
@@ -773,7 +772,7 @@ Block
 \&.RE
 .Pe
 .LP
-The labels on the second level are aligned with the
+The labels on the second level line up with the
 indented left margin of paragraphs on the first level.
 .sp .7v
 .SS
@@ -797,9 +796,10 @@ font     is the two-character abbreviation or full name  of
 One thing you need to watch out for in using the original
 .CW \&.IP
 macro is not to include space in the label argument.
-Because of the way the macro is coded, the space may be
-expanded when the finished line is adjusted.
-The first line is not aligned with the rest.
+Because of the way the macro is coded,
+it can expand the space
+while adjusting the finished line.
+Thus, the first line may not line up with the rest.
 For example:
 .Ps
 \&.IP "font name" 10
@@ -883,8 +883,8 @@ User-oriented documentation recognizes three things:
 .SE
 .sp .8v
 .LP
-The number is indented three ens and the text is indented
-five more ens.
+This indents the number three ens,
+and indents the text five more ens.
 (Note: If you are using
 .CW nroff ,
 you don't need to specify units on the indents.
@@ -1077,12 +1077,13 @@ these macros require you to code your input file
 using short lines that do not resemble the resulting
 filled output text.
 .PP
-This style, which clearly divorces the form of the input
-from the form of the output, is recommended by many
+Many
 .CW nroff
 and
 .CW troff
-users.
+users recommend this style,
+which clearly divorces the form of the input
+from the form of the output.
 They recommend that you use macros like these,
 rather than inline codes,
 and to begin each sentence or clause
@@ -1273,7 +1274,7 @@ systems.
 .Pe
 .page 117
 .LP
-The following line is produced:
+This produces the following line:
 .sp .7v
 .SS
 .Ps
@@ -1315,8 +1316,8 @@ and
 macros increase and decrease the point size relative to 12 points.
 The
 .CW .NL
-macro is not used until the end
-because it changes the point size back to 10.
+macro at the end
+changes the point size back to 10.
 .Ps
 \&.ps 12
 \&.LG
@@ -1344,11 +1345,16 @@ It produces the following line:
 .sp .8v
 .LP
 A change in point size affects how much
-vertical space is needed for the larger or smaller characters.
+vertical space you need for the larger or smaller characters.
 Vertical spacing is usually 2 points larger than the point size
 (10 on 12).
-Use the vertical spacing request
+Use the vertical spacing request (\c
+.CW \&.vs )
 to temporarily change the vertical spacing, if necessary.
+The next paragraph or section macro
+resets the vertical spacing to the default defined in the
+.CW VS
+number register.
 .ix %end [.LG] macro ([ms]) %key LG macro ms
 .ix %end [ms] macros, [.LG] macro %key ms macros, LG macro
 .ix %end [.NL] macro ([ms]) %key NL macro ms
@@ -1370,7 +1376,7 @@ In
 .CW ms
 and
 .CW mm ,
-such document elements are referred to generically as
+such document elements are generically referred to as
 .I displays .
 .PP
 The macros
@@ -1399,9 +1405,9 @@ and
 (\c
 .CW Groff
 extension)
-are used to handle displays in
+handle displays in
 .CW ms .
-The display macros can be relied upon to provide
+The display macros provide
 .RS
 .Ls B
 .Li
@@ -1467,9 +1473,9 @@ form uses keeps to keep the display on one page, and the
 .CW \&.ID
 form allows the display to break across pages.
 .PP
-The
+Use the
 .CW L
-argument can be used for formatting an address block in a letter:
+argument to format an address block in a letter:
 .Ps
 \&.DS L
 Mr. John Fust
@@ -1481,19 +1487,19 @@ Waltham, Massachusetts 02154
 .LP
 The display macro prevents these lines from being filled;
 it \(lqprotects\(rq
-the carriage returns as they were entered in the file.
+the carriage returns entered in the file.
 .PP
-A display can be centered in two ways:
-either each individual line in the display is centered (\c
+You can center a display in two ways:
+center each individual line in the display (\c
 .CW C ),
-or the entire display is centered as a block (\c
+or center the entire display as a block (\c
 .CW B ),
 based on the longest line of the display.
 .PP
 The use of tabs often presents a problem outside of displays.
-Material that has been entered with tabs in the input file should be
-formatted in no-fill mode, the default setting of the display macros.
-The following table was designed using tabs to provide the spacing.
+Format material with tabs in the input file
+in no-fill mode, the default setting of the display macros.
+The following table uses tabs to provide the spacing.
 .page 119
 .Ps
 \&.DS L
@@ -1514,9 +1520,10 @@ If this material had not been processed inside a display,
 the columns would be improperly aligned.
 .
 .Bh "Static and Floating Displays"
-.\" xxx this whole section is about to get nuked
-.\" if I don't get a good reason why it's different
-.\" from both groff and OG M.E. Lesk's docs.
+.\" Neither groff nor OG M.E. Lesk's docs
+.\" define LD/ID/BD/CD as floating kept,
+.\" but rather turn off keep. I've
+.\" rewritten this section accordingly. --LK 20261116
 .LP
 One of the basic functions of a display
 is to make sure the displayed
@@ -1526,116 +1533,60 @@ distance to the bottom of the page,
 the formatter does a page break
 (assuming you used
 .CW \&.DS
-instead of one of the \[CW]xD\fP macros.
+instead of one of the \f[CR]xD\fP macros)
+before printing the display.
 .PP
 If the display is large,
 causing a page break can leave a large block of
 white space at the bottom of the page.
 To avoid this problem,
 .CW ms
-provides a set of macros for
-.I "floating displays" ,
-.ix displays, floating ([ms]) %key displays, floating ms
+provides a set of macros that turn off keep,
 as well as macros for the
 .I "static displays"
 .ix displays, static ([ms]) %key displays, static ms
 we've already discussed.
-If a floating display doesn't fit on the page,
-the formatter doesn't force a page break.
-Instead, it holds the collected text in reserve
-while it fills up
-the remainder of the page with the text following the display.
-It prints the display at the top of the next page,
-then continues where it left off.
+If a non-kept display doesn't fit on the page,
+the formatter allows the display to break across pages.
+You might need to use a non-kept display
+for displays that run longer than a page.
 .PP
 We have already used
 .CW .DS
 and
 .CW .DE
 to mark the beginning and end of a static display.
-To specify a floating display, the closing mark is the same but the
-beginning is marked by a different macro:
+To specify a non-kept display, the closing mark is the same but
+a different macro marks the beginning:
 .RS
 .TS
 tab(#);
-lf(CW) l l .
-\&.ID##Same as \f(CW.DS I\fP (indented) but floating
-\&.LD##Same as \f(CW.DS L\fP (left justified) but floating
-\&.CD##Same as \f(CW.DS C\fP (center each line) but floating
-\&.BD##Same as \f(CW.DS B\fP (center display) but floating
+lb lb lb
+l lf(CW) lf(CW) .
+Display type#Kept#Not kept
+_
+Indented#\&.DS I#\&.ID
+Left justified#\&.DS L#\&.LD
+Center each line#\&.DS C#\&.CD
+Block center#\&.DS B#\&.BD
 .TE
 .RE
+.LP
+If there is enough room on the page to fit a static display,
+the formatter would place it there,
+and following lines would follow the display,
+until reaching the end of the page.
+Otherwise, the formatter forces a page break
+and prints the display at the beginning of the next page.
+A non-kept display would run to the end of the page,
+then the formatter prints the remainder on the next page.
 .PP
-In the following example of an input file,
-numbers are used instead of actual lines of text
-to make the placement of the display more obvious:
-.Ps
-1
-2
-3
-4
-5
-\&.LD
-.I "Long Display"
-\&.DE
-6
-.page 120
-7
-8
-9
-10
-.Pe
-.LP
-The following two formatted pages might be produced,
-assuming that there
-are a sufficient number of lines to cause a page break:
-.LP
-.ne 15
-.X1
-.ce
-- 1 -
-
-1
-2
-3
-4
-5
-6
-7
-
-.X2
-.X3
-.ce
-- 2 -
-
-\fILong Display\fP
-
-8
-9
-10
-
-
-
-.X4
-.LP
-If there had been room on page 1 to fit the display,
-it would have been placed there,
-and lines 6 and 7 would have followed the display,
-as they did in the input file.
-.PP
-If a static display had been specified in the previous example,
-the display would be placed in the same position
-on the second page, and lines 6 and 7 would have followed it,
-leaving extra space at the bottom of page 1.
+Static displays, especially longer ones,
+can leave a great deal of blank space at the bottom of a page.
+To avoid this, use a
+.I "floating display" .
 A floating display attempts to make the
 best use of the available space on a page.
-.PP
-The formatter maintains a queue to hold
-floating displays that it has not yet output.
-When the top of a page is encountered,
-the next display in the queue is output.
-The queue is emptied in the order
-in which it was filled (first in, first out).
 .PP
 The macros called by the display macros to
 control output of a block of text are available for other uses.
@@ -1652,9 +1603,28 @@ keep a block together and output it on the next available page.
 The pair
 .CW .KF /\c
 .CW .KE
+.ix [ms] macros, [.KF] macro %key ms macros, KF macro
+.ix [.KF] macro ([ms]) %key KF macro ms
 specify a floating keep;
 the block saved by the keep can float and lines
 of text following the block may appear before it in the text.
+.PP
+The formatter holds a floating display
+until the next page,
+while the formatter collects text following the display
+to print on the current page.
+To create a floating display,
+wrap any of the non-kept display pairs in
+.CW \&.KF /\c
+.CW \&.KE
+macros:
+.Ps
+\&.KF
+\&.BD
+[floating display]
+\&.DE
+\&.KE
+.Pe
 .ix %end [ms] macros, displays %key ms macros, displays
 .ix %end [.DE] macro ([ms]) %key DE macro ms
 .ix %end [.DS] macro ([ms]) %key DS macro ms
@@ -1694,9 +1664,9 @@ macro is:
 You can supply a numerical value indicating the
 .I level
 of the heading.
-If no value is provided for
-.I level ,
-then a top-level heading is assumed.
+Omitting the value for
+.I level
+prints a top-level heading.
 The
 .I "heading text"
 begins on the line following the macro
@@ -1732,20 +1702,20 @@ it increments the heading number to 2,
 and after that, to 3.
 .PP
 You can add levels by specifying a numeric argument.
-A second-level heading is indicated by 2:
+A value of 2 indicates a second-level heading:
 .Ps
 \&.NH 2
 Introduction to Calligraphy
 \&.LP
 .Pe
 .LP
-The first second-level heading number is printed:
+This prints the first second-level heading number:
 .Ps
 1.1  Introduction to Calligraphy
 .Pe
 .LP
-When another heading is specified at the same level,
-the heading number is automatically incremented.
+When you specify another heading at the same level,
+this automatically increments the heading number.
 If the next heading is at the second level:
 .Ps
 \&.NH 2
@@ -1767,7 +1737,7 @@ Each time you go to a new level,
 the formatter appends .1 to the number representing the existing level,
 and increments that number for each call at the same level.
 When you back out of a level
-(for instance, when you go from level 5\** to level 4)
+(for instance, when you go from level 5\** to level 4),
 .FS
 If you have more than four levels of headings
 in your document,
@@ -1786,7 +1756,8 @@ Introduction to Calligraphy
 \&.LP
 .Pe
 .LP
-Unnumbered headings and numbered headings can be intermixed
+You can intermix
+unnumbered headings and numbered headings
 without affecting the numbering scheme:
 .page 122
 .sp .7v
@@ -1801,6 +1772,16 @@ Introduction to Calligraphy
 .sp
 .SE
 .sp .8v
+.LP
+.CW Groff
+extends the
+.CW \&.SH
+macro by supporting an optional
+.I depth
+argument.
+This prints the unnumbered heading
+in the type size of the heading level specified by
+.I depth .
 .PP
 Headings are visible keys to your document's structure.
 Their appearance can contribute significantly
@@ -1814,8 +1795,28 @@ and other techniques
 (this book provides one example).
 Using
 .CW nroff ,
-You can at least use bolding and rules
+you can at least use bolding and rules
 to distinguish headings from body text.
+Using
+.CW groff ,
+you can use the number register
+.CW GROWPS
+to set the heading level
+printed in the same point size as body text.
+The
+.CW PSINCR
+number register is the size increment
+for higher-level headings.
+For example, if you set these registers:
+.Ps
+.nr GROWPS 4
+.nr PSINCR 2p
+.Pe
+The formatter prints level 4 headings at 10 points
+(assuming you use the default size),
+level\~3 headings at 12\~points,
+leve1\~2 headings at 14\~points, and
+level\~1 headings at 16\~points.
 .ix %end [.NH] macro ([ms]) %key NH macro ms
 .ix %end [ms] macros, [.NH] macro %key ms macros, NH macro
 .ix %end [.SH] macro ([ms]) %key SH macro ms
@@ -1868,12 +1869,12 @@ customize them heavily for other institutions.
 We prefer to ignore them.
 .CW Groff
 supports only the
-.CW \&.TP
+.CW \&.RP
 document type.
 .PP
 In general, what these document type macros control is
 the appearance of the document's cover sheet.
-The content of that cover sheet is specified
+Specify the content of that cover sheet
 using the following macros:
 .RS
 .TS
@@ -1903,7 +1904,6 @@ aren't from Bell Laboratories.
 .PP
 Each macro takes its data from the following line(s)
 rather than from an argument.
-They are typically used together.
 For example:
 .Ps
 \&.TL
@@ -1917,7 +1917,8 @@ Tim O'Reilly
 O'Reilly & Associates, Inc.
 \&.AB
 This book provides a comprehensive introduction to the major
-UNIX text-processing tools.  It includes a discussion of
+UNIX text-processing tools.
+It includes a discussion of
 vi, ex, nroff, and troff, as
 well as many other text-processing programs.
 \&.AE
@@ -1981,9 +1982,9 @@ up to nine times.
 .ix %end [.TL] macro ([ms]) %key TL macro ms
 .ix %end [ms] macros, [.TL] macro %key ms macros, [.TL] macro
 .PP
-The cover sheet isn't actually printed until
-the formatter encounters a reset
-(such as that caused by any of the paragraph or heading macros),
+The formatter does not print the cover sheet until
+it encounters a reset
+(such as that caused by any of the paragraph or heading macros);
 so if you want to print only a cover page,
 conclude it with a paragraph macro even if
 there is no following text.
@@ -2134,8 +2135,8 @@ use an
 feature called
 .I environments
 .pdfhref L -D Chapter14 -P "(see " -A ), -- Chapter 14
-so that parameters like line length or font that are set
-inside a footnote are saved independently of the body text.
+that save parameters like line length or font that are set
+inside a footnote independently of the body text.
 So, for example, if you issued the requests:
 .Ps
 \&.FS
@@ -2153,8 +2154,9 @@ the text within the footnote would be printed in boldface,
 with a 5-en indent, and the line length would be shortened by 5 ens.
 The text following the footnote would be
 unaffected by those formatting requests.
-However, the next time a footnote was called,
-that special formatting would again be in effect.
+However,
+that special formatting again takes effect
+in following footnotes.
 .sp .7v
 .SS
 .Ps
@@ -2202,16 +2204,19 @@ but switching back to a single column forces a page break.
 (You'll understand the reason for this when we return to two-column
 processing in Chapter 16).
 .PP
-The default column width for two-column processing is
-7/15th of the line length.
-It is stored in the register
+The
 .CW CW
-.I "column width" ). (
-The gutter between the columns is
-.page 126
-1/15th of the line length, and is stored in the register
+.I "column width" ) (
+number register stores the column width for two-column processing.
+The default is
+7/15th of the line length.
+The
 .CW GW
-.I "gutter width" ). (
+.I "gutter width" ) (
+number register stores the gutter width between columns.
+The default is
+.page 126
+1/15th of the line length.
 By changing the values in these registers,
 you can change the column and gutter width.
 .PP
@@ -2233,19 +2238,24 @@ For example, if the line length is 7 inches, the request:
 would create three columns 2 inches wide, with a gutter of .3 inches
 between the columns.
 .PP
-Again,
+Again, use
 .CW .1C
-can be used to return to single-column mode.
+to return to single-column mode.
 In some versions of
 .CW ms ,
-the
+you can use the
 .CW .RC
-macro can be used to break columns.
+macro to break columns.
 If you are in the left column,
 following text goes to the top of the next column.
 If you are in the right column,
 .CW .RC
 starts a new page.
+If your installation does not support
+.CW \&.RC ,
+you can break columns by spacing past the end of the page
+(no-spacing mode is in effect for column and page breaks,
+so the formatter discards extra spacing).
 .ix %end [.1C] macro ([ms]) %key 1C macro ms
 .ix %end [.2C] macro ([ms]) %key 2C macro ms
 .ix %end [.MC] macro ([ms]) %key MC macro ms
@@ -2345,7 +2355,9 @@ This problem actually can occur on any page,
 but most often on the first page.
 .FE
 .PP
-First, headers are not printed on the first page,
+First,
+.CW ms
+does not print headers on the first page,
 nor is it apparent how to get
 them printed there if you want them.
 The trick is to invoke the internal
@@ -2364,6 +2376,7 @@ support the
 .CW \&.P1 (\c
 .I "Page 1" )
 macro to do the same thing.
+Either macro has to begin the file.
 .PP
 Second, it is not evident how to space down
 from the top if you want to
@@ -2405,11 +2418,11 @@ In many ways, you can use
 .CW ms
 to get a head start
 on defining your own macro package.
-Many of the features that are missing in
+You can add many of the features missing in
 .CW ms
-can be supplied by user-defined macros.
+with user-defined macros.
 .ix macros, defining
-Many of these features are covered in Chapters 14 through 18,
+We cover many of these features in Chapters 14 through 18,
 where, for example, we show macros for formatting numbered lists.
 .ix %end [ms] macros %key ms macros
 .\" end of chapter 5

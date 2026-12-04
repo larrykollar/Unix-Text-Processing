@@ -24,6 +24,9 @@
 .chapter 6 "The \f(CBmm\fP Macros" "Chapter" 1
 .LP
 .page 128
+.\" XXX TODO Compare the intro text with Chapter 5's,
+.\" and pull them closer together.
+.\" Could be a good example of reuse.
 A macro package provides a way of describing the format of
 various kinds of documents.
 Each document presents its own
@@ -31,17 +34,17 @@ specific problems, and macros help to provide a simple and
 flexible solution.
 The
 .CW mm
-macro package is designed to help
+macro package helps
 you format letters, proposals, memos, technical papers, and reports.
-A text file that contains
-.CW mm
-macros can be processed by either
+Both
 .CW nroff
-or
-.CW troff ,
-the two text formatting programs in UNIX.
-The output from these programs can be displayed on a
-terminal screen or printed on a line printer, a laser printer,
+and
+.CW troff
+can process a text file that contains
+.CW mm
+macros.
+You can display the output from these programs on a
+terminal screen or print them on a line printer, a laser printer,
 or a typesetter.
 .PP
 Some users of the
@@ -134,8 +137,10 @@ specified on the command line.
 $ \f(CBmm\fP \fIoption(s) filename(s)\fP
 .Pe
 .LP
-If more than one file is specified on the command line, the
-files are concatenated before processing.
+If you specify more than one file on the command line,
+the
+.CW mm
+script concatenates the files before processing.
 There are a variety
 of options for invoking preprocessors and postprocessors,
 naming an output device, and setting various number registers
@@ -264,7 +269,7 @@ of your formatted document.
 Or you may get none of it.
 Usually, this is because the formatter
 had a problem executing the codes
-as they were entered in the input file.
+as you entered them in the input file.
 Most of the time, the problem stems from
 omitting one of the macros that must be used in pairs.
 .PP
@@ -331,7 +336,7 @@ lines of input text have been filled, forming block paragraphs;
 the right margin is ragged, not justified as with
 .CW nroff ;
 .Li
-the text is not hyphenated;
+hyphenation is disabled;
 .Li
 space has been allocated for a page with top, bottom, left,
 and right margins.
@@ -403,9 +408,9 @@ When you format a page with
 the formatter provides several lines
 at the top and the bottom of the page
 for a header and a footer.
-By default, a page number appears
-on a single line in the header
-and only blank lines are printed for the footer.
+By default, it places a page number
+on a single line in the header,
+and leaves the footer blank.
 .PP
 There are two different ways
 to change the default header and footer.
@@ -416,7 +421,7 @@ or
 commands to set the number
 register
 .CW N .
-This allows you to affect how pages are numbered
+This allows you to control page numbering
 and where the page number appears.
 The second way is to specify
 in the input file
@@ -476,7 +481,7 @@ Omits the page number on page 1.
 T}
 .sp 4p
 3	T{
-All pages are numbered by section,
+All pages have section numbers,
 and the page number appears in the footer.
 This setting affects the defaults of several section-related
 registers and macros.
@@ -569,8 +574,8 @@ and
 All of these macros have the same form,
 allowing you to place text in three places
 in the header or footer:
-left justified, centered, and right justified. This
-is specified as a single argument in double quotation marks,
+left justified, centered, and right justified.
+Specify them as a single argument in double quotation marks,
 consisting of three parts delimited by single quotation marks.
 .Ps
 .I \&'left'center'right'
@@ -606,9 +611,9 @@ GGS              Alcuin Project Proposal      April 26, 1987
 In the footer, we use a special symbol
 .CW % ) (
 to access the current page number.
-Only text to be centered was specified;
-however, the four delimiters were still required to place the
-text correctly.
+While we specified
+only the centered portion of the text,
+we still need the four delimiters to correctly place the text.
 This footer appears at the bottom of the page:
 .page 134
 .sp .7v
@@ -761,8 +766,9 @@ This macro produces a left-justified, block paragraph.
 A blank line in the input file also results in a left-justified,
 block paragraph, as you saw when we formatted an uncoded file.
 .PP
-However, the paragraph macro controls a number of actions
-in the formatter, many of which can be changed by overriding
+However, the paragraph macro
+controls a number of actions in the formatter.
+You can change many of them by overriding
 the default values of several number registers.
 The
 .CW \&.P
@@ -803,13 +809,14 @@ meeting at your company to discuss these strategies.
 .SE
 .sp .8v
 .LP
-The first line of the second paragraph is indented five spaces.
-(In
-.CW troff
+The formatter indented
+the first line of the second paragraph five spaces
+(in
+.CW troff ,
 the default indent is three ens).
 Notice that the paragraph type specification
 changes only the second paragraph.
-The third paragraph, which is preceded in the input file by
+The third paragraph, began by
 .CW \&.P
 without an argument, is a block paragraph.
 .PP
@@ -824,8 +831,8 @@ macro:
 \&.blm P
 .Pe
 If you want to create a document
-in which all the paragraphs are indented,
-you can change the number register
+that indents all paragraphs,
+change the number register
 that specifies the default paragraph type.
 The value of
 .CW Pt
@@ -841,7 +848,7 @@ macro produces indented paragraphs.
 \&.nr Pt 1
 .Pe
 .PP
-If you want to obtain a block paragraph after you have changed
+If you want to print a block paragraph after you have changed
 the default type, specify an argument of 0:
 .page 136
 .Ps
@@ -858,7 +865,7 @@ with some exceptions.
 .ix indented ([mm]), indented~with exceptions %key indented (mm), indented with exceptions
 If you set
 .CW Pt
-to 2, paragraphs are indented except those
+to 2, the formatter indents paragraphs except those
 following section headings, lists, and displays.
 It is the paragraph type used in this book.
 .PP
@@ -866,10 +873,10 @@ The following list summarizes the three default paragraph types.
 .RS
 .TS
 tab (#);
-lf(CW) l l l .
-0###Block
-1###Indented
-2###Indented with exceptions
+lf(CW) l .
+0#Block
+1#Indented
+2#Indented with exceptions
 .TE
 .RE
 .ix %end [.P] macro ([mm]) %key P macro mm
@@ -1009,18 +1016,18 @@ with
 .CW mm
 produces, by default,
 unjustified text (an uneven or ragged-right margin).
-When formatted by
-.CW troff ,
+But
+.CW troff
 .ix [troff] formatter, justification using [mm] %key troff formatter, justification using [mm]
-the same document is automatically justified
+automatically justifies the same document
 (the right margin is even).
 .PP
 If you are using both
 .CW nroff
 and
 .CW troff ,
-you should set justification on or off rather than
-depend upon the default chosen by the formatter.
+set justification on or off instead of
+depending upon the default chosen by the formatter.
 Use the
 .CW \&.SA
 .ix [.SA] macro ([mm]) %key SA macro mm
@@ -1098,12 +1105,12 @@ request).
 .Ah Displays
 .ix [mm] macros, displays %key mm macros, displays
 .LP
-When we format a text file,
+When formatting a text file,
 .CW nroff /\c
 .CW troff
 ignores the line breaks caused by carriage returns.
-How text is entered on lines in the input file
-does not affect how lines are formed in the output.
+How you enter text on lines in the input file
+does not affect how the formatter forms lines in the output.
 It doesn't matter whether you type information
 on three lines or four; it appears the same after formatting.
 .PP
@@ -1130,15 +1137,14 @@ Mr. John Fust
 Vice President, Research and Development
 .Pe
 .LP
-The
+Use the
 .CW \&.br
-request is most appropriate when you are forcing a
-break of a single line.
+request to force a single line break.
 For larger blocks of text, the
 .CW mm
 macro package provides a pair of macros to indicate that a block
 of text should be output
-just as it was entered in the input file.
+just as you entered it in the input file.
 Place the
 .CW \&.DS
 .ix [.DS] macro ([mm]) %key DS macro mm
@@ -1161,7 +1167,7 @@ Waltham, Massachusetts 02159
 .LP
 The formatter does not fill these lines,
 so the address block prints on four lines,
-just as it was typed.
+just as you typed it.
 In addition, the
 .CW \&.DE
 macro provides a line of space following the display.
@@ -1171,7 +1177,7 @@ macro provides a line of space following the display.
 We have pretty much exhausted what we can do
 using the sample letter.
 Before going on to larger documents,
-you may want to compare the coded file in Figure 6-2
+compare the coded file in Figure 6-2
 with the
 .CW nroff -formatted
 output in Figure 6-3.
@@ -1356,9 +1362,9 @@ tradition.
 .Pe
 .LP
 The printed sentence has a word in bold and one in italic
-(in
-.CW nroff ,
-bold space is simulated by overstriking, and italics
+(\c
+.CW nroff
+simulates bold space by overstriking, and italics
 by underlining, but modern terminals can display
 bold and italic text).
 .sp .7v
@@ -1506,7 +1512,7 @@ When formatting with
 you can request a larger or smaller
 point size for the type.
 A change in the point size affects how much
-vertical space is needed for the larger or smaller characters.
+vertical space you need for the larger or smaller characters.
 Normal body copy is set in 10-point type with the
 vertical spacing 2 points larger.
 .PP
@@ -1532,11 +1538,11 @@ and vertical space:
 .ix %begin [.S] macro ([mm]) %key S macro mm
 .ix %begin [mm] macros, [.S] macro %key mm macros, S macro
 .LP
-The values for
+You can set the values for
 .I "point size"
 and
 .I "vertical spacing"
-can be set in relation to the current setting:
+in relation to the current setting:
 .CW +
 increments and
 .CW -
@@ -1551,15 +1557,17 @@ or absolute ones:
 \&.S 12 14
 .Pe
 .LP
-By default, if you don't specify vertical spacing, a relation
-of 2 points greater than the point size is maintained.
+By default, if you don't specify vertical spacing,
+.CW mm
+maintains a relation
+of 2 points greater than the point size.
 A null value ("") does not change the current setting.
 .PP
 The new point size and vertical spacing
 remain in effect until you change them.
-Entering the
+Enter the
 .CW \&.S
-macro without arguments restores the previous settings:
+macro without arguments to restore the previous settings:
 .Ps
 \&.S
 .Pe
@@ -1572,10 +1580,10 @@ settings using one of these three arguments:
 .RS
 .TS
 tab (#);
-lf(CW) l l l .
-D##Default
-P##Previous
-C##Current
+lf(CW) l .
+D#Default
+P#Previous
+C#Current
 .TE
 .RE
 .page 144
@@ -1586,7 +1594,7 @@ To restore the default values, enter:
 .Pe
 .LP
 The point size returns to 10 points and the vertical spacing
-is automatically reset to 12 points.
+returns to 12 points.
 To increase the vertical
 space to 16 points while keeping the point size the same, enter:
 .Ps
@@ -1594,8 +1602,9 @@ space to 16 points while keeping the point size the same, enter:
 .Pe
 .LP
 In the following example for a letterhead, the company name
-is specified in 18-point type and a tag line in 12-point type;
-then the default settings are restored:
+uses 18-point type, followed by a tag line in 12-point type;
+then the formatter restores the default settings:
+.\" XXX shouldn't this be in a display? Does .S cause a break?
 .Ps
 \&.S 18
 Caslon Inc.
@@ -1643,15 +1652,15 @@ A special-purpose macro in
 .CW mm
 reduces by 1 point the point size
 of a specified string.
-The
+Follow the
 .CW \&.SM
 .ix %begin [.SM] macro ([mm]) %key SM macro mm
 .ix %begin [mm] macros, [.SM] macro %key mm macros, SM macro
-macro can be followed by one, two, or three strings.
-Only one argument is reduced; which one
+macro with one, two, or three strings.
+It prints only one argument smaller; which one
 depends upon how many arguments are given.
 If you specify one or two arguments,
-the first argument is reduced by 1 point:
+the first argument is 1 point smaller:
 .Ps
 using
 \&.SM UNIX ,
@@ -1659,7 +1668,7 @@ you find
 .Pe
 .LP
 The first and second argument print without spacing,
-so that the comma immediately follows the word
+so the comma immediately follows the word
 .I UNIX :
 .sp .7v
 .SS
@@ -1675,7 +1684,7 @@ If you specify three arguments:
 \&.SM [ UNIX ]
 .Pe
 .LP
-The second argument is reduced by one point, but the first
+The formatter reduces the second argument is by one point, but the first
 and third arguments print in the current point size,
 and all three print without spacing:
 .page 145
@@ -1712,7 +1721,7 @@ or
 You might have a block of text that
 deserves special treatment.
 .PP
-The display macros can be relied upon to provide
+You can rely on the display macros to provide
 .RS
 .Ls B
 .Li
@@ -1758,13 +1767,14 @@ lf(CW) lf(CW) l .
 .TE
 .RE
 .LP
-For consistency, the indent of displays is initially set to
+For consistency, the formatter initially sets
+the indent of displays to
 be the same as indented paragraphs (five spaces in
 .CW nroff
 and three ens in
 .CW troff ),
-although these values are maintained
-independently in two different number registers,
+although it independently maintains these values
+in two different number registers,
 .CW Pi
 for paragraph indents, and
 .CW Si
@@ -1774,15 +1784,16 @@ To change the defaults, use the
 request to put the desired value in the appropriate register.
 .PP
 You can center a display in two ways:
-either each individual line in the display is centered
+either center each individual line in the display
 .CW C ) (
-or the entire display is centered
+or center the entire display
 as a block based on the longest line of the display
 .CW CB ). (
 .PP
-For instance, the preceding list was formatted using
-.CW tbl ,
-but its placement was controlled by the display macro.
+For instance,
+.CW tbl
+formatted the preceding list,
+but the display macro controlled its placement.
 .page 146
 .Ps
 \&.DS CB
@@ -1792,11 +1803,11 @@ but its placement was controlled by the display macro.
 \&.DE
 .Pe
 .PP
-The
+A number or a letter represents the
 .I "fill mode"
 .ix displays, fill options ([mm]) %key displays, fill options mm
 .ix [mm] macros, display fill~options %key mm macros, display fill options
-argument is represented by either a number or a letter.
+argument:
 .RS
 .TS
 lf(CW) lf(CW) l .
@@ -1808,11 +1819,10 @@ lf(CW) lf(CW) l .
 .PP
 The
 .I "right indent"
-argument is a numeric value that is subtracted
+argument is a numeric value subtracted
 from the right margin.
-In
-.CW nroff ,
-this value is automatically scaled in ens.
+.CW Nroff
+automatically scales this value in ens.
 In
 .CW troff ,
 you can specify a scaled number;
@@ -1872,23 +1882,25 @@ The use of tabs often presents a problem outside of
 displays.
 Format material containing tabs in no-fill mode,
 the default setting of the display macros.
-The following table was designed using
+The following table uses
 tabs to provide the spacing:
 .page 147
+.\" XXX Do the extra, unused columns, change anything?
+.\" LK 20261116
 .RS
 .TS
 tab (#);
-lfC l l l l lfC .
-\&.DF I#####
-Dates#####Description of Task
-#####
-June 30#####Submit audience analysis
-July 2#####Meeting to review audience analysis
-July 15#####Submit detailed outline
-August 1#####Submit first draft
-August 5#####Return of first draft
-August 8#####Meeting to review comments
-\&.DE#####
+lfC lfC .
+\&.DF I#
+Dates#Description of Task
+
+June 30#Submit audience analysis
+July 2#Meeting to review audience analysis
+July 15#Submit detailed outline
+August 1#Submit first draft
+August 5#Return of first draft
+August 8#Meeting to review comments
+\&.DE#
 .TE
 .RE
 .LP
@@ -1911,10 +1923,9 @@ The difference between them has to do with what happens when
 a display cannot fit in its entirety on the current page.
 Both the static and the floating display output the block at
 the top of the next page if it doesn't fit on the current page;
-however, only the floating display allows text that follows
-the display to be used to fill up the preceding page.
-A static display maintains the order
-in which a display was placed in the input file.
+however, the floating display allows text that follows
+the display to fill up the preceding page.
+A static display leaves blank space on the preceding page.
 .PP
 We have already used
 .CW \&.DS
@@ -1923,15 +1934,15 @@ and
 to begin and end a static display.
 To specify a floating display, the closing macro is the same,
 but the beginning macro is
-.CW \&.DF
+.CW \&.DF .
 .ix %begin [.DF] macro ([mm]) %key DF macro mm
 .ix %begin [mm] macros, [.DF] macro %key mm macros, DF macro
-macro.
 The options are the same as for the
 .CW \&.DS
 macro.
 .PP
-In the following example of an input file, numbers are used
+In the following example of an input file,
+we use numbers
 instead of actual lines of text:
 .Ps
 1
@@ -1984,13 +1995,13 @@ cause a page break:
 .sp 1v
 .LP
 If there is room on page 1 to fit the display,
-it would appear there,
+it appears there,
 with lines 6 and 7 following the display,
 as they do in the input file.
 .PP
 If a static display is too long to fit on page\~1,
 the display appears at the beginning of page\~2,
-with lines 6 and 7 following it,
+with lines\~6 and\~7 following it,
 leaving extra space at the bottom of page\~1.
 A floating display attempts to make the best use of
 the available space on a page.
@@ -2000,7 +2011,7 @@ to hold floating displays that it has not yet output.
 When a new page begins,
 the formatter outputs the next display in the queue.
 The formatter empties the queue
-in the order in which it was filled: first in, first out.
+in first in, first out order.
 Two number registers,
 .CW De
 and
@@ -2046,8 +2057,8 @@ lf(CW) l .
 .ix %begin [mm] macros, [.FG] macro %key mm macros, FG macro
 .RE
 .PP
-All of these macros work the same way and are usually specified
-within a pair of
+All of these macros work the same way;
+you can specify them within a pair of
 .CW .DS /\c
 .CW .DE
 or
@@ -2055,7 +2066,7 @@ or
 .CW .DE
 macros, so that the title and the
 display appear on the same page.
-Each macro can be followed by a title.
+You can follow each macro with a title.
 If the title contains spaces, enclose
 it in quotation marks.
 The title of a table usually appears at
@@ -2071,7 +2082,7 @@ the presence of a table (see Chapter 8).
 \&.TS
 .Pe
 .LP
-The label is centered:
+This centers the label:
 .sp .7v
 .SS
 .Ps
@@ -2196,8 +2207,7 @@ and the label macros add titles and a number.
 .PP
 Although it may seem a minor point,
 each of these steps is independent,
-and because they are not fully integrated,
-there is some overlap.
+causing some overlap.
 .PP
 The label macros, being independent of the preprocessors,
 do not make sure that a display exists
@@ -2618,9 +2628,9 @@ thus indented several spaces from the left margin.
 .PP
 As you can see from this
 .CW nroff -formatted
-output, the bullet is simulated in
+output,
 .CW nroff
-by a
+simulates the bullet by a
 .CW +
 overstriking an
 .CW o :
@@ -2628,7 +2638,7 @@ overstriking an
 .sp .7v
 .SS
 .Ps
-     Currently, the following internal documentatation is
+     Currently, the following internal documentation is
 available on the Alcuin product:
 .sp
    \zo+ GGS Technical Memo 3200
@@ -2884,10 +2894,10 @@ is 6 in
 .CW nroff
 and 5n in
 .CW troff .
-This value is added to the current indent.
+The formatter adds this value to the current indent.
 If you specify a
 .I "text indent" ,
-that value is added to the current indent,
+that value increases the current indent,
 but it does not change the value of
 .CW Li .
 .PP
@@ -2897,9 +2907,9 @@ Additionally, you can set the number register
 to a value from 0 to 6, indicating a nesting level.
 Lists after this level do not have spacing between items.
 The default is 6, the maximum nesting depth.
-If
+If you set
 .CW Ls
-were set to 2, lists only up to
+to 2, lists only up to
 the second level would have a blank line of space between items.
 .\" XXX test: does the 3rd argument override \n[Ls]?
 .PP
@@ -2926,7 +2936,7 @@ argument.
 You can create a traditional outline format
 by nesting different types of lists.
 The example we show of
-such an outline is one that is nested to four levels using
+such an outline nested to four levels using
 .CW I ,
 .CW A ,
 .CW 1 ,
@@ -2949,8 +2959,8 @@ list is
 .ix lists, reference ([mm]) %key lists, reference mm
 .ix reference lists, [mm] macros %key reference lists, mm macros
 .I "reference list" ). (
-The only difference is that the
-reference number is surrounded by brackets (\c
+The only difference is that brackets surround the
+reference number(\c
 .CW [] ).
 .Ps
 .ft R
@@ -3103,9 +3113,9 @@ instead, you specify a text label with each
 .CW \&.LI .
 One or more lines of text following
 .CW \&.LI
-are used to form a block paragraph indented from the label.
-If no label is specified, a paragraph with a
-hanging indent is produced.
+form a block paragraph indented from the label.
+Omit the label to produce a paragraph with a
+hanging indent.
 .ix [.VL] macro ([mm]) %key VL macro mm
 .ix [mm] macros, [.VL] macro %key mm macros, VL macro
 The syntax is:
@@ -3115,17 +3125,19 @@ The syntax is:
 .ft CW
 .Pe
 .LP
-Unlike the other list-initialization macros, a
-.I "text indent"
-is required.
-By default, the label is left justified, unless a
-.I "label indent"
-is given.
+Unlike the other list-initialization macros,
+.CW \&.VL
+requires a
+.I "text indent" .
+By default,
+.CW \&.VL
+left justifies the label, unless you specify a
+.I "label indent" .
 If you specify both a
 .I "text indent"
 and a
 .I "label indent" ,
-the indent for the text is added to the
+it adds the indent for the text to the
 .I "label indent" .
 .page 159
 .\" 		Figure 6-4 (moved)
@@ -3158,7 +3170,7 @@ from the Alcuin library.
 \&.LE
 .Pe
 .LP
-The following variable-item list is produced:
+This produces the following variable-item list:
 .sp .7v
 .SS
 .Ps
@@ -3281,19 +3293,18 @@ The simplest use of the
 macro is to specify the
 .I level
 as a number between\~1 and\~7
-followed by the text that is printed
-as a heading.
+followed by the heading text.
 If the
 .I "heading text"
 contains spaces, enclose it within quotation marks.
 A heading that is longer than a single line
-wraps on to the next line.
+wraps onto the next line.
 A multiline heading does not break across pages.
 .PP
 If you specify a
 .I "heading suffix" ,
 this text or mark appears in the heading
-but is not collected for a table of contents.
+but not in the table of contents.
 .PP
 An argument of 1 indicates a top-level heading:
 .Ps
@@ -3312,14 +3323,14 @@ An argument of 2 indicates a second-level heading:
 \&.H 2 "Introduction to Calligraphy"
 .Pe
 .LP
-The first second-level heading number is printed:
+This prints the first second-level heading number:
 .Ps
 1.1  Introduction to Calligraphy
 .Pe
 .LP
-When another heading is specified at the same level,
+When you specify another heading at the same level,
 the heading-level number automatically increments.
-If the next heading is at the second level:
+If the next heading is also at the second level:
 .Ps
 \&.H 2 "Digest of Alcuin Commands"
 .Pe
@@ -3334,7 +3345,7 @@ Each time you go to a new (higher-numbered) level, the
 macro appends .1 to the number representing the existing level.
 That number increments for each call at the same level.
 When you back out of a level (for instance, from level\~4 to\~3),
-the counter for the level (in this case level\~4), is reset to\~0.
+it resets the counter for the level (in this case level\~4) to\~0.
 .PP
 An unnumbered heading is really a zero-level heading:
 .Ps
@@ -3382,7 +3393,7 @@ from 2 to a higher number:
 .Pe
 .page 164
 .LP
-the numbering sequence is preserved for the numbered heading
+This preserves the numbering sequence for the numbered heading
 following an unnumbered heading:
 .sp .7v
 .SS
@@ -3399,7 +3410,7 @@ Introduction to Calligraphy
 .LP
 Headings are meant to be visible keys to your document's
 structure.
-If you are using unnumbered headings, it becomes
+If you use unnumbered headings, it becomes
 even more important to make headings stand out.
 A simple thing
 you can do is use uppercase letters for a first-level heading.
@@ -3471,9 +3482,8 @@ beautiful handwriting.
 .sp .8v
 .LP
 Levels three through seven all have the same appearance.
-The text is italicized or underlined and no line break occurs.
-Two blank lines are maintained before and after the
-text of the heading.
+The headings have italicized or underlined text, and no line break occurs.
+The heading text has two blank lines before and after.
 For example:
 .page 165
 .sp .7v
@@ -3540,11 +3550,13 @@ If you do not specify a level, it defaults to 1.
 Thus, in the previous example, level 6 and 7 headings
 print in Roman font.
 .PP
-The point size is set by the string
+Set heading point sizes with the string
 .CW HP .
 Normally, headings print in the same size
 as the body copy, except for bold headings.
-A bold heading is reduced by 1 point when it
+The
+.CW mm
+macros reduce a bold heading by 1 point when it
 is a standalone heading, as are the top-level headings.
 The
 .CW HP
@@ -3555,8 +3567,8 @@ size for each level.
 .Pe
 .LP
 If an argument is not given, or a null value or 0 is given,
-the default setting of 10 points is used for that level.
-Point size can also be given relative to the current point size:
+headings use the default setting of 10 points for that level.
+You can also set point size relative to the current point size:
 .Ps
 \&.ds HP +4 +4 +2
 .Pe
@@ -3568,7 +3580,7 @@ of headings:
 .TS
 tab (#);
 lf(CW) l l .
-Ej##Eject page
+Ej##Eject page if \en[Ej] <= specified heading level
 Hb##Break follows heading
 Hc##Center headings
 Hi##Align text after heading
@@ -3576,9 +3588,10 @@ Hs##Vertical spacing after heading
 .TE
 .RE
 .LP
-For each of these number registers, you specify the number of
+For each of these number registers, specify the number of
 the level at which some action is to be turned on or off.
 .page 166
+.\" XXX make this a list?
 .PP
 The
 .CW Ej
@@ -3598,9 +3611,8 @@ The
 .CW Hs
 register determines if a blank line occurs after the heading.
 Both are set to\~2 by default.
-Settings of\~2 mean that, for levels\~1 and\~2,
-the section heading is printed,
-followed by a line break and a blank line separating
+A setting of\~2 means that, for levels\~1 and\~2,
+the formatter inserts a line break and a blank line separating
 the heading from the first paragraph of text.
 For lower-level headings (an argument greater than\~2),
 the first paragraph
@@ -3610,8 +3622,8 @@ Set the
 .CW Hc
 register to the highest-level heading that
 you want centered.
-Normally, this is not used with numbered
-headings and its default value is 0.
+Normally, numbered headings do not use this,
+and its default value is 0.
 However, unnumbered heads are often centered.
 A setting of\~2 centers first- and second-level headings:
 .Ps
@@ -3747,7 +3759,7 @@ If you specify:
 \&.HM I i
 .Pe
 .LP
-the headings for the first two levels are marked by roman
+this marks the headings for the first two levels with roman
 numerals.
 A third-level heading demonstrates that
 the heading mark reverted to arabic by default:
@@ -3838,15 +3850,14 @@ Place the
 .ix [.TC] macro ([mm]) %key TC macro mm
 .ix [mm] macros, [.TC] macro %key mm macros, TC macro
 macro at the end of the file.
-This macro actually does the processing and formatting
-of the table of contents.
+This macro processes and formats the table of contents.
 The table of contents page outputs at the end of a document.
 .PP
 A sample table of contents page follows.
-The header \(lqCONTENTS\(rq
-is printed at the top of the page.
-At the bottom of the page,
-lowercase roman numerals are used as page numbers.
+It begins with the header \(lqCONTENTS\(rq
+at the top of the page.
+The bottom of the page uses
+lowercase roman numerals as page numbers.
 .page 169
 .sp .7v
 .SS
@@ -3875,10 +3886,10 @@ lowercase roman numerals are used as page numbers.
 .SE
 .sp .8v
 .LP
-One blank line is output before each first-level heading.
-All first-level headings are left justified.
-Lower-level headings are indented
-so that they line up with the start of
+The table of contents outputs one blank line
+before each first-level heading,
+and left justifies all first-level headings.
+Lower-level headings line up with the start of
 text for the previous level.
 .PP
 If you have included various displays in your document, and used
@@ -3894,10 +3905,10 @@ and
 .ix %begin [.EX] macro ([mm]) %key EX macro mm
 .ix %begin [mm] macros, [.EX] macro %key mm macros, EX macro
 to specify captions and headings for the displays,
-this information is collected and output when the
+the
 .CW \&.TC
-macro is invoked.
-A separate page prints for each
+macro collects and outputs this information.
+A separate page contains each
 list of figures, tables, and exhibits.
 For example:
 .sp .7v
@@ -3993,9 +4004,10 @@ or at end of the document, as a reference.
 .Bh Footnotes
 .ix %begin footnotes, [mm] macros %key footnotes, mm macros
 .LP
-A footnote is marked in the body of a document by the string
-.CW \e*F .
-It follows immediately after the text (no spaces).
+Set a footnote in the body of a document
+using the string
+.CW \e*F
+immediately after the text (no spaces).
 .Ps
 in an article on desktop publishing.\\*F
 .Pe
@@ -4060,16 +4072,16 @@ macro.
 It controls hyphenation,
 text adjustment, indentation, and justification of the label.
 .PP
-Normally, the text of a footnote is indented from the left
-margin and the mark or label is left justified in relation to
-the start of the text.
-It is possible that a long footnote could
-run over to the next page.
-Hyphenation is turned off so that a
-word is not broken at a page break.
+Normally, the formatter indents the text of a footnote
+from the left margin, and left justifies the mark or label
+in relation to the start of the text.
+A long footnote can run over to the next page, so
+.CW mm
+turns off hyphenation off to avoid breaking
+a word across a page break.
 You can change these specifications
 by giving a value between 0 and 11 as
-the first argument with
+the first argument to
 .CW \&.FD ,
 as shown in Table 6-3.
 .Ts "\f[CB].FD\fP Argument Values"
@@ -4120,11 +4132,11 @@ In addition, you can label a reference so that you
 can refer to it later.
 .page 172
 .PP
-A reference is marked where it occurs in the text with
+Mark a reference where it occurs in the text with
 .CW \e*(Rf .
 The formatter converts the string into a value printed
 in brackets, such as [1].
-The mark is followed by a pair of
+Follow the mark with a pair of
 macros surrounding the reference text.
 The
 .CW \&.RS
@@ -4214,7 +4226,7 @@ argument is the first value specified with the
 .CW \&.RP
 macro.
 It is normally 0, resetting the reference counter to 1
-so that each section is numbered independently.
+to independently number each section.
 If you want to maintain reference numbering 
 in sequence for the entire document,
 specify a value of 1.
@@ -4266,7 +4278,7 @@ for formatting technical memos and reports.
 Like the ones in the
 .CW ms
 macro package, these macros
-were designed for internal use at AT&T's Bell Laboratories,
+were meant for internal use at AT&T's Bell Laboratories,
 reflecting a company-wide set of standards.
 Modify these macros before using them.\**
 .FS
@@ -4292,7 +4304,7 @@ customizing
 .CW mm .
 The
 .CW mm
-macros were designed as a comprehensive formatting system.
+macros are a comprehensive formatting system.
 As we've seen, there are even macros to replace
 common primitive requests like
 .CW \&.sp .
@@ -4359,24 +4371,24 @@ code
 The
 .CW mm
 package is very heavily parameterized.
-Almost every feature of the formatting system\[em]from
-the fonts in which
+Number registers control
+almost every feature of the formatting system\[em]from
+the fonts used to print
 .ig
 	in the next line, the original printed book read:
 	"levels of heading".  It should be "headings", I think.
 	However, I have left it as is since I am not sure.
 	--Michael Hobgood
 ..
-different levels of heading are printed
-to the size of indents
-and the amount of space above and below displays\[em]is controlled
-by values in number registers.
+different heading levels,
+to the size of indents,
+and the amount of space above and below displays.
 By learning and modifying these number registers,
 you can make significant changes to
 the overall appearance of your documents.
 .PP
 In addition, there are a number of values stored in strings.
-These strings are used like number registers to supply
+These strings supply
 default values to various macros.
 .PP
 The registers you are most likely to want to change follow.
@@ -4481,7 +4493,7 @@ this value is an unscaled number representing character positions.
 (Default is 9 characters; about .75i).
 For
 .CW troff ,
-this value is scaled (.5i).
+use a scaled value (the default is .5i).
 T}
 .sp 4p
 .page 175
@@ -4571,19 +4583,17 @@ has the following effects:
 .RS
 .Ls B
 .Li
-Top-level headings (generated by
-.CW \&.H1 )
-are centered.
+Centers top-level headings (generated by
+.CW \&.H1 ).
 .Li
-The first three levels of heading are followed by a
-blank line.
+A blank line follows the first three levels of heading.
 .Li
-The fourth-level heading are followed by a break.
+A break follows the fourth-level heading.
 .Li
-Fifth- through seventh-level headings are run-in with
+Runs-in fifth- through seventh-level headings with
 the text.
 .Li
-All headings have the following text indented under
+All headings indent the following text under
 the first word of the
 heading, so that the section number hangs in the margin.
 .Li
@@ -4632,7 +4642,7 @@ The
 .CW \&.HY ,
 and
 .CW \&.HZ
-macros are associated with headings.
+macros affect headings.
 .ix [mm] macros, headings %key mm macros, headings
 The
 .CW \&.HX

@@ -8,7 +8,7 @@
 .Se 16 "What's in a Macro Package?" "Chapter" 1
 .page 481
 .LP
-In Chapters 4, 14, and 15, you saw almost all of the
+In Chapters 4, 14, and 15, you saw most of the
 individual formatting requests that
 .CW nroff
 and
@@ -178,10 +178,11 @@ Unless you are very experienced at text processing, it is
 difficult to foresee all of the kinds of problems that can
 arise.
 When you write your own package, you may be surprised by the
-kinds of errors that are filtered out by the design of
+kinds of errors that the
 .CW ms
 or
-.CW mm .
+.CW mm
+macros filter out.
 .Li
 If you are familiar with
 .CW ms
@@ -203,7 +204,7 @@ we take a hybrid approach.
 We'll build a minimal
 .CW ms -like
 package that illustrates the essentials of a macro package
-and allows users who don't have access to the full
+and allows users who aren't familiar with the full
 .CW ms
 package to make use of some of the extensions described
 in this and later chapters.
@@ -241,14 +242,7 @@ for a file with a name of the form
 .FS
 .CW Groff
 looks for macro files in
-.CW /usr/local/share/groff/ \c
-.I version \c
-.CW /tmac ,
-where
-.I version
-is the version of
-.CW groff
-installed on you computer.
+.CW /usr/local/share/groff/current/tmac .
 The file it searches for is named
 .I x \c
 .CW .tmac ,
@@ -259,7 +253,9 @@ compared to the original
 This means you can invoke your own macro package from the
 command line by storing the macro definitions in a
 file with the appropriate pathname.
-This file is added to any other files in the
+Use the
+.CW -m
+option to add this file other files in the
 formatting run.
 .PP
 If you don't have write privileges for
@@ -269,8 +265,8 @@ or
 you can't create the
 .CW tmac .\c
 .I x
-file (although your system administrator might be willing
-to do it for you).
+file (although your system administrator might
+do it for you).
 But you can still create a macro package.
 You have to read it into the formatter some
 other way.
@@ -297,11 +293,11 @@ $ \f[CB]nroff /usr/fred/newmacros myfile\fP
 .RE
 .KE
 Nor do the macros need to be stored in a single file.
-Especially if you are using a package as you develop it,
+If you are using a package as you develop it,
 you may want to build it as a series of small files that
-are called
+a single master file
 .page 484
-in by a single master file.
+calls in.
 You may also want to have different versions
 of some macros for
 .CW nroff
@@ -309,8 +305,9 @@ and
 .CW troff .
 So, for example, the
 .CW mh
-(Hayden) macros used to format this book are contained in
-many different files, which are all read in by
+(Hayden) macros used to format
+the original version of this book consisted of
+many different files, which were all read in by
 .CW \.so
 requests in
 .CW /usr/lib/tmac/tmac.h :
@@ -342,12 +339,16 @@ you find:
 \&.if n .so /usr/lib/macros/mmn
 \&.if t .so /usr/lib/macros/mmt
 .Pe
-In extending an existing macro package, you are not restricted
-to creating a few local macro definitions that must be read
+In extending an existing macro package, you can:
+.Ls B
+.Li
+create a few local macro definitions to read
 into each file.
-You can make a complete copy of one of the existing packages,
-which you can then edit and add to.
-Or even better, you can read the existing package into your
+.Li
+make a complete copy of one of the existing packages,
+then edit and add to it.
+.Li
+read the existing package into your
 own package with
 .CW \.so ,
 and then make additions, deletions, and changes.
@@ -364,6 +365,11 @@ as follows:
 \&		.
 \&		.
 .Pe
+Adjust the path names as needed for your installation.
+For example, you may prefer a path like
+.CW /usr/local/lib/macros/S
+for your extensions.
+.Le
 .
 .Ah "Building a Consistent Framework"
 .LP
@@ -407,7 +413,7 @@ escape to find that line width.
 .Li
 Setting default values for typographical elements in
 .CW troff
-such as which fonts are mounted, the point size and vertical
+such as which fonts to mount, the point size and vertical
 spacing of body copy and footnotes, adjustment type,
 .ix [troff] formatter, hyphenation %key troff formatter, hyphenation
 and hyphenation.
@@ -440,18 +446,18 @@ like this:
 \&.			\\" (see below for details)
 \&.wh -1i FO		\\" Set footer trap
 .Pe
-(We are assuming here that
+We are assuming here that
 .CW troff 's
 default values for point size and vertical spacing are
 acceptable.
 In
 .CW otroff ,
-we also need to mount the default fonts with
+we needed to mount the default fonts with
 .CW \.fp ,
 as described in Chapter 4; in
 .CW ditroff
 and modern versions,
-a default set of fonts is already mounted).
+a default set of fonts is already mounted.
 .PP
 Setting up explicit default values like this does
 the trick, but for a more effective and flexible macro package,
@@ -468,16 +474,16 @@ This has numerous advantages, as we'll see in a moment.
 .LP
 Writing
 .CW troff
-macros is essentially a kind of programming.
+macros is a kind of programming.
 If you pay heed to the principles learned by programmers,
 your macros are more effective,
 if at first somewhat more complex to write and read.
 .PP
 One important lesson from programming
-is not to use explicit (so called
+is not to use explicit (so-called
 \(lq\c
 hard-coded\c
-\(rq )
+\(rq)
 values.
 For example, if you supply the indent in a paragraph macro
 with an explicit value, such as:
@@ -498,9 +504,10 @@ you must give a default value to the
 .CW IN
 register.
 .PP
-In programming, the process of setting variables to a
-predefined starting value is called
-.I initialization .
+In programming,
+.I initialization
+is the process of setting variables
+to a predefined starting value.
 To give you an idea of the kinds of variables you might want
 to initialize, Table 16-1 lists the values stored into
 number registers by the
@@ -563,23 +570,23 @@ that can and should be stored in registers.
 .LP
 In the
 .CW ms
-macro package, a major part of the initialization sequence
-is performed by the
+macro package, the
 .CW \.IZ
-macro.\**
+macro\**
+performs a major part of the initialization sequence.
 .FS
 There's no real reason why this sequence needs to be put
 in a macro at all, other than the consistency of putting
 two backslashes before number registers when they are
 read in.
 .FE
-This macro is executed at the start of a formatting run;
-then it is removed.
+The formatter executes this macro at the start of a formatting run;
+then removes it.
 Let's take a look at a
 .I much
 simplified version of the initialization sequence for an
-.CW ms \c
--like package:
+.CW ms -like
+package:
 .Ps
 \&.de IZ					\\" Initialization macro
 \&.					\\" Initialize Number Registers
@@ -613,7 +620,7 @@ simplified version of the initialization sequence for an
 As you can see,
 the initialization sequence
 stores default values into registers,
-then actually puts them into effect
+then puts them into effect
 with individual formatting requests.
 .PP
 A number of the points shown in this initialization sequence
@@ -629,8 +636,8 @@ We'll return to the topic of page transitions shortly.
 .LP
 After you have initialized number registers,
 the next question is how to make use of the default values in coding.
-Some registers, like a paragraph indent,
-are used in a paragraph macro.
+Some macros, like a paragraph macro,
+use a paragraph indent.
 But where, for example, might you use the
 .CW LL
 register?
@@ -640,25 +647,31 @@ putting default values into number registers
 allows users to change values without
 modifying the macro package itself.
 For instance,
-a user can globally change the interparagraph
+a user can globally change the inter-paragraph
 spacing by putting a new value into the
 .CW PD
 register.
 .PP
-However, the package itself can use these registers to
+However, the package can use these registers to
 periodically
 .I reset
 the default state of various formatting characteristics.
 .PP
 .ix %begin [ms] macros, [.RT] macro %key ms macros, [.RT] macro
 .ix [.RT] macro ([ms]) %key RT macro ([ms])
-The
+The legacy
 .CW ms
 package defines a macro called
 .CW \.RT
 (\c
 .I reset ),
-which is invoked from within every paragraph macro.
+which it invokes in every paragraph macro.\**
+.\" XXX test: also heading?
+.FS
+.CW Groff 's
+reset macro is
+.CW \&.par*start .
+.FE
 The
 .CW \.RT
 macro
@@ -681,7 +694,7 @@ restores the indent that was in effect before any
 \f[CW]\&.IP,.RS,\fP
 or
 \f[CW]\&.RE\fP
-macros were called (too complex to show here);
+macros (too complex to show here);
 .Li
 changes back to the font in position 1\(em\f[CW]\&.ft 1\fP;
 .Li
@@ -759,6 +772,9 @@ and tables (\c
 .CW \.TS ,
 .CW \.TE )
 without ending the diversion.
+.ig
+.\" XXX obsolete... removing unused stuff doesn't apply anymore.
+.\" -- LK 20261129
 .PP
 If you look at the actual
 .CW ms
@@ -777,8 +793,10 @@ format has already been determined at that point).
 Like
 .CW \.IZ ,
 the
+.CS ms
+macros only call the
 .CW \.BG
-macro is only called once during a formatting run.
+macro once during a formatting run.
 In our emulation, we don't make use of the
 .page 489
 Technical Memorandum macros so we have not implemented the
@@ -791,6 +809,7 @@ body of a document.
 This can be useful if a format requires a number of
 preliminary or header macros that supply information
 about the document.
+..
 .
 .Ah "Page Transitions"
 .ix macros, page~transition
@@ -805,9 +824,8 @@ to produce paged output.
 An example of this simplest of all possible macro packages
 follows.\**
 .FS
-This
-\(lqpackage\(rq
-was contributed by Will Hopkins of VenturCom, Inc.
+Will Hopkins of VenturCom, Inc.
+contributed this \(lqpackage.\(rq
 .FE
 .Ps
 \&.de NP		\\" New Page
@@ -822,17 +840,19 @@ was contributed by Will Hopkins of VenturCom, Inc.
 .Pe
 .ix traps
 .ix [troff] formatter, traps %key troff formatter, traps
-The page transition is triggered by a
+A
 .I trap
-set 1.25 inches from the bottom of the page.
-When output text reaches the trap, the
+set 1.25 inches from the bottom of the page
+triggers a page transition.
+When output text reaches the trap, the formatter executes the
 .CW \.NP
-macro is executed, which breaks the page (but not the line),
+macro, which breaks the page (but not the line),
 spaces down 1 inch, and enters no-space mode.
 The three lines following the macro and trap definition take
-care of the special case of the first page, for which the
+care of the special case of the first page, when the
+formatter does not invoke the
 .CW \.NP
-macro is not invoked.
+macro.
 .PP
 .ix [.wh] request %key wh request
 .ix [troff] formatter, [.wh] request %key troff formatter, [.wh] request
@@ -840,7 +860,7 @@ The
 .CW \.wh
 request, which sets the location of the traps used for page
 transition, interprets the value 0 as the top of the page.
-Negative values are interpreted relative to the bottom of
+It interprets negative values relative to the bottom of
 the page.
 So, for example, assuming that the page length is 11 inches,
 the requests:
@@ -893,8 +913,9 @@ to execute the
 macro.
 This macro provides a top margin and outputs a title in that
 space.
-The formatter begins processing lines of text until the
-bottom of the page trap is encountered.
+The formatter begins processing lines of text until
+encountering the
+bottom of the page trap.
 .ix [.FO] macro %key FO macro
 .ix [ms] macros, [.FO] macro %key ms macros, [.FO] macro
 It invokes the
@@ -934,7 +955,7 @@ to keep space from being output at the top of a page.
 It is standard page makeup for the top line of each page
 to begin at the same point.
 Without no-space mode, a spacing request
-(such as prespacing in a
+(such as pre-spacing in a
 paragraph macro) that falls just before the page transition
 would result in space being output at the top of the page,
 causing uneven positioning of the top line of the page.
@@ -1012,9 +1033,9 @@ with a
 .CW \.tl
 request.
 Even though this request does not cause a break, it does
-initiate processing of text, and so the
+initiate processing of text, so the formatter does not execute the
 .CW \.NP
-macro is not executed.
+macro.
 .
 .Ah "Page Transitions in \f[CB]ms\fP"
 .LP
@@ -1069,10 +1090,10 @@ and a bottom margin value in
 .PP
 Now we have three trap locations and four page transition
 macros.
-In the simplified form shown here, you may wonder why so
-many macros are used for this simple task.
+In the simplified form shown here, you may wonder why
+we use so many macros for this simple task.
 We'll look at that later, as we show some of the additional
-things that are done in these macros.
+things that these macros do.
 But for the moment, let's focus on what these macros are.
 Their trap locations are shown in Figure 16-1.
 .ix [.BT] macro ([ms]) %key BT macro ([ms])
@@ -1161,13 +1182,13 @@ On its way, it passes the second trap that invokes
 The use of the four page transition macros is slightly
 inconsistent in
 .CW ms ;
-.CW \.PT
-is invoked from
-.CW \.NP ,
+.CW \&.NP
+calls
+.CW \&.PT ,
 but
-.CW \.BT ,
+.CW \&.BT ,
 which could just as well be invoked by
-.CW \.FO ,
+.CW \&.FO ,
 is instead invoked by a trap.
 .ix %end [troff] formatter, traps %key troff formatter, traps
 .ix %end traps
@@ -1305,7 +1326,7 @@ the book design).
 .ix [.tl] request %key tl request
 As previously mentioned, the
 .CW \.tl
-request was designed specifically for producing the
+request is specifically for producing the
 three-part titles used in headers and footers.
 .ix [ms] macros, footers %key ms macros, footers
 .ix [ms] macros, headers %key ms macros, headers
@@ -1336,11 +1357,12 @@ macros define the center header as the page number set
 off by hyphens.
 For
 .CW nroff
-only, the center footer is set to the current date. (An
+only, the center footer is set to the current date.
+The macro package assumes an
 .CW nroff -formatted
-document is assumed to be a draft, but a
+document is a draft, and a
 .CW troff -formatted
-document is assumed to be final camera-ready copy).
+document is final camera-ready copy.
 .page 494
 .PP
 .ix [troff] formatter, page~numbers %key troff formatter, page numbers
@@ -1420,9 +1442,9 @@ Since the chief application of three-part titles
 is to produce header and footer lines
 from within page transition macros,
 there is a special syntax for including page numbers.
-A
+The formatter replaces a
 .CW %
-character anywhere in a title is replaced with the
+character anywhere in a title with the
 current page number.
 This saves the trouble of having to do a proper number
 register interpolation and makes it easier for unsophisticated
@@ -1436,7 +1458,7 @@ Whenever
 .CW nroff
 or
 .CW troff
-makes use of a character in a special way,
+uses a character in a special way,
 there is a method to change that character.
 .ix [.pc] request %key pc request
 .ix [troff] formatter, [.pc] request %key troff formatter, [.pc] request
@@ -1461,7 +1483,7 @@ three-part title produced by
 .CW \.tl .
 Usually it is set to the same length as a text line, but
 this need not be so.
-Title length is specified independently of line length with
+You can specify title length independently of line length with
 .ix [troff] formatter, [.lt] request %key troff formatter, [.lt] request
 .ix [.lt] request %key lt request
 the
@@ -1579,10 +1601,10 @@ rather than the
 In addition, when you print a small page, it is nice
 to print cut marks to show the location of the page
 boundaries.
-If you change the page length, any cut marks you place
-are off the page that
+If you change the page length,
 .CW troff
-knows about, and are not printed.
+does not print any cut marks you place
+outside the page.
 .PP
 For both of these reasons, we took a different approach.
 We modified the
@@ -1594,11 +1616,11 @@ effectively change the page size, instead of just the margins.
 .CW ms ,
 you can change the size of the top and bottom margins,
 but this doesn't change the page size,
-because the placement of the footers is fixed
-after the initialization macro has been called.
+because it fixes the placement of the footers
+after calling the initialization macro.
 The trap position for
 .CW FO
-is reset at the top of every page, thus taking into account
+resets at the top of every page, thus taking into account
 changes in the value of the
 .CW FM
 register.
@@ -1613,9 +1635,9 @@ sizes as part of
 .CW \.IZ .
 In our business, writing and producing technical manuals,
 we often print books in both sizes.
-Early drafts are printed on the laser printer in
-8\(12 by 11 format; later drafts and final camera-ready
-copy are produced in 5\(12 by 8\(12 format.
+We print early drafts on the laser printer in
+8\(12 by 11 format; we produce later drafts and final camera-ready
+copy in 5\(12 by 8\(12 format.
 We also produce quick-reference documents in a narrow
 6-panel card or pamphlet.
 The user selects the size by specifying a command-line
@@ -1711,7 +1733,7 @@ We've defined a fudge factor, which we've called the
 .I "trim height adjustment" ,
 and stored it in a register called
 .CW tH .
-If the user has set the size register from the command line,
+If the user sets the size register from the command line,
 we use this adjustment factor to:
 .RS
 .Ls B
@@ -1779,7 +1801,8 @@ As you've seen in the preceding discussion, we print the
 cut mark at the top of the page from the
 .CW \.NP
 macro, after spacing down by the desired trim height.
-The cut marks at the bottom of the page are printed by
+The formatter prints
+the cut marks at the bottom of the page by
 calling the cut mark macro with a trap placed at the
 trim height from the bottom of the page.
 .PP
@@ -1806,13 +1829,14 @@ Here's a simple version of the actual cut mark macro:
 As with all activity that takes place during the page
 transition, it is very important that nothing in the cut
 mark macro causes a break.
-For this reason, all break causing requests are started with
+For this reason, all break causing requests start with
 the no-break control character
 (\c
 .CW ' ),
-and the cut marks themselves are printed with
-.CW \.tl ,
-that doesn't cause a break.
+and the
+.CW \.tl
+request prints the cut marks without
+causing a break.
 Another way to avoid breaks is to do all of your page
 transition work in a different environment.
 .\" obsolete
@@ -1924,7 +1948,7 @@ available on the page for regular text,
 you need to know the size of the footnote
 before you know if its reference fits
 on the bottom of the current page,
-or pushed to the top of the next.
+or pushed to the bottom of the next.
 There is always the possibility of a classic Catch-22:
 a footnote whose reference falls at the bottom of the
 page only if the footnote itself isn't printed there.
@@ -1948,7 +1972,7 @@ we know that its location is
 has a perfectly good footnote mechanism, but for purposes
 of argument, we're going to pretend we need to add one).
 .PP
-All we really need to do, on the simplest level, is to save
+All we need to do, on the simplest level, is to save
 footnotes in a diversion, measure them, then move the footer
 trap back up the page by a distance equal to the size of
 the diversion.
@@ -1966,8 +1990,8 @@ We also initialize a bottom position for printing footnotes
 .CW Fb )
 and initialize it with the value of the standard footer
 margin.
-(This is the starting point that gets decremented
-as footnotes are encountered).
+This is the starting point that gets decremented
+as we add footnotes to the diversion.
 Last, we provide a reset that restores the page footer trap
 at the standard footer margin if it changed
 because of footnotes on a previous page.
@@ -1980,7 +2004,7 @@ because of footnotes on a previous page.
 .page 501
 .ix %end [troff] formatter, footnotes %key troff formatter, footnotes
 .ix %end footnotes
-Now, a pair of footnote macros are required to open
+Now, a pair of footnote macros open
 and close a diversion:
 .Ps
 \&.de FS				\\" Footnote Start
@@ -2010,7 +2034,7 @@ perhaps as part of the
 .CW \.IZ
 macro, or as part of the
 .CW \.FS
-macro the very first time it is called.
+macro at the first footnote.
 The latter method makes it easier for users to change
 settings for this environment.
 You should preserve a separate environment
@@ -2037,10 +2061,10 @@ After we have closed the diversion in the
 .CW \.FE
 macro, we obtain the size of it from the read-write register
 .CW \.dn .
-This amount is used to increase
+We use this amount to increase
 .CW Fb
 .	\" Note: fixed typo on negative below
-(two negative amounts are added together) and change the
+(add two negative amounts together) and change the
 location of the footer trap further up the page.
 .PP
 Before changing that trap, the footnote end macro has to
@@ -2066,8 +2090,8 @@ conditional:
 \&.el .ch FO -\\\\n(Fb
 .Pe
 If the footnote won't fit, this code puts the trap one line
-below the current position; otherwise, the footer trap
-location is moved up the page.
+below the current position; otherwise, it moves the footer trap
+location up the page.
 .PP
 Now we have to redefine the footer macro to print
 the diverted footnotes, if there are any:
@@ -2113,8 +2137,8 @@ requests were executed.
 Then, inside the
 .CW \.FO
 macro, we inserted messages to locate two positions on
-the page: where the footer macro is invoked by the trap
-and where the footnotes have been output.
+the page: where the trap invokes the footer macro,
+and where it outputs the footnotes.
 .Ps
 \&.de FO
 \&.tm !!!! FO: position is \\\\n(nl (\\\\n(.p+\\\\n(Fb) BEFORE
@@ -2206,9 +2230,9 @@ However, you can
 a trap location to an occupied position.
 The second trap
 \(lqhides\(rq
-the first and renders it ineffective, but the first is still
-in place and is restored if the second subsequently moves
-off the spot.
+the first and renders it ineffective, but the first trap is still
+in place and returns to duty if the second subsequently moves
+off the position.
 .PP
 So here's what we do in our trap initialization:
 .ix [.ch] request %key ch request
@@ -2225,17 +2249,17 @@ The
 .CW \.FX
 (\c
 .I "footnote overflow" )
-macro is invoked only if the
+macro executes only if the
 .CW FO
-trap is moved
+trap moves
 (whenever there are footnotes on the page).
 In
 .CW \.FX ,
 all we do is start another
 .page 504
 .ix diversions, used~for footnotes
-diversion, so that excess footnote text that would overflow
-at the bottom of the page is saved for the next:
+diversion, saving excess footnote text that would overflow
+at the bottom of the page for the next page:
 .Ps
 \&.de FX			\\" Footnote overflow
 \&.if \\\\n(fC .di eF	\\" Divert extra footnote
@@ -2243,10 +2267,10 @@ at the bottom of the page is saved for the next:
 .Pe
 (We'll explain the reason for the test in a moment).
 .PP
-Odd as it may seem, this diversion can be terminated from
-the footer macro
-.CW \.FO ,
-even though that macro is invoked before the footnote
+Odd as it may seem, the footer macro
+.CW \.FO
+can terminate this diversion,
+even though it is invoked before the footnote
 overflow macro!
 Because the
 .CW \.FN
@@ -2277,7 +2301,7 @@ There are several things here that need further explanation.
 The number register
 .CW \.z
 always contains the name of the last completed diversion
-(don't ask us how they manage to put a string into a
+(don't ask us how they put a string into a
 number register!).
 If our overflow diversion was this last completed diversion,
 we terminate it:
@@ -2288,17 +2312,15 @@ we terminate it:
 Then, we must take care of another eventuality.
 If we get this far
 .I without
-triggering the overflow trap\c
-\(em\c
+triggering the overflow trap\(em\c
 that is, if
 .CW \.FN
-did fit on the page\c
-\(em\c
+did fit on the page\(em\c
 we want to disable the overflow macro, which we can do by
 zeroing our count register
 .CW fC .
 .PP
-Now on the next page we have to handle any footnote overflow.
+On the next page, we have to handle any footnote overflow.
 We write a new macro that invokes
 .CW \.FS
 and
@@ -2342,11 +2364,10 @@ well as to venture into areas that we did not cover (such
 as automatic numbering or marking of footnotes).
 Before implementing a footnote mechanism, we urge you to
 study the mechanisms in one of the existing macro packages.
-However, following the chain of events from when a footnote
-is encountered to when it is output in the footer macro\c
-\(em\c
-on the current page or on the next\c
-\(em\c
+However, following the chain of events from when
+the input specifies a footnote
+to when it is output in the footer macro\(em\c
+on the current page or on the next\(em\c
 may seem like a
 .CW troff
 exercise equivalent to what Alfred Hitchcock called a
@@ -2354,25 +2375,23 @@ MacGuffin: a hopelessly complicated plot not meant to be
 figured out but that supplies a reason for many entertaining
 scenes.
 .
-.Bh "Multicolumn Processing"
+.Bh "Multi-column Processing"
 .ix %begin [ms] macros, multi-column processing %key ms macros, multi-column processing
 .ix %begin [troff] formatter, multi-column processing %key troff formatter, multi-column processing
 .ix %begin multi-column processing
 .LP
 While we're still on the subject of page transition, we
-should look briefly at how multicolumn processing works.
+should look briefly at how multi-column processing works.
 .PP
 .ix [.mk] request %key mk request
 .ix [.rt] request %key rt request
 .ix [troff] formatter, [.mk] request %key troff formatter, [.mk] request
 .ix [troff] formatter, [.rt] request %key troff formatter, [.rt] request
-Multiple columns are generally produced by using the mark
-and return mechanism\c
-\(em\c
+Macro packages generally produce multiple columns by using the mark
+and return mechanism\(em\c
 .CW \.mk
 and
-.CW \.rt \c
-\(em\c
+.CW \.rt \(em\c
 and by manipulating the line length and page offset for
 each successive column.
 The basic trick is to have the page bottom macro check if
@@ -2439,8 +2458,7 @@ Because two-column processing is likely to continue beyond
 a single page, we need to modify the page top macro to mark
 the top of the page and initialize (set to zero) the
 column count register.
-The two requests at the bottom of the definition have been
-added:
+Thus, we add two requests at the bottom of the definition:
 .Ps
 \&.de NP				\\" New Page Macro
 \&'sp \\\\n(HMu/2u
@@ -2544,8 +2562,8 @@ separated by a hyphen, into the string
 In this macro, we append a letter to that string.
 By default we add the letter
 .I a ,
-but we give the user the option to specify another letter
-as an argument to the macro, so pages can be numbered
+but we give users the option to specify another letter
+as an argument to the macro, so they can number pages
 3-4,3-4a,3-4b, and so on.
 To use the macro, enter it anywhere on the
 update page.
@@ -2565,23 +2583,23 @@ sets the
 number register to 1 as a flag to indicate update numbering is
 in effect.
 .PP
-This flag is tested in the page top macro for the next page,
-and if it is set, the original page numbering scheme is
-restored as follows:
+The page top macro tests this flag for the next page,
+and if it is set, it restores the original page numbering scheme
+as follows:
 .Ps
 \&.if \\\\n(Un=1 \\{\\
 \&.	ds NN \\\\\\\\n(sE-\\\\\\\\n(PN
 \&.	nr Un 0\\}
 .Pe
-Note that four backslashes are required in the number
+Note that the macro needs four backslashes in the number
 register interpolations used in defining
 .CW NN ,
-because the string definition is interpreted twice:
-once when the macro is defined;
-and once when it is executed.
+because it interprets the string definition twice:
+once when defining the macro;
+and once when executing it.
 .page 508
 .PP
-Keep this trick in mind because there are many cases in which
+Keep this trick in mind, because there are many cases where
 you can use the page bottom or page top macro to reset
 conditions that you don't want to carry across more than
 one page.
@@ -2602,7 +2620,7 @@ A widow is a single or partial line from the end of a
 paragraph left over at the start of the next page.
 An orphan is a single line from the start of a
 paragraph left alone at the bottom of a page.
-Both of these are considered poor page layout.
+Both of these are page layout problems.
 .PP
 As we've discussed, a macro package can take care of orphans
 by including an
@@ -2622,7 +2640,7 @@ In
 and
 .CW troff ,
 the only way you can handle this problem is to process
-each paragraph in a diversion, find out how long it was,
+each paragraph in a diversion, find out how long it is,
 then go back and break it up if necessary.
 This greatly increases processing time, and is probably
 not worth the effort.\**

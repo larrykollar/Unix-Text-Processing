@@ -31,8 +31,7 @@ The first website was launched in August 1991,
 four years after
 .I "Unix Text Processing"
 was published.
-The PDF format
-was introduced in January 1993.
+Adobe introduced the PDF format in January 1993.
 EPUB, a standard eBook format specification,
 was released in 2007.
 Typesetters are still around,
@@ -119,7 +118,7 @@ Spending time
 learning and using a command-line interface,
 new file formats, and new ways to edit content.
 .Li
-Abandoning the "one app to do it all" philosophy
+Abandoning the \[lq]one app to do it all\[rq] philosophy
 and embracing the tool chain.
 As carpenters, plumbers, and mechanics
 all need a collection of tools for their jobs,
@@ -306,7 +305,7 @@ of
 .CW nroff
 or
 .CW troff
-commands that can be piped to the formatter
+commands that you can pipe to the formatter
 to lay out the table or equations.
 The
 .CW tbl
@@ -380,9 +379,9 @@ UNIX
 that allow you
 to write and save what essentially amount to programs for
 manipulating text.
-The
+You can use the
 .CW ex
-editor can be used from within
+editor from within
 .CW vi
 to make global changes or complex edits.
 The next step is to use

@@ -23,12 +23,12 @@ Throughout this book, we've made extensive references to portions of the
 extended
 .CW ms
 macro package that we use in our technical writing business.
-These macros are used in conjunction with the
+We use these macros with the
 .CW format
 shell script to provide a complete document formatting environment.
 .PP
-This package was originally developed by Steve Talbott of Massachusetts
-Computer Corp. (MASSCOMP).
+Steve Talbott of Massachusetts Computer Corp. (MASSCOMP)
+originally developed this package.
 We have extended and generalized it to meet the document design needs of
 many different clients.
 .PP
@@ -62,12 +62,12 @@ macro package.
 A-level head, B-level head, and so on.
 .IP "\f(CW.Dr\fP
 Specify whether the current version is a draft.
-(Drafts are dated.)
+(Drafts have dates.)
 .IP "\f(CW.Fs\fP
-Start a figure.
+Start a numbered figure.
 .IP "\f(CW.Fe\fP \fItitle\fP
 Figure end.
-Figures are automatically numbered, and given the specified
+Figures have the specified
 .I title .
 .IP "\f(CW.Hl\fP [\fIc\fP]
 Print a horizontal line the width of the page, using character
@@ -76,9 +76,9 @@ Print a horizontal line the width of the page, using character
 .IP "\f(CW.IOC\fP [\fIstrings\fP]
 Start an interoffice memo.
 .IP "\f(CW.TO\fP
-List of names following
+Places the list of names following
 .CW ".TO """""
-are placed in separate distribution list.
+in a separate distribution list.
 .\" The printed copy of the UTP typesat the above line in
 .\" courier.  This must be a bug in the UTP.
 .\" /Andreas 2002-10-13
@@ -169,8 +169,7 @@ Start a NOTE of type
 (Review Note), or
 .CW P
 (Private Note).
-Review notes are printed in the text and summarized in a list at the
-end.
+Review notes appear in the text and in an end list.
 Private notes appear only in the end list.
 .
 .page 645
@@ -181,9 +180,9 @@ End a note.
 Print an overbar (over a string).
 .IP "\f(CW.Ps\fP [\fIindent\fP]
 Start a \(lqprintout\(rq (display).
-Text is printed in the
+Prints text in the
 .CW CW
-font and preserved as is\(emthere is no filling.
+font and preserves it as is\(emthere is no filling.
 .IP "\f(CW.Pe\fP
 End a printout.
 See
@@ -200,19 +199,18 @@ End a computer screen illustration begun with
 .CW .SS .
 .IP "\f(CW.SS\fP [\fIwidth\fP] [\fIheight\fP]
 Start a screen illustration (box with curved corners).
-If width and height are not specified, scale to size of contents.
+If you do not specify width and height, scale to size of contents.
 .\" .Rn "Book errata: missing full stop after close parenthesis.
 .\" Fixed by inserting full stop.  /Andreas 2002-10-13
 .IP "\f(CW.Tc\fP \fIlevel\fP
-Specify what level of heading is saved in the table of contents
+Specify the lowest level of heading to save in the table of contents
 (\f(CWAh\fP to \fPDh\fP).
 .IP "\f(CW.Ti\fP \fItext\fP
 Title\(emgoes in left page footer.
 .IP "\f(CW.St\fP \fItext\fP
 Subtitle\(emgoes in right page footer.
 .IP "\f(CW.Ts\fP \fItitle\fP
-Start a table with given caption.
-Tables are automatically numbered.
+Start a numbered table with given caption.
 .IP "\f(CW.Te\fP
 End a table.
 (Output a blank line.)

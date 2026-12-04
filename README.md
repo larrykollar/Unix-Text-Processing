@@ -59,7 +59,7 @@ intends to show how *roff, Markdown, and XML
 can work together to increase writer productivity
 while producing higher-quality documentation.
 
-The UTP Revival Release is
+The UTP Revival release is
 distributed according to the terms of the
 Creative Commons Attribution License.
 A copy of the license is available at

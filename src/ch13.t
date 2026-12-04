@@ -26,13 +26,12 @@ that lends itself to performing certain tasks
 better than other languages.
 Anyone can scan a reference page and
 quickly learn a language's syntax,
-but a close examination of programs written in that language
-is usually required
+but you should examine programs written in that language
 before you understand how to apply this knowledge.
 In this sense, a programming language
 is just another tool;
 you need to know not only how to use it,
-but also when and why it is used.
+but also when and why you use it.
 .PP
 You should learn more than one programming language,
 and how to leverage the strengths of each
@@ -71,7 +70,7 @@ in an hour or two.
 .Li
 You can find parsers
 for many document types,
-including XML and JSON, online.
+including XML, CSV, and JSON, online.
 .Le
 We have already looked at
 programs or scripts written for and executed by the shell,
@@ -83,7 +82,7 @@ As you learn the
 programming language,
 you might notice similarities and differences.
 .ix [awk], similarities~to [sed] %key awk, similarities to [sed]
-Not insignificantly, an
+An
 .CW awk
 script looks different from a shell script.
 The
@@ -115,7 +114,7 @@ a program that was written to solve certain kinds of problems
 for which adequate tools did not exist.
 The
 .CW awk
-program was designed for text-processing applications,
+program excels in text-processing applications,
 particularly those where information is structured in records and fields.
 The major capabilities of
 .CW awk
@@ -151,12 +150,13 @@ by 1 using the shell, you'd use the following line:
 .Ps
 x=`expr $x + 1`
 .Pe
+.\" XXX test: true for Bash, csh, zsh? Or x=$x+1 works?
 .LP
 The
 .CW expr
 .ix [expr] command %key expr command
-command is a UNIX program that is executed as a
-separate process returning the value of its arguments.
+command is a UNIX program, executed as a
+separate process, returning the value of its arguments.
 In
 .CW awk ,
 you write:
@@ -166,7 +166,7 @@ you write:
 .LP
 This is the same as
 .CW "x = x + 1" .
-(This form could also be used in
+(You can also use this form in
 .CW awk ).
 .
 .Ah "Invoking \f(CBawk\fP"
@@ -181,7 +181,7 @@ You can enter
 .CW awk
 from the command line, or from inside a shell script.
 .Ps
-$ \f(CB]awk\fP '\f[I]program\fP' \f[I]files\fP
+$ \f(CB]awk\fP [\fIoptions\fP] ['\f[I]program\fP'] \f[I]files\fP
 .Pe
 .LP
 It reads input a line at a time from one or more
@@ -203,7 +203,7 @@ $ \f[CB]awk '{print}' sample\fP	\fIPrints all lines in \fPsample \f[I]file\fP
 .TA
 .Pe
 .LP
-The procedure is placed within braces.
+Place the procedure within braces.
 If the procedure is missing,
 .CW awk
 prints lines matching the pattern:
@@ -219,12 +219,11 @@ The
 program allows you to specify zero, one, or two
 pattern addresses, just like
 .CW sed .
-Regular expressions are
-placed inside a pair of slashes (/).
+Place regular expressions inside a pair of slashes (/).
 In
 .CW awk ,
 patterns can
-also be made up of expressions.
+also consist of expressions.
 An expression (or a primary
 expression so as not to confuse it with a regular expression)
 can be a string or numeric constant (for example,
@@ -257,10 +256,9 @@ In this example,
 .CW awk
 performs the third procedure
 on all input lines.
-Usually, multi-line
+You should save multi-line
 .CW awk
-scripts are saved
-in a separate file and invoked using the
+scripts in a separate file and invoke them using the
 .CW -f
 option:
 .Ps
@@ -280,9 +278,7 @@ each line of input into fields.
 In the simplest case,
 each field contains a single word,
 delimited by a blank space.
-The
-.CW awk
-program allows you to reference these fields
+You can reference these fields
 by their position in the input line,
 either in patterns or procedures.
 The symbol
@@ -297,7 +293,7 @@ to individual fields.
 We'll demonstrate some of these capabilities by building an
 .CW awk
 program to search through a list of acronyms in a file.
-Each acronym is listed along with its meaning.
+It lists each acronym along with its meaning.
 If we print the first field of each line,
 we'll get the name of the acronym:
 .Ps
@@ -431,6 +427,7 @@ Parameters passed to an
 program are specified
 .I after
 the program.
+.\" XXX -v option? I guess I need to study POSIX. -- LK 20261123
 The search variable is set up to pass the first
 argument on the command line to the
 .CW awk
@@ -456,10 +453,10 @@ could be set to the string
 .CW CICS
 or
 .CW BASIC ),
-we have a program that is fairly generalized.
+we have a fairly generalized program.
 .page 391
 .PP
-Notice that we had to test the parameter as a string
+We had to test the parameter as a string
 .CW "$1 == search" ). (
 This is because we can't pass the parameter inside
 a regular expression.
@@ -479,21 +476,22 @@ search=$1
 awk '$1 ~ /'"$search"'/' acronyms
 .Pe
 .LP
-This program works the same as the prior version (with the
-exception that the argument is evaluated inside a regular
+This program works the same as the prior version
+(but evaluates the argument inside a regular
 expression).
-Note that the first line of the script makes the
-variable assignment before
-.CW awk
-is invoked.
+.\" XXX Does shell or awk do the evaluation? Important.
+Note that the first line of the script assigns the
+variable before invoking
+.CW awk .
 In the
 .CW awk
-program, the shell variable is enclosed within single,
+program, enclose the shell variable within single,
 then double, quotation marks.
 These quotes cause the shell to insert the value of
 .CW $search
-inside the regular expression before it is interpreted by
-.CW awk .
+inside the regular expression before
+.CW awk
+interprets it.
 Therefore,
 .CW awk
 never sees the shell
@@ -520,7 +518,7 @@ there is a convoluted work-around waiting to be figured out.
 .LP
 The
 .CW awk
-program is oriented toward data arranged in fields and records.
+program works with data arranged in fields and records.
 A record is normally a single line of input,
 consisting of one or more fields.
 The field separator is a
@@ -543,8 +541,8 @@ But that is what we'd like to be able to do.
 .PP
 This requires that we change the input file using another
 character (other than a blank) to delimit fields.
-A tab is frequently used as a field separator.
-We'll have to insert a
+A tab is a common alternative field separator.
+We have to insert a
 tab between the first and second fields:
 .Ps
 $ \f(CBcat acronyms\fP
@@ -567,15 +565,14 @@ using the -F option:
 $ \f[CB]awk -F"|\(em\(em|" '$1 == search {print $2}' search=$1 acronyms\fP
 .Pe
 .LP
-Note that
-.CW |\(em\(em|
-is entered by typing a double quotation
-mark, pressing
+To enter a tab on the command line,
+type a double quotation mark,
+press
 .I Ctrl-V
 and then the
 .I TAB
-key, and typing a double quotation mark.
-
+key,
+then type a double quotation mark.
 This makes the tab character (represented in the example as
 .CW |\(em\(em| )
 the exclusive field separator; spaces no longer
@@ -586,6 +583,7 @@ enhancements, let's see how the program works:
 $ \f(CBawkronym GIGO\fP
 Garbage In, Garbage Out
 .Pe
+.ix %end [awk], [awkronym] script %key awk, [awkronym] script
 .
 .Ah "System Variables"
 .ix [awk], system variables %key awk, system variables
@@ -593,7 +591,7 @@ Garbage In, Garbage Out
 The
 .CW awk
 program defines a number of special variables that
-can be referenced or reset inside a program.
+you can reference or reset inside a program.
 See Table 13-1.
 .Ts "\f(CBawk\fP System Variables
 .TS
@@ -620,20 +618,20 @@ You can set
 .CW FS
 inside the program as well as from the command line.
 .PP
-Typically, if you redefine the field or record separator,
-it is done as part of a
+Typically, you redefine the field or record separator
+as part of a
 .CW BEGIN
 procedure.
 .ix [awk], [BEGIN] procedures %key awk, [BEGIN] procedures
 The
 .CW BEGIN
-procedure allows you to specify an action that is performed
-before the first input line is read.
+procedure allows you to specify an action to perform
+before reading the first input line.
 .Ps
 BEGIN { FS = "|\(em\(em|" }
 .Pe
 .LP
-You can also specify actions that are performed after all
+You can also specify actions to perform after all
 input is read by defining an
 .CW END
 procedure.
@@ -641,7 +639,6 @@ procedure.
 The
 .CW awk
 command sets the variable
-.ix %end [awk], [awkronym] script %key awk, [awkronym] script
 .CW NF
 to the number of fields on the current line.
 Try running the following
@@ -686,10 +683,10 @@ In many
 .CW awk
 programs, a loop is a commonly used procedure.
 .PP
-The
+Use the
 .CW while
 .ix [awk], [while]~loops %key awk, [while] loops
-statement can be employed to build a loop.
+statement to build a loop.
 For instance, if we want to perform a procedure three times,
 we keep track of how many times we go through the loop
 by incrementing a variable at the bottom of the loop,
@@ -706,10 +703,10 @@ the input line three times.
 	}
 .Pe
 .LP
-Braces are required inside the loop to describe a procedure
+Braces set boundaries inside the loop to describe a procedure
 .ix expression operators, in~[awk] %key expression operators, in awk
 consisting of more than a single action.
-Three operators are used in this program:
+This program uses three operators:
 .CW =
 assigns the value 1 to the variable
 .CW i ;
@@ -719,14 +716,16 @@ compares the value of
 to the constant 3; and
 .CW ++
 increments the variable by 1.
-The first time the
+The first time
+.CW awk
+encounters the
 .CW while
-statement is encountered,
+statement,
 .CW i
 is equal to 1.
 Because the expression
 .CW "i <= 3"
-is true, the procedure is performed.
+is true, it performs the procedure.
 The last action of the procedure is to increment the variable
 .CW i .
 The
@@ -746,9 +745,9 @@ loop serves the same purpose as a
 .CW while
 loop, but its syntax is more compact
 and easier to remember and use.
-Here's how the previous
+Here's how to restructure the previous
 .CW while
-statement is restructured as a
+statement as a
 .CW for
 loop:
 .Ps
@@ -834,9 +833,9 @@ the one in which we inserted a tab character
 between the first and second fields.
 Because we did not change the default field separator,
 .CW awk
-interpreted the tab or blank as a field separator.
-This allows you to write programs in which
-the special value of the tab is ignored.
+interpreted the tab or space as a field separator.
+This allows you to write programs that ignore
+the special value of the tab.
 .PP
 If you want to print all but the first field,
 and you know there's a tab between the first and second fields,
@@ -852,9 +851,10 @@ Garbage In, Garbage Out
 Generalized Information Retrieval Language
 .\|.\|.
 .Pe
+.\" XXX SAY WHAT??? Why not just use awk -F"\t" '{ print $2 }' ?? --LK 20261123
 The
 .CW sub
-function, that we'll discuss later in this section,
+function, that we'll discuss later,
 replaces the results of the regular expression
 specified in the first argument
 by the string specified in the second argument.
@@ -897,7 +897,7 @@ In the next example, we use the
 .CW if
 statement to test whether
 the current field is equal to the argument.
-If it is, the current record and field number are printed.
+If it is, it prints the current record and field number.
 .Ps
 awk '{ for (i = 1; i <= NF; i++) {
 	if ($i == search) {
@@ -1017,7 +1017,7 @@ In
 .CW awk ,
 unlike several other programming
 languages, variables do not have to be initialized
-before they are referenced in a program.
+before referencing them in a program.
 In the previous program, we evaluated
 .CW lastword
 at the top, although it was not actually
@@ -1026,7 +1026,7 @@ The
 .CW awk
 program initialized the variable,
 setting it to the null string or 0,
-depending upon whether the variable is referenced as a
+depending upon whether you reference the variable as a
 string or numeric value.\**
 .FS
 If you use a construct like
@@ -1039,7 +1039,7 @@ you can still perform arithmetic functions on it like
 An array is a variable that allows
 you to store a list of items or elements.
 An array is analogous to a restaurant menu.
-Each item on this menu is numbered:
+Each item on this menu has a number:
 .DS I
 	#1	tuna noodle casserole
 
@@ -1163,17 +1163,19 @@ for ( name in acro_desc )
 }' acronyms $*
 .Pe
 .LP
-The current filename is stored in the system variable
-.CW FILENAME .
-The procedure within the first conditional statement
-is only performed while input is taken from
+The system variable
+.CW FILENAME
+contains the current filename.
+The script only performs the procedure
+within the first conditional statement
+while taking input from
 .CW acronyms .
 The
 .CW next
 statement ends this procedure by
 reading the next line of input from the file.
 Thus, the program does not advance beyond this procedure
-until input is taken from a different file.
+until taking input from a different file.
 .PP
 The purpose of the first procedure
 is to assign each acronym
@@ -1195,11 +1197,10 @@ An
 .CW if
 statement compares the current field to
 the current element of the array;
-if they are equal, then the line is printed.
+if they are equal, it prints the line.
 .PP
-The line is printed each time an acronym is found.
-In our test example, because there were
-two acronyms on a single line, the one line is duplicated.
+If there are two acronyms on a single line,
+as in our test example, the line prints twice.
 To change this, we could add
 .CW next
 after the
@@ -1254,7 +1255,10 @@ That is, given the name of the acronym, we can locate the element
 .page 398
 corresponding to the description.
 Thus the expression
-.CW acro_desc[GIGO]
+.CW acro_desc["GIGO"]
+.\" The original didn't quote the key,
+.\" so it would have been equivalent to acro_desc[0]
+.\" (unless GIGO was a variable). --LK 20261124
 accesses
 .CW "Garbage In, Garbage Out" .
 .PP
@@ -1267,6 +1271,8 @@ for ( name in acro_desc )
 		}
 print $0
 .Pe
+.\" Personally, I would have used {} in each for statement,
+.\" but maybe they were trying to save bytes in 1987. --LK 20261124
 .PP
 Just like the previous version, we loop through the elements
 of the array and the fields for each record.
@@ -1315,12 +1321,14 @@ acro_desc[name] = name
 In this instance, we make the element equal
 to the subscript.
 Thus,
-.CW acro_desc[BASIC]
+.CW acro_desc["BASIC"]
+.\" see above
 is equal to
 .I "Beginner's All-Purpose Symbolic Instruction Code"
 at the beginning of the procedure, and equal to
-.I BASIC
+.I \[dq]BASIC\[dq]
 if a match has been made.
+.\" XXX test: what does the second part of this sentence mean?
 There are two places where we test the element
 against the subscript with the expression
 .CW "(acro_desc[name] != name)" .'' ``
@@ -1350,7 +1358,7 @@ Another problem that we can anticipate
 is that we might produce lines that exceed 80 characters.
 After all, the descriptions are quite long.
 We can find out how many characters are in a string,
-fusing a built-in
+using a built-in
 .CW awk
 function,
 .CW length .
@@ -1361,8 +1369,8 @@ to evaluate the length of the current input record, we specify:
 length($0)
 .Pe
 .LP
-The value of a function can be assigned to a variable or put
-inside an expression and evaluated.
+You can assign the value of a function to a variable,
+or put it inside an expression and evaluate it.
 .Ps
 if ( length($0) > 70 ) {
 	if ( i > 2 )
@@ -1372,8 +1380,8 @@ if ( length($0) > 70 ) {
 	}
 .Pe
 .LP
-The length of the current input record is evaluated
-after the description has been concatenated.
+After concatenating the description,
+this code evaluates the length of the current input record.
 If it is greater than 70 characters,
 then two conditions test where to put the newline.
 The first procedure concatenates
@@ -1505,7 +1513,7 @@ case $# in
 2) proj=$1; hrs=$2;;
 esac
 set `who am i`; name=$1; month=$3; day=$4;
-.\" XXX test: "set `who am i`" bears no resemblance to line 1555
+.\" XXX test: "set `who am i`" bears no resemblance to line 1565
 .\" XXX bash on Ubuntu ignores "who am i" and dumps the variable list
 .\" XXX bash on Ubuntu only recognizes `whoami`
 echo $name"\\t"$month $day"\\t"$hrs"\\t"$proj>>$HOME/daily
@@ -1513,7 +1521,7 @@ echo $name"\\t"$month $day"\\t"$hrs"\\t"$proj>>$HOME/daily
 .LP
 The
 .CW case
-statement checks how many arguments are entered
+statement counts the number of arguments entered
 on the command line.
 If an argument is missing,
 the script prompts the user to enter a value.
@@ -1535,13 +1543,12 @@ The
 command waits for user input,
 terminated by a carriage return,
 and assigns it to a variable.
-Thus, the variables
+Thus, the end of the
+.CW case
+statement defines the variables
 .CW proj
 and
-.CW hrs
-are defined by the end of the
-.CW case
-statement.
+.CW hrs .
 .PP
 Use the
 .CW set
@@ -1671,7 +1678,7 @@ The
 .CW awk
 program offers an alternative print statement,
 .CW printf ,
-which is borrowed from the C programming language.
+borrowed from the C programming language.
 .
 .Bh "Formatted Print Statements"
 .ix [awk], formatted print~statement %key awk, formatted print statement
@@ -1750,7 +1757,7 @@ END {
 .LP
 Notice that literals, such as the string
 .CW "Total Hours" ,
-are placed in the first part, with the format specification.
+appear in the first part, with the format specification.
 .PP
 Just as we use the
 .CW END
@@ -1763,8 +1770,8 @@ BEGIN { FS="\t"
 	}
 .Pe
 .LP
-This shows an alternative way to handle strings.
-The following formatted report is displayed:
+This shows an alternative way to handle strings,
+displaying the following formatted report:
 .Ps
 		PROJECT		 HOURS
 
@@ -1811,12 +1818,12 @@ Another aspect of incorporating defensive techniques is error
 handling.
 In other words, what do we want to have happen after
 the program detects an error?
-The previous condition is set up so that if the procedure
-is not executed, the next line of input is read.
+The previous condition reads the next line of input
+if it does not execute the procedure.
 In this example, the program keeps going,
 but in other cases you might want the program
 to print an error message and halt
-if such an error is encountered.
+if it encounters an error.
 .PP
 However, a distinction between \(lqprofessional\(rq
 and \(lqamateur\(rq programmers might be useful.
@@ -1892,7 +1899,7 @@ The regular
 .CW print
 command is more convenient
 for specifying literals, such as formatting codes,
-because the newline is automatically provided.
+because it automatically provides the newline.
 Because this program writes to standard output,
 you could pipe the output directly to
 .CW nroff /\c
@@ -2004,7 +2011,7 @@ the value of the variable
 .CW amount .
 If this procedure prints a line,
 it reads the next line from standard input.
-Lines not matching the pattern are passed through.
+Lines not matching the pattern pass through.
 Let's look at how
 .CW addem
 works:
@@ -2162,19 +2169,19 @@ substr	Substring extraction
 .Te
 .KE
 .LP
-The number of elements returned by the function
-is saved in the
+The
+.CW split
+function saves the number of elements returned in the 
 .CW sv
 variable.
 This allows us to test that there are three subvalues.
-If there are not, the
+Otherwise, the script executes the
 .CW else
-statement is executed,
-printing the error message to the screen.
+statement, printing the error message to the screen.
 .PP
 Next, we assign the individual elements of the array
 to a specific variable.
-This is mainly to make it easier to remember
+This makes it easier to remember
 what each element represents.
 .Ps
 title = order[1]
@@ -2182,7 +2189,7 @@ copies = order[2]
 price = order[3]
 .Pe
 .LP
-Then a group of arithmetic operations are performed on these
+Then, the script performs a group of arithmetic operations on these
 values.
 .Ps
 amount = copies * price
@@ -2192,7 +2199,7 @@ vol[title] += copies
 amt[title] += amount
 .Pe
 .LP
-These values are accumulated until the last input record is read.
+It accumulates these values until the last input record is read.
 The
 .CW END
 procedure prints the report.
@@ -2343,9 +2350,9 @@ When
 encounters syntax errors, it tells you that it is
 \(lqbailing out.\(rq
 Usually, it prints the line number associated with the error.
-Syntax errors can be caused
-by a variety of mistakes, such as forgetting to quote strings
-or to close a procedure with a brace.
+A variety of mistakes, such as forgetting to quote strings
+or to close a procedure with a brace,
+can cause syntax errors.
 Sometimes, it can be as minor as an extra blank space.
 The
 .CW awk
@@ -2364,8 +2371,8 @@ Segmentation fault-core dumped.
 Not to worry.
 Although your program has failed badly, you have
 not caused an earthquake or a meltdown.
-An image of \(lqcore\(rq memory at the time of the error
-is saved or dumped in a file named
+The system saves an image of \(lqcore\(rq memory at the time of the error
+in a file named
 .CW core .
 Advanced programmers can use a debugging program to examine
 this image and determine where in memory the fault occurred.
@@ -2450,5 +2457,5 @@ sed	's/ @@@\\([.,!;]\\)/\\1/g'
 .ix %end [awk], debugging %key awk, debugging
 .ix %end debugging, in~[awk] %key debugging, in awk
 .
-.\" XXX new section for parsing CSV & XML
-.\" XXX suggest /usr/local/lib/awk/ for the parsers
+.\" XXX TODO: new section for parsing CSV & XML
+.\" XXX TODO: suggest /usr/local/lib/awk/ for the parsers

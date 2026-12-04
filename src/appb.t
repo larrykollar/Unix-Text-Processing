@@ -384,8 +384,8 @@ Number of output lines (\fIn\fP\(>=0) or turn numbering off (\fIn\fP=0).
 \fIs\fP sets separation of numbers and text; \fIi\fP sets indent of
 text.
 .IP "\f(CW.nn\fP \fIn\fP" \n(iN
-Do not number next \fIn\fP lines, but keep track of numbering sequence,
-which can be resumed with \f(CW.nm+0\fP.
+Do not number next \fIn\fP lines, but keep track of the numbering sequence.
+Resume numbering with \f(CW.nm+0\fP.
 .IP "\f(CW.nr\fP \fIr n\fP [\fIm\fP]" \n(iN
 Assign the value \fIn\fP to number register \fIr\fP and optionally
 set autoincrement to \fIm\fP.
@@ -988,11 +988,12 @@ Performs various page top resets, and calls \f(CW.PT\fP.
 .IP \f(CW.PT\fP \n(iN
 Page titles.
 Contains running headers.
-Can be redefined.
+You can redefine this to create custom headers.
 Invoked by \f(CW.NP\fP at \f(CW\en(HMu\fP from the top of the page.
 .IP \f(CW.BT\fP \n(iN
 Bottom titles.
-Continuous running footers.
+Contains running footers.
+You can redefine this to create custom footers.
 Invoked by trap at \f(CW\en(FMu/2u\fP from the bottom of the page.
 .IP \f(CW.FO\fP \n(iN
 Footer.
@@ -1236,7 +1237,9 @@ Use \fItext\fP for formal closing.
 Setup default footnote format.
 .IP "\f(CW.FS\fP [\fIc\fP]" \n(iN
 Start footnote using \fIc\fP for indicator.
-Default is numbered footnote.
+Omit
+.CW c
+to use numbered footnotes.
 .IP "\f(CW.FE\fP" \n(iN
 End footnote.
 .IP "\f(CW.FG\fP [\fItitle\fP]" \n(iN
@@ -1425,7 +1428,7 @@ Produce reference page.
 .IP "\f(CW.S\fP [\fIn\fP] [\fIm\fP]" \n(iN
 Set point size to \fIn\fP and vertical spacing to \fIm\fP (\f(CWtroff\fP
 only) (defaults: 10 on 12).
-Alternatively, either argument can be specified as \(+-\fIn\fP/\fIm\fP
+Alternatively, you can specify either argument as \(+-\fIn\fP/\fIm\fP
 to increment/decrement current value, \f(CWD\fP to use default,
 \f(CWC\fP to use current value, \f(CWP\fP to use previous value.
 .IP "\f(CW.SA\fP [\fIn\fP]" \n(iN
@@ -1468,7 +1471,7 @@ Generate table of contents.
 Title of memorandum follows on next line.
 .IP "\f(CW.TM\fP [\fIn\fP]" \n(iN
 Number a technical memorandum \fIn\fP.
-(Up to nine may be specified.)
+(You can specify up to nine.)
 .IP "\f(CW.TP\fP" \n(iN
 Top-of-page macro.
 .IP "\f(CW.TX\fP" \n(iN
@@ -1869,7 +1872,8 @@ center, tab(:);
 l:l.
 \f(CW.xx\fP:T{
 .ll 4.5i
-\f(CWtroff\fP commands may be used (such as \f(CW.sp #\fP and \f(CW.ce
+You can use
+\f(CWtroff\fP commands (such as \f(CW.sp #\fP and \f(CW.ce
 #\fP).
 Do not use macros, unless you know what you're doing.
 T}
@@ -1955,7 +1959,7 @@ Re Im and if for det\fP
 .poE
 .fi
 .PP
-Greek letters can be printed in uppercase or lowercase.
+You can print Greek letters in uppercase or lowercase.
 To obtain Greek letters, spell them out in the case you want:
 .poS
 .TS
@@ -2122,11 +2126,11 @@ You can specify a line, for example, with direction, magnitude, and
 starting point, yet often achieve the same effect by stating ``from
 \fIthere\fP to \fIthere\fP.''
 .PP
-Full descriptions of primitive objects in \f(CWpic\fP can be ended by
+You can end full descriptions of primitive objects in \f(CWpic\fP by
 starting another line, or by the semicolon character (\f(CW;\fP).
-A single primitive description can be continued on the next line,
-however, by ending the first with a backslash character (\f(CW\e\fP).
-Comments may be placed on lines beginning with \f(CW#\fP.
+You can continue a single primitive description on the next line
+by ending the first with a backslash character (\f(CW\e\fP).
+Lines beginning with \f(CW#\fP are comments.
 .\" _page 622
 .
 .Bh "\f(CWpic\fP Macros"
@@ -2252,7 +2256,7 @@ T}
 :
 \f(CWfrom\fP \fIpoint1\fP \f(CWto\fP \fIpoint2\fP:T{
 Specifies the primitive to be drawn from \fIpoint1\fP to \fIpoint2\fP.
-Points may be expressed as Cartesian coordinates or in respect to
+Express points either as Cartesian coordinates, or in respect to
 previous objects.
 T}
 :
@@ -2303,9 +2307,10 @@ l:l.
 .Bh "Object Blocks"
 .ix	[pic] preprocessor, defining object~blocks %key pic preprocessor, defining object blocks
 .ix	[pic] preprocessor, labeling objects %key pic preprocessor, labeling objects
-A complex object that is the combination of several primitives (for
-example, an octagon) can be treated as a single object by declaring it
-as a block:
+You can treat a complex object
+that is the combination of several primitives
+(for example, an octagon) as a single object
+by declaring it as a block:
 .poS
 .nf
 \f(CWObject:\fP[
@@ -2317,12 +2322,12 @@ as a block:
 .fi
 .poE
 Brackets are delimiters.
-Note that the object is declared as a proper noun, so it should begin
+Note that the object is a proper noun, so begin it
 with a capital letter.
 .
 .Bh Macros
 .ix	[pic] preprocessor, defining macros %key pic preprocessor, defining macros
-The same sequence of commands can be repeated by using macros.
+Macros define a repeatable sequence of commands.
 The syntax is:
 .poS
 .nf
@@ -2337,7 +2342,7 @@ The syntax is:
 .\" _page 625
 In this example, we have used the percent sign (\f(CW%\fP) as the
 delimiter,
-but any character that is not in the description may be used.
+but you can use any character that is not in the description.
 .PP
 Macros can take variables, expressed in the definition as ``$1'' through
 ``$9''.
@@ -2352,8 +2357,8 @@ Thus, the point (0,0) moves down and right on the drawing,
 as the picture places objects
 above and to the left of the first object.
 .PP
-All points are ultimately translated by the formatter into x- and
-y-coordinates.
+The formatter ultimately translates
+all points into x- and y-coordinates.
 You may therefore refer to a specific point in the picture by
 incrementing or decrementing the coordinates, i.e., \f(CW2nd ellipse -
 (3,1)\fP.

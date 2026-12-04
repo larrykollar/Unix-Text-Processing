@@ -1,5 +1,5 @@
 *.swp
 *.out
 *.bak
-junk.*
+junk*
 test

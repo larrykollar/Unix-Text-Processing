@@ -155,14 +155,13 @@ you get.\[rq]
 .FE
 Or had to make a change to a document
 after it was \(lqpasted up\(rq with PageMaker?
-.\" The following is probably obsolete.
+.\" XXX The following is probably obsolete.
 Or had to wait while Microsoft Word reformats
 an entire document after you change the margins?
 .PP
-Because
+Because you can edit
 .CW troff
-codes can be edited,
-just like any other text in a file,
+codes the same way as any other text in a file,
 you can easily change your mind about formatting
 and make global changes.
 Once you have mastered the art of writing macros,
@@ -220,18 +219,30 @@ It is perhaps this same feeling of
 independence\(emlet me do it myself\(emthat the UNIX
 environment fosters in its users.
 There are many quite capable software environments
-that are packaged to keep users out.
+that keep users out of the internals.
 In some ways, the secret of UNIX
 is that its working parts are visible.
 The UNIX environment,
 .page 544
 like the VW Beetle,
-is designed so users can take it
-apart and put it back together.
+allows users to modify it
+to suit their application.\**
+.FS
+The wide variety of Linux and BSD distributions,
+or \[lq]distros,\[rq] reflect this.
+Some are server-oriented (Red Hat Linux),
+others focus on security (OpenBSD),
+still others on running on the widest possible
+variety of hardware (NetBSD),
+and some focus on end-user workstations (Ubuntu Linux
+and others).
+Starting from an appropriate platform,
+you can customize it for a perfect fit.
+.FE
 UNIX is a philosophy of computing.
 As we've stressed again and again,
 UNIX provides general-purpose tools,
-all of which are designed to work together.
+all of which can work together to produce custom results.
 .PP
 No single program, however well thought out,
 solves every problem.
@@ -288,7 +299,7 @@ The beauty of UNIX, though, is that you don't have to
 stretch the limits of
 .CW troff
 to do everything necessary to produce a book.
-Just as editing is separated from formatting, you can
+Just as editing and formatting tools are separate, you can
 separate processing the table of contents and the index
 from formatting the rest of the text.
 .PP
@@ -298,8 +309,8 @@ formatter provides the basic mechanisms for producing the
 raw material\(emthe lists of headings or index terms,
 accompanied by the
 page numbers on which they occur.
-However, the actual saving and processing of the raw
-material is done with
+However, you do the actual saving and processing of the raw
+material with
 .CW make ,
 .CW sed ,
 .CW awk ,
@@ -347,13 +358,16 @@ the matching
 lines into separate files.
 True error messages should be sent back to the screen, and
 the temporary file removed.
+.\" Obsolete. It's far easier to format the whole shebang now,
+.\" unless you have an absolute unit of a book. This whole
+.\" section needs to go. -- LK 20261201
 .PP
-The trick here is naming the files into which the saved
-data is stored by
-.CW sed .
+The trick here is naming the files that
+.CW sed
+stores into the saved data.
 It is not appropriate to just
 append table of contents data to one file,
-because we can reformat a document many times\
+because we can reformat a document many times
 while rewriting and revising it.
 Instead, we want to have a unique table of contents file
 and a unique index file for each source file that
@@ -489,13 +503,14 @@ Apple LaserWriter.
 This is included as an aside, to give you an idea of how
 this is done).
 .PP
-The contents of the
+You can either assemble
+the contents of the
 .CW toc ,
 .CW figlist ,
 and
 .CW tablist
-directories can be assembled into a complete table of
-contents, or formatted on the spot for a chapter-level
+directories into a complete table of
+contents, or format them on the spot for a chapter-level
 table of contents.
 We can use the following simple sequence of commands
 (which could be saved into a shell script):
@@ -536,6 +551,7 @@ Chapter 2 Getting Started with Alcuin
 \&.
 \&.
 .Pe
+.\" xXX end obsolete section
 The index requires more serious postprocessing.
 .ix indexing
 .
@@ -559,9 +575,10 @@ came out in Oct 1986 (40 years ago, happy b-day!) but Tim
 might not have been aware of it until after UTP was published.
  --LK 2026 Oct 28
 ..
-It is relatively simple to assemble the components of a
-table of contents into sequential order, but it is much
-more difficult to process the index entries, because they
+Assembling the components of a table of contents
+into sequential order is easy,
+but processing index entries is
+more difficult, because they
 must be sorted and manipulated in a variety of ways.
 .PP
 This is one of the most complex tasks presented in this
@@ -608,14 +625,14 @@ at least, and
 perhaps several in between if the discussion spans
 several pages.
 .PP
-In our example, entries are saved into the three files
+Our example saves entries into the three files
 .CW ch01 ,
 .CW ch02 ,
 and
 .CW ch03
 in the order in which they appear in the respective
 input files.
-The indexing term entered by the user is printed,
+It prints the indexing term entered by the user,
 separated from the current page number by a tab.
 Certain cross reference entries do not have a page
 number.
@@ -771,7 +788,7 @@ For instance, the simple
 .CW sort
 command that we showed above obviously works fine on our
 limited sample of entries.
-And while it is designed to process entries with
+And while it does process entries with
 section-page numbering
 .I 4-1,4-2,4-3 ), (
 this command also works fine when sorting entries with
@@ -1251,8 +1268,8 @@ of a primary entry changes and prints a heading.
 As you may have noticed, in the output of the previous
 script, secondary entries were indented by three leading
 spaces.
-They can be excluded from consideration at the outset
-by the condition:
+To exclude them from consideration at the outset,
+use the condition:
 .Ps
 if ($0 !~ /^ .*/) {
 .Pe
@@ -1297,9 +1314,9 @@ looking at the source file (although we should save it
 to allow manual fine-tuning if necessary).
 .PP
 .ix %begin [sed] editor, used~in indexing script %key sed editor, used in indexing script
-A simple
+Use a simple
 .CW sed
-script can be used for these final touches:
+script for these final touches:
 .Ps
 sed "1i\\\\
 \&.Se \\"\\" \\"Index\\"\\\\
@@ -1440,7 +1457,7 @@ However, there is no need to keep individual
 .CW awk
 and
 .CW sed
-scripts; they can be combined into a single shell program
+scripts; you can use a single shell program
 by piping the output of one portion to another,
 within the shell program.
 .ix [format] shell~script %key format shell script
@@ -1617,6 +1634,8 @@ bit pad (see input devices)#
 .sp
 \(bu
 .ch18@end
+.\" XXX end section to replace. I'm leaning more and more
+.\" XXX toward using CSTR 128's indexing scripts.
 .
 .Ah "Let \f[CB]make\fP Remember the Details"
 .ix [make] command, coordinating final book~production~with %key make command, coordinating final book production~with
@@ -1651,18 +1670,14 @@ changes to a file that never make it into the printed
 book.
 .\" Not so odd, even with modern tools. --LK 2026 Oct 29
 .Li
-The book was proofed using whatever automatic tools
-we have provided, including the
-.CW proof
-and
-.CW double
-shell scripts (or
-.CW wwb
-if you have it).
+We have proofed the book using automatic tools,
+including the \[lq]Writer's ScriptBench\[rq] scripts.
 All \(lqreview notes\(rq embedded in the text are
-satisfied and removed.
+addressed and removed.
 .Li
-The table of contents and index are up-to-date and printed.
+Subject matter experts (SMEs) had the opportunity
+to look through the book and comment on technical issues,
+whether or not they did.
 .Le
 .RE
 You can probably think of others as well.
@@ -2011,11 +2026,10 @@ formatter options.
 .Ah "Where to Go from Here"
 Large as this book is, it is far from comprehensive.
 We have covered the basic editing and formatting tools
-in some detail, but even there, topics have been
-glossed over.
+in some detail, but even there, we glossed over some topics.
 And when it comes to the more advanced tools, programs
-not explicitly designed for text processing, much
-has been left out.
+not explicitly designed for text processing,
+we omitted much.
 .page 568
 .PP
 The sheer size and complexity of UNIX is one of its
@@ -2029,4 +2043,6 @@ be endlessly fascinating.
 The subject and the method of inquiry become ever more
 intertwined, until, in Yeats's immortal phrase:
 .PP
+.I
 How can you know the dancer from the dance?
+.R

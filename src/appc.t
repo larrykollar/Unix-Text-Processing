@@ -224,7 +224,7 @@ Specifies the type of terminal.
 Create a function called
 .I name
 that consists of the commands enclosed in braces.
-The function can be invoked by name within the current script.
+You can invoke the function by name within the current script.
 .
 .Ch "Built-in Commands"
 .IP \fIfile \n(iN
@@ -431,7 +431,8 @@ Stop execution of current shell function and return to calling level.
 With no arguments,
 .CW set
 prints the values of all variables known to the current shell.
-The following options can be enabled (-option) or disabled (+option).
+Enable the following options with (-option)
+or disable them with (+option).
 .\" .Rn "Markup problem: don't know -ms well enough to copy book.
 .\" Fixed.  /Andreas 2002-10-02
 .RS
@@ -583,14 +584,14 @@ and
 .I n2
 are algebraically
 equal.
-Any of the comparisons
+You can use any of the comparisons
 .CW -ne ,
 .CW -gt ,
 .CW -ge ,
 .CW -lt ,
 and
 .CW -le
-may be used in place of
+in place of
 .CW -eq .
 .RE
 .IP \f(CWtimes \n(iN

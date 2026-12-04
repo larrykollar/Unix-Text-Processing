@@ -76,8 +76,7 @@ making modifications and improvements.
 .PP
 The
 .CW pic
-preprocessor was originally designed
-to produce output on a typesetter.
+preprocessor originally produced output on a typesetter.
 In modern times, graphics displays\**
 .FS
 GhostScript is available on all modern UNIX systems.
@@ -92,8 +91,8 @@ drawings.
 .PP
 As a preprocessor,
 .CW pic
-is a program that processes a specific portion of an input
-file before the whole document goes to the
+processes a specific portion of an input
+file before it goes to the
 .CW troff
 formatter.
 (The
@@ -300,11 +299,11 @@ program understands any number to be in inches.
 .ix [pic] preprocessor, units~of measure %key pic preprocessor, units of measure
 You specify the size of a circle by giving its
 .CW radius ,
-which can be abbreviated as
+which you can abbreviate as
 .CW rad ,
 or its
 .CW diameter ,
-which can be abbreviated as
+which you can abbreviate as
 .CW diam .
 The previous input produces a circle twice the size of
 the standard circle:
@@ -498,7 +497,7 @@ produces a dashed line:
 .PS
 line dashed "sign here" below
 .PE
-If the attributes of texture are followed by a value,
+If you follow text attributes by a value,
 .CW pic
 tries to keep that amount of spacing
 between the dashes or dots.
@@ -512,14 +511,15 @@ After you have named an object and determined its size,
 you have to think about where
 .CW pic
 draws it.
-Indentation and other matters concerning the placement of
-the drawing on the page are supplied by either the
+The
 .CW .PS /\c
 .CW .PE
 or
 .CW .DS /\c
 .CW .DE
-macros.
+macros determine indentation
+and other matters concerning the placement of
+the drawing on the page.
 The
 .CW pic
 program, by default, places a single object at the left margin.
@@ -535,7 +535,7 @@ line "1" "2"
 box "B"
 \&.PE
 .Pe
-The following output is produced:
+This produces the following output:
 .PS
 circle "A"
 line "1" "2"
@@ -629,7 +629,8 @@ pic: syntax error near line 1, file test
  context is
        line 2 ^; move 1
 .Pe
-Only the first error on the line is marked.
+.CW Pic
+marks only the first error on the line.
 You can write
 .CW line ;
 .CW move ,
@@ -677,7 +678,7 @@ down; circle "A"; line; box "B"
 .PE
 .PP
 If you describe a change of motion, it affects the points
-where objects are connected.
+where objects connect.
 Look what happens if we specify the attribute
 .CW down
 .I after
@@ -711,10 +712,11 @@ after the
 in the first example, the exit point of the circle did not
 change; only the direction in which the line was drawn
 from that point changed.
-Entry and exit points are reversed when the motion is from
+When the motion is from
 right to left, as specified by the
 .CW left
-attribute.
+attribute, it reverses
+entry and exit points.
 .page 262
 .Ps
 left; arrow; circle "A"; arrow; box "B"
@@ -948,9 +950,9 @@ circle "1" ; move down from last circle
 circle "2" ; move right from last circle; circle "3"
 line from 1st circle to last circle chop
 .PE
-The amount that is chopped
+The amount chopped
 is by default equal to the radius of the circle.
-You can specify how much of the line is chopped,
+You can specify how much of the line to chop,
 for use with other objects or text,
 by supplying either one or
 two values after the attribute.
@@ -982,7 +984,9 @@ program produces the second circle by the description:
 .Ps
 move right from last circle; circle "2"
 .Pe
-Because the distance (.5 inch by default) is measured
+Because
+.CW pic
+measures the distance (.5 inch by default)
 from the center of the circle, there is only .25 inch
 between the two circles.
 It produces the third circle by the description:
@@ -990,7 +994,9 @@ It produces the third circle by the description:
 .Ps
 move right from right of last circle; circle "3"
 .Pe
-Now the distance is measured
+Now
+.CW pic
+measures the distance 
 from the right of the second circle.
 There is twice as much space
 between the second and third circle
@@ -1113,7 +1119,8 @@ you can get a double-headed arrow with
 	circle
 \&.PE
 .Pe
-The lines in this description are numbered for easy
+We numbered
+the lines in this description for easy
 reference in the following exercise.
 .PP
 As is true with almost anything you describe, you can write a
@@ -1235,8 +1242,8 @@ attribute didn't solve the problem so easily, we could
 have used braces to maintain a central point
 below the ellipse from which you can move to draw
 the boxes.
-Here's a different example that illustrates how braces
-can be used to control your position:
+Here's a different example that illustrates how
+you can use braces to control your position:
 .Ps
 \&.PS
 {arrow down}
@@ -1245,7 +1252,7 @@ can be used to control your position:
 arrow right
 \&.PE
 .Pe
-Each object, except the last, is enclosed in braces; all
+Each object, except the last, has braces around them; all
 objects share the same starting point.
 This description produces:
 .PS
@@ -1331,12 +1338,13 @@ and left-justifying the last text item (
 .page 271
 Note that the picture starts at the margin,
 and the label is forced out where it doesn't belong.
+.\" XXX test: I didn't see that with gpic. Can someone test with OG pic?
 .PS
 "Start" rjust; line; arrow; line; "Finish" ljust
 .PE
 The location of the point that
 .CW pic
-knows about is unchanged.
+knows about does not change.
 Most of the time, you have to use the
 .CW move
 command before and after inserting text.
@@ -1548,9 +1556,9 @@ arrow down left from 1/2 of the way between last box.sw \
 and last box.w
 arrow down right from 1/2 < last box.se, last box.e >
 .PE
-The
+Use the
 .CW at
-attribute can be used to position objects in a drawing.
+attribute to position objects in a drawing.
 .Ps
 box "A"; box with .se at last box.nw "B"
 box with .sw at last box.ne "C"
@@ -1687,11 +1695,11 @@ Rtriangle: [
 .PE
 We are able to refer to the compass points of the block,
 although these points may not always be where you expect.
-The number 3 is printed at the center of
-.CW Rtriangle
+The number 3 appears at the center of
+.CW Rtriangle ,
 according to
-.CW pic .
-But in fact its position is the side
+.CW pic ,
+but in fact its position is the side
 opposite the right angle.
 The
 \(lqcenter\(rq
@@ -1917,7 +1925,7 @@ linewid = 2
 arrow
 .sp 1v
 .PE
-.\" XXX include differences between pic and gpic
+.\" XXX TODO: include differences between pic and gpic
 .
 .Bh "Controlling the Dimensions of a Drawing"
 .ix [pic] preprocessor, controlling~the dimensions~of~a drawing %key pic preprocessor, controlling the dimensions~of~a drawing
@@ -1934,7 +1942,7 @@ arrow
      .PF is defined in groff_ms (1.23), but it doesn't
      appear to actually flyback (at least in -ms). It
      looks like gpic's code actually handles it.
-     -- Larry K, 5 Oct 2026
+     -- LK, 20261005
 ..
 The
 .CW textwid
@@ -2106,10 +2114,10 @@ As we look at more advanced examples of
 you may begin to question
 the amount of description
 required to produce a drawing.
-You may be amazed that drawings that look simple
+Some drawings that look simple
 require many words.
 After you realize that you are approaching the limits of
-what can be described using an English-like syntax,
+what an English-like syntax can describe,
 you may want to look at
 .CW pic
 from another perspective.
@@ -2404,10 +2412,9 @@ _
 In giving the size or length of an object,
 you can name and define your own variables.
 .ix [pic] preprocessor, user-defined variables %key pic preprocessor, user-defined variables
-A variable is any lowercase name that is not reserved
-as part of the
+A variable is any lowercase name that
 .CW pic
-language.
+does not use in its language.
 You can define a variable as a constant or an expression.
 .Ps
 a=ellipsewid*3
@@ -2432,7 +2439,7 @@ define \f[I]name %
           definition
 	         %\fP
 .Pe
-A percent sign (%) is used here as the delimiter,
+This example uses a percent sign (%) as the delimiter,
 but you can use any
 character not in the definition.
 The format of the
@@ -2469,11 +2476,10 @@ with the lines defined in the macro.
 You cannot refer to the macro as you would refer to a block.
 However, you can set positions from within a macro.
 .PP
-In the following example, the
+In the following example, a macro produced the
 \(lqtail\(rq
 hanging down from the box
-and the list of items drawn to the right of it
-were produced by a macro.
+and the list of items drawn to the right of it.
 .PS
 # The original printed book has the text in the box
 # boldfaced.  Although not in the example code to
@@ -2617,8 +2623,8 @@ Because each type of object maintained the same height
 .CW ycoord
 to supply that position from the
 .CW top
-of the drawing.
-(The top of the drawing is defined by another variable).
+of the drawing
+(another variable defined the top of the drawing).
 .PP
 Each of these macros requires you
 to supply an x-axis coordinate as the first argument.
@@ -2784,10 +2790,11 @@ with the following line:
 copy "/usr/lib/macros/pic/triangles"
 .Pe
 You have to put the filename in double quotation marks.
-Any
+.CW Pic
+ignores any
 .CW .PS /\c
 .CW .PE
-macros in the remote file are ignored.
+macros in the remote file.
 .\" XXX test: does gpic ignore .PS/.PE macros in a copy operation?
 .PP
 You might also define a set of related macros
@@ -2800,9 +2807,9 @@ so you can easily used it in other drawings.
 .PP
 A second use of the copy facility
 is to read data through a macro.
-We'll show how the
+We'll show how you can design the
 .CW endpt
-macro from our last example can be designed to use this facility.
+macro from our last example to use this facility.
 In a file where we had already defined a macro named
 .CW endpt ,
 we could invoke this macro with the following command:
@@ -2822,7 +2829,9 @@ program reads each line of data up to the
 .CW .PE
 and replaces each argument in the macro definition
 with the corresponding field from each line.
-In this example, the macro is executed seven times,
+In this example,
+.CW pic
+executes the macro seven times,
 once for each line of data.
 .PP
 We could put the data in a separate file, named
@@ -2851,7 +2860,7 @@ to stop reading input.
 Used with
 .CW "copy thru" ,
 .CW until
-is followed by the string.
+requires the signal string.
 In the following example, the word
 .I STOP
 is the string:
@@ -2940,7 +2949,7 @@ command is doing before processing in unsafe mode.
 .ix [pic] preprocessor, enhancements~to %key pic preprocessor, enhancements to
 Most of the enhancements found in new versions of
 .CW pic
-are aimed at developing
+help to develop
 .CW pic
 as a graphics programming language.
 .ix [pic] preprocessor, as~a programming~language %key pic preprocessor, as a programming~language
@@ -2989,9 +2998,8 @@ to determine if it is true
 or false.
 If true,
 .CW then
-specified
 .CW pic
-commands are executed.
+executes the specified commands.
 If false,
 .CW pic
 ignores the
@@ -3065,7 +3073,7 @@ The
 program can export a
 .CW pic
 description of a drawing
-that can be included in any file
+that you can include in any file
 to be processed by
 .CW troff .
 .ix %end [pic] preprocessor %key pic preprocessor

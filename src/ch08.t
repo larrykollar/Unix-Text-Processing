@@ -17,7 +17,7 @@ especially if the table consists of long lines
 of text.
 The
 .CW tbl
-preprocessor was designed to make it easier
+preprocessor makes it easier
 to prepare complicated tables, such as the following.
 .sp 5p
 .TS
@@ -140,13 +140,13 @@ and pipes the output to the formatter.
 The
 .CW tbl
 command also accepts a list of filenames as input and processes
-them one by one in the order in which they are named on the
+them one by one in the order specified on the
 command line.
 If you don't give any filenames,
 .CW tbl
 reads from standard input.
-The standard input may also be read in the middle of a list
-of files by typing a minus sign at the desired place.
+To read he standard input anywhere in a list
+of files, type a minus sign at the desired place.
 .PP
 If you're using a line printer that doesn't have fractional
 or reverse line motions, use the
@@ -162,13 +162,12 @@ to create boxed tables.
 For example, if you're using a regular line printer, the
 option should read
 .CW -Tlp .
-You
 .page 205
-must also pipe the
+Pipe the
 .CW nroff
-output to a program called
+output through a program called
 .CW col ,
-which filters the reverse linefeeds.
+to filter the reverse linefeeds.
 The command line for a table with boxes would then read:
 .Ps
 $ \f[CB]tbl\fP\fI file\fP \f[CB]| nroff -Tlp | col\fP
@@ -242,15 +241,15 @@ and
 builds the pipeline in the correct order.
 .
 .Ah "Specifying Tables"
-A table is always indicated by a
+The
 .CW .TS
 (\c
 .I "table start" )
-at the beginning of the table description and a
+macro marks the beginning of the table description, and a
 .CW .TE
 (
 .I "table end )
-at the end.
+ends it.
 The general format of each table looks like this:
 .ix %begin [tbl] preprocessor, data %key tbl preprocessor, data
 .ix %begin [tbl] preprocessor, format options %key tbl preprocessor, format options
@@ -290,7 +289,7 @@ and
 define these macros; however, an enterprising user can
 redefine them, and surround a table with consistent
 formatting effects.
-If the macros are undefined,
+If your macro package does not define them,
 it does not affect
 .CW tbl
 in any way because the use of
@@ -311,11 +310,11 @@ whether the table is to be centered on the page,
 or made as wide as the rest of the document.
 The global options line is optional.
 .Li
-The layout of each column in the table described as the
+The layout of each column in the table, described as the
 .I "format section" .
 For example, in this section, you specify whether a column
 is to be left or right justified.
-The format section is required and may contain one or more
+The format section is required, and may contain one or more
 format lines.
 .Li
 The actual text or numbers,
@@ -386,7 +385,7 @@ Normally,
 expects the columns in
 .page 207
 the table to be separated by actual tabs.
-But it is much easier to figure out whether you have the
+But it is much easier to determine whether you have the
 right number of columns if you use a visible character
 that is not part of the data.
 This is useful in debugging a table error when the formatted
@@ -417,9 +416,12 @@ For example:
 \f[CW]c l.\fP
 .br
 means that there are two columns in each line.
-The first column is centered (\c
+The
+.CW tbl
+program centers
+the first column (\c
 .CW c ),
-and the second left justified (\c
+and left justifies the second (\c
 .CW l ).
 The format section ends with a period at the end of the
 last format line.
@@ -432,10 +434,11 @@ A backslash (\c
 .CW \e )
 at the end of a line segment means that it continues to the
 next line and is part of a longer input line.
-Each of the columns in our table is separated by an
+This example separates
+each of the columns in our table by an
 .CW @
-sign, which we are using in place of a tab character, as we
-have specified in the options line.
+sign, which we use in place of a tab character, as we
+specified in the options line.
 .Li
 A
 .CW .TE
@@ -483,7 +486,7 @@ c l.
 10,11,12@Unallocated
 .TE
 .sp 2p
-.PP
+.LP
 Now you know how to use three of the option names:
 .CW center ,
 .CW box ,
@@ -538,8 +541,8 @@ T}
 .RE
 .sp 2p
 .PP
-The difference between a table that is centered or left justified
-and one that is expanded is the amount of space between
+The difference between a centered or left justified table,
+and an expanded table, is the amount of space between
 columns.
 If you specify
 .CW center
@@ -621,8 +624,8 @@ macro, as we show later.
 .
 .Ah "Describing Column Formats"
 .ix [tbl] preprocessor, column format options %key tbl preprocessor, column format options
-Each column in the table is described by a key letter in the
-format section.
+A key letter in the
+format section describes each column in the table.
 Key letters are separated from each other by spaces or tabs
 for readability.
 The basic set of key letters includes:
@@ -682,7 +685,7 @@ T{
 T}	T{
 T}	T{
 Extend entry from previous row down through this
-row (vertical span). Text is centered between
+row (vertical span). Center text between
 the specified rows.
 T}
 .sp 3p
@@ -776,19 +779,18 @@ Port@Device
       \f[I]etc.\fP
 .Pe
 The first line of the format description (\c
-.CW "c "\c
-.CW c )
+.CW "c\ c" )
 says that there are two columns of data, each one centered
 within each column.
 (Note that there is no period at the end of this line).
 Because this is the first line of the format description, it
 applies to the first line of our data, which happens to be
 the table heading.
-This means that the words
+This centers the words
 .I Port
 and
 .I Device
-are centered in each column.
+in each column.
 The second (and last) format line is the same as in the
 previous example and applies to the rest of the table.
 Note the period at the end of this line.
@@ -900,7 +902,7 @@ designated as
 .CW n .
 On the other hand, you can enter numbers in columns that are
 aligned using any of the other key letters.
-The numbers are treated as if they were ordinary
+This treats the numbers as if they were ordinary
 alphabetic characters.
 Thus, a column of numbers might also be centered, left
 justified, or right justified.
@@ -933,9 +935,11 @@ are always slightly indented relative to left-justified columns.
 If necessary,
 .CW tbl
 increases the column width to force this.
-Data in an
+The
+.CW tbl
+preprocessor positions data in an
 .CW a
-format is positioned so that the widest entry is centered
+format to center the widest entry
 within the column.
 .PP
 A note about
@@ -953,7 +957,7 @@ r n r
 r a r
 .Pe
 are not allowed.
-.\" XXX test: does groff/gtbl allow n/a in same column?
+.\" XXX test: groff is OK with this, what do earlier tbls do?
 This is because
 .CW n
 and
@@ -961,11 +965,13 @@ and
 share the same number register location in
 .CW nroff/troff 's
 memory.
+This is not an issue in
+.CW groff .
 .page 213
 .PP
-The special nonprinting character string
+Use the special nonprinting character string
 .CW \e&
-may be used to override the normal alignment of numeric or
+to override the normal alignment of numeric or
 alphabetic data.
 For example, if you use
 .CW \e&
@@ -994,9 +1000,9 @@ half\\&#\|\|half\&
 .
 .Bh "Vertically Spanned Columns"
 .ix [tbl] preprocessor, vertically spanning columns %key tbl preprocessor, vertically spanning columns
-Let's see how the vertical span key (\c
+Let's see how to use the vertical span key (\c
 .CW ^ )
-is used in a table like the following.
+in a table like the following.
 .sp 5p
 .TS
 center,tab(@);
@@ -1059,7 +1065,9 @@ and the second line as
 .I "Fuel Substance gram mol. wt" .
 The words
 .I "Fuel Substance
-don't actually appear twice, but are centered relative to the
+don't actually appear twice, but
+.CW tbl
+center them relative to the
 two lines that form the third column header.
 We use the caret key
 .CW (^)
@@ -1132,7 +1140,9 @@ character.
 You can also use these two characters in place of a key
 letter in the format line.
 If an adjacent column contains a horizontal or vertical
-line, the horizontal line is extended to meet nearby lines.
+line,
+.CW tbl
+extends the horizontal line to meet nearby lines.
 If you enter any data in this column,
 .CW tbl
 ignores the data and prints a warning message.
@@ -1323,7 +1333,8 @@ The number specifies the separation in ens.
 When you're using the
 .CW expand
 option and you specify a column space,
-the number is multiplied by a constant
+.CW tbl
+multiplies the number by a constant
 to make the table as wide as the current line length.
 .PP
 If you don't want space between the columns, use 0, as in:
@@ -1340,7 +1351,7 @@ Methane	211
 Butane	680
 .TE
 .sp 2p
-.PP
+.LP
 These spacings are only nominal.
 The data may be so irregular in length
 that no two columns actually appear to be separated
@@ -1386,9 +1397,9 @@ by using the letter
 after the key letter for those columns.
 This sets a group of regularly spaced columns.
 .PP
-To show that
+To show that you can use
 .CW tbl
-can be used for any text
+for any text
 that needs to be laid out in columns
 (as opposed to tables),
 use the following text:
@@ -1426,7 +1437,7 @@ the width only once.
 .ix [tbl] preprocessor, staggered columns %key tbl preprocessor, staggered columns
 .ix [tbl] preprocessor, vertical~spacing~within data~blocks %key tbl preprocessor, vertical spacing~within data~blocks
 We already showed you some of the more widely used key letters.
-Additional features that can be used with the basic set of
+Additional features supported by the basic set of
 key letters are:
 .sp 5p
 .RS
@@ -1491,7 +1502,7 @@ All our examples so far show tables
 that consist of somewhat complicated headings
 followed by identical rows of data.
 Thus, we can keep the number of format lines comparatively small.
-This may not be the case when a table is divided into sections,
+This may not be the case when you divide a table into sections,
 each of which has its own heading.
 Let's look at the following table (from AT&T's
 .I "Documenter's Workbench Text Formatter's Reference" ):
@@ -1615,9 +1626,10 @@ uses only the first 200 lines to set up the table.
 	200th column", but this should be "line".
 	--Michael Hobgood
 ..
-Any format changes you make after the 200th line
-are not processed by
-.CW tbl .
+The
+.CW tbl
+preprocessor does not process any format changes you make
+after the 200th line.
 In this case, you should break up the table
 into smaller table segments.
 .PP
@@ -1665,7 +1677,7 @@ must be at the start of a line:
 text\fP
 T}...
 .Pe
-When a text block is included in a row
+When you include a text block in a row
 that contains other columns of data or text, the
 .CW T{
 that marks the beginning of the text block must appear
@@ -1847,7 +1859,7 @@ and
 .CW troff
 formatters can accept only about twenty or thirty small text blocks
 in a table without exceeding certain internal limits.
-If the limits are exceeded, you get error messages like
+If your table exceeds the limits, you get error messages like
 \(lqtoo many string/macro names\(rq
 or
 \(lqtoo many number registers.\(rq
@@ -1863,7 +1875,7 @@ requests.
 You can
 \(lqjoin\(rq
 the final formatted sections so they appear
-as one table by inserting minus
+as one table by inserting negative
 .CW .sp
 requests (such as
 .CW ".sp -12p" )
@@ -1934,6 +1946,7 @@ as an argument; this causes the table header to be printed
 This is useful when you have to build a long table from smaller
 .CW ".TS H/.TE"
 segments.
+.\" XXX test: does gtbl support this?
 For example:
 .page 225
 .Ps
@@ -1962,21 +1975,21 @@ into segments.
 .
 .Ah "Putting Titles on Tables"
 .ix [tbl] preprocessor, titling tables %key tbl preprocessor, titling tables
-The
+You can use the
 .CW mm
 macro
 .CW .TB
-can be used to automatically number and title a table.
-All tables with
+to automatically number and title a table.
+The
 .CW .TB
-are numbered consecutively.
-The title is centered above the table, if it can fit on one line.
+macro numbers all tables consecutively.
+It centers the title is above the table, if it can fit on one line.
 If the title is longer than one line,
 all succeeding lines of the title
 line up with the first character of the title.
-The
+Use the
 .CW .TB
-macro is normally used inside a
+macro inside a
 .CW .DS/.DE
 pair.
 .PP
@@ -1985,7 +1998,7 @@ The
 macro is not part of
 .CW tbl .
 Thus, you can use it to generate titles or headers for tables
-that are created using only tabs and none of the
+created without
 .CW tbl
 commands.
 The general format of the
@@ -1994,9 +2007,9 @@ macro is:
 .Ps
 \&.TB [\f[I]title\fP] [\f[I]n\fP] [\f[I]flag\fP]
 .Pe
-where
+Use
 .I n
-is used to override the normal numbering.
+to override the normal numbering.
 The
 .I flag
 option has one of the following values:
@@ -2009,7 +2022,7 @@ If you put the
 .CW .TB
 macro before the
 .CW .TS
-macro, the title is placed above the table.
+macro, it places the title above the table.
 You can also put the title below the table using the
 .CW .TB
 macro after
@@ -2064,12 +2077,11 @@ macro
 is the
 .CW .TC
 macro.
-The
+When you place the
 .CW .TC
-macro is placed at the end of the file.
-When the file is formatted,
+macro at the end of the file,
 .CW .TC
-collects the titles of tables that were generated using
+collects the titles of tables generated using
 .CW .TB
 for the table of contents.
 Thus, if we had used
@@ -2182,31 +2194,31 @@ you'll find two complicated tables followed by the
 input for you to decipher.
 .PP
 The weight table shown in Figure 8-1
-is taken from a manual that
+comes from a manual that
 describes the safe operation of mobile cranes.
-This table was coded by an associate,
-Daniel Gilly, over several hours.
-The code is listed in Figure 8-2.
-Look at how the vertical line indicator (\c
+Daniel Gilly coded this table over several hours.
+Figure 8-2 shows the table code.
+Look at how this table uses the vertical line indicator (\c
 .CW | )
-is used between entries
+between entries
 to draw a line at the end of each column.
 Note also the use of the alphabetic (\c
 .CW a )
 format specification to produce indented text.
 .PP
 The financial table shown in Figure 8-3
-is adapted from a prospectus prepared by
+comes from a prospectus prepared by
 .CW troff
 users at a large New York law firm.
-The code for this table is listed in Figure 8-4.
+Figure 8-4 shows the code for this table.
 Note the use of a leader character (\c
 .CW \ea )
 in the first entry,
 coupled with a fixed width specification for the first column,
 to produce leaders that fill out the column.
-Also, notice how the table headings
-are printed in a smaller point size than the rest of the table,
+Also, notice how the table
+sets its headings
+in a smaller point size than the rest of the table,
 using the format specification (\c
 .CW p8 ).
 .page 228
@@ -2379,7 +2391,7 @@ Paper@\\060@@
 \&.sp .5
 \&.TE
 .Pe
-.Fe " Input for Figure 8-1"
+.Fe "Input for Figure 8-1"
 .Fs
 .ds a \a
 .TS

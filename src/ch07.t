@@ -53,7 +53,6 @@ One purpose of learning
 .CW ex
 is to extend what you can do in
 .CW vi .
-.\" Or if your terminfo is borked, or a remote connection is slowwww
 .
 .Ah "The \f[CB]ex\fP Editor"
 .LP
@@ -78,8 +77,8 @@ and access them with a single keystroke.
 .PP
 Seeing how
 .CW ex
-works when it is invoked directly
-helps to take some of the \(lqmystery\(rq
+works when you invoke it directly
+helps to take some of the mystery
 out of line editors
 and make it more apparent to you how many
 .CW ex
@@ -127,8 +126,8 @@ Sometimes, to advance,
 .ix [ex] editor, range~of lines %key ex editor, range of lines
 .LP
 To print more than one line,
-you can specify a range of lines.
-Two line numbers are specified,
+you can specify a range of lines
+as two line numbers,
 separated by commas, with no spaces in between them:
 .Ps
 :1,3
@@ -143,7 +142,7 @@ For instance, before we issued the command
 .CW 1,3 ,
 line 1 was the current line;
 after that command, line 3 became the current line.
-It can be represented by a special symbol, a dot (\c
+You can represent the current line by a special symbol, a dot (\c
 .CW . ).
 .Ps
 :.,+3
@@ -174,7 +173,8 @@ The
 or
 .CW i
 command places text on the line above the current line.
-Type in your text and when you are finished,
+Type in your text
+When you finish,
 .ix [ex] editor, leaving insert mode %key ex editor, leaving insert mode
 enter a dot (\c
 .CW . )
@@ -229,11 +229,12 @@ Alcuin is a computer graphics environment
 :
 .Pe
 .LP
-The word you want to change and its replacement
-are separated by slashes (\c
+Separate the word you want to change and its replacement
+with slashes (\c
 .CW / ).
-As a result of the substitute command,
-the line you changed is printed.
+After executing the substitute command,
+.CW ex
+prints the line you changed.
 .PP
 With a line editor,
 the commands that you enter affect the current line.
@@ -254,7 +255,9 @@ then the command affects the lines that you specify:
     ALCUIN is named after an English scholar
 .Pe
 .LP
-The last line on which a substitution was made is printed.
+In this case,
+.CW ex
+only prints the last line on which a substitution was made.
 .PP
 Remember, when using a line editor,
 you have to tell the editor which line
@@ -290,12 +293,13 @@ After you are in
 .CW vi ,
 you can execute any
 .CW ex
-command by first typing a
+command by typing a
 .CW :
-(colon).
+(colon) in command mode.
 .ix [ex] editor, executing from [vi] %key ex editor, executing from [vi]
-The colon appears on the bottom of the screen
-and what you type is echoed there.
+The colon appears on the bottom of the screen, and
+.CW vi
+echoes what you type there.
 Enter an
 .CW ex
 command and press
@@ -379,8 +383,8 @@ and global replacements.
 Sometimes, halfway through a document or at the end of a draft,
 you recognize inconsistencies in the way
 that you refer to certain things.
-Or, in a manual, some product that you called by name
-is suddenly renamed (marketing!).
+Or, in a manual,
+Marketing renames some product that you called by name.
 Often enough, you have to go back
 and change what you've already written in several places.
 .ix %begin [ex] editor, search~and~replace %key ex editor, search and~replace
@@ -473,7 +477,7 @@ and replaces it with another string.
 .PP
 You can also use pattern matching
 to specify a place in the text.
-A pattern is delimited by a slash both
+Specify pattern by placing a slash both
 .I before
 and
 .I after
@@ -494,8 +498,7 @@ T}
 .TE
 .RE
 .LP
-It is important to note
-that the action takes place
+The action takes place
 on the entire line containing the pattern,
 not just the text up to the pattern.
 .
@@ -590,7 +593,7 @@ where the string has been located
 	The original book has ^^^ in Roman font. This is wrong.
 	Fixed by: Heinz-Jürgen Oertel
 ..
-and the string itself is marked by a series of carets (\c
+and marks the string itself by a series of carets (\c
 .CW ^^^ ).
 .Ps
 copyists at his school
@@ -598,7 +601,7 @@ copyists at his school
 .Pe
 .LP
 If you want to make the replacement,
-you must enter
+enter
 .CW y
 and press
 .I RETURN .
@@ -618,6 +621,7 @@ commands
 	Fixed by: Heinz-Jürgen Oertel
 ..
 .CW //
+.\" ^^ XXX Why not just use n here? --LK 20261119
 (repeat last search) and
 .CW \&.
 (repeat last command)
@@ -632,9 +636,9 @@ rather than an absolute global replacement.
 .ix [ex] editor, global search~and~replace %key ex editor, global search and~replace
 .LP
 When we looked at line addressing symbols,
+we introduced
 the percent symbol,
-.CW % ,
-was introduced.
+.CW % .
 If you specify it with the substitute command,
 the search and replace command affects all lines in the file:
 .Ps
@@ -646,7 +650,7 @@ and replaces each occurrence on a line.
 .PP
 There is another way to do this,
 which is slightly more complex but has other benefits.
-The pattern is specified as part of the address,
+Specify the pattern as part of the address,
 preceded by a
 .CW g
 indicating that the search is global:
@@ -746,27 +750,25 @@ conduct a search for words in context.
 .PP
 Regular expressions are made up by combining normal characters
 with a number of special characters.
-The special characters and their use follow.*
+The special characters and their use follow.\**
 .FS
-*
+Not versions of
+.CW vi
+support
 .CW \e(
 and
-.CW \e) ,
-and
-.CW \e{\fIn\fP,\fIm\fP\e}
-are not supported in all versions of
-.CW vi .
+.CW \e) .
+Only
+.CW vi/ex
+support the special characters
 .CW \e< ,
 .CW \e> ,
 .CW \eu ,
 .CW \eU ,
 .CW \el ,
 and
-.CW \eL
-are supported
-only in
-.CW vi/ex ,
-and not in other programs using regular expressions.
+.CW \eL ,
+not in other programs using regular expressions.
 .FE
 .RS
 .TS
@@ -882,8 +884,10 @@ Saves the pattern enclosed between
 and
 .CW \e)
 in a special holding space.
-Up to nine patterns can be saved in this way on a single line.
-They can be \(lqreplayed\(rq in substitutions by the escape sequences
+A single line can save
+up to nine patterns in this way.
+You can \(lqreplay\(rq them in substitutions
+using the escape sequences
 .CW \e1
 to
 .CW \e9 .
@@ -898,8 +902,8 @@ and
 .CW \e) ,
 where
 .I n
-is a number from 1 to 9
-and previously saved patterns are counted from the left on the line.
+is a number from 1 to 9,
+counting previously saved patterns from the left on the line.
 T}
 .sp 4p
 \e< \e>	T{
@@ -1020,12 +1024,11 @@ followed by either a space (indicated by
 .CW \(sq )
 or any one of the punctuation characters
 .CW " , . ; : ! ?" .
-Additionally, the character that is matched
-is saved using
+Additionally, the matched character saved using
 .CW \e(
 and
 .CW \e)
-and restored on the right-hand side with
+is restored on the right-hand side with
 .CW \e1 .
 The syntax may seem complicated,
 but this command sequence can save you a lot of work
@@ -1037,7 +1040,7 @@ in a similar replacement situation.
 Use the special character
 .CW &
 in the replacement portion of a substitution command
-to represent the pattern that was matched.
+to represent the matched pattern.
 It can be useful in searching for
 and changing similar but different words and phrases.
 .PP
@@ -1131,9 +1134,9 @@ The global replacement keeps track of whether an
 .CW a ,
 or
 .CW r
-is saved, so that only
+is saved, so it only changes
 .I box
-is changed to
+to
 .I square .
 This has the same effect as the previous command:
 .Ps
@@ -1157,7 +1160,7 @@ assume you have a 150 page reference manual.
 	"references pages".  This is wrong. Fixed.
 	--Michael Hobgood
 ..
-All reference pages are organized in the same way:
+The manual organizes all reference pages in the same way:
 a paragraph with the heading
 .I SYNTAX ,
 followed by
@@ -1233,7 +1236,7 @@ is implicit in the
 .CW ex
 editor's line addressing syntax,
 but is not readily apparent.
-For this reason, whenever you are faced with a complex,
+For this reason, whenever you encounter a complex,
 repetitive editing task,
 take the time to analyze the problem
 and find out if you can apply pattern-matching tools to do the job.
@@ -1267,9 +1270,8 @@ italic codes around the word
 .Ps
 :g/RETURN/s//\e\efIRETURN\e\efR/g
 .Pe
-Notice that two backslashes (\c
-.CW \e\e )
-are needed in the replacement,
+Notice that the replacement needed two backslashes (\c
+.CW \e\e ),
 because regular expressions interpret the backslash in the
 .CW troff
 font change escapes as a special character.
@@ -1408,9 +1410,9 @@ with two spaces:
 :g/\e([:.]\e)\(sq\(sq*/s//\e1\(sq\(sq/g
 .Pe
 Either of the two characters within brackets can be matched.
-This character is saved, using parentheses,
-and restored on the right-hand side as
-.CW 1 .
+The editor saves this character, using parentheses,
+and restores it on the right-hand side as
+.CW \e1 .
 Note that a special character
 such as a period does not need to be escaped within brackets.
 .\" XXX test: is that true? Seems I've used . as wildcard in []
@@ -1475,11 +1477,11 @@ Putting
 in front of a macro prevents
 .CW troff
 from expanding them.
-This command was used frequently throughout this book
+We used this command frequently throughout this book
 to print examples that contain macros.
-Three backslashes are needed in the replacement pattern:
+The replacement pattern needs three backslashes:
 two to print a backslash
-and one to have the first ampersand interpreted literally:
+and one to literally interpreted the first ampersand:
 .ig
 	Above sentence had a period at the end in the original.
 	To be consistent with the other 13 items, it should have
@@ -1558,7 +1560,6 @@ The
 command is an essential editing command
 that allows you to quit without affecting the original file,
 regardless of any changes you made in the session.
-The contents of the buffer are discarded.
 .
 .Bh "Renaming the Buffer"
 .ix [ex] editor, renaming~the buffer %key ex editor, renaming the buffer
@@ -1820,10 +1821,12 @@ Filtering text through a command can be done either from
 or
 .CW vi .
 The main difference between the two methods is
-that the block of text is indicated with line addresses in
+that
 .CW ex
-and with text objects in
-.CW vi .
+indicates the block of text with line addresses,
+and
+.CW vi
+uses text objects.
 .PP
 The first example demonstrates how to do this with
 .CW ex .
@@ -1849,7 +1852,7 @@ filter, and replaces those lines with the output of
 In
 .CW vi ,
 .ix [vi] editor, filtering~text~through~a UNIX~command %key vi editor, filtering text~through~a UNIX~command
-this sequence is invoked
+invoke this sequence 
 by typing an exclamation mark
 followed by any
 .CW vi
@@ -1866,12 +1869,19 @@ passes the next sentence through
 There are some unusual features about how
 .CW vi
 acts when you use this feature.
-First, the exclamation mark that you type is not echoed right away.
+First,
+.CW vi
+does not echoed the exclamation mark that you type right away.
 When you type the symbol for the text object to be affected,
 the exclamation mark appears at the bottom of the screen,
 .I
-but the symbol you type to reference the object does not.
+but the symbol you type to reference the object does not
 .R
+(this only applies to the original
+.CW vi ;
+most modern UNIX systems include
+.CW vim ,
+that provides a line count).
 .PP
 Second, only objects that refer to more than one line of text
 (\c
@@ -1890,24 +1900,25 @@ Objects such as
 	The original book has "not not"  This is wrong.
 	Fixed by: Heinz-Jürgen Oertel
 ..
-do not work unless enough of them are specified
-so as to exceed a single line.
-.\" XXX test: I think this isn't true for Vim.
-A slash (/) followed by a pattern and a
-.I RETURN
-can also be specified,
+do not work unless you specify enough of them
+to exceed a single line (\c
+.CW vim
+supports partial-line \[lq]selections,\[rq]
+but commands process the entire line).
+You can also specify a slash (/) followed by a pattern and a
+.I RETURN ,
 taking the text up to the pattern as input to the command.
 .PP
 Third, there is a special object
-that is used only with this command syntax.
-The current line can be specified
+that used only with this command syntax.
+Specify the current line
 by entering a second exclamation mark:
 .Ps
 !!\fIcommand\fP
 .Pe
 .LP
-Either the entire sequence or the text object
-can be preceded by a number
+Precede either the entire sequence or the text object
+with a number
 to repeat the effect.
 For instance, to change the same lines as in the previous example,
 you could position the cursor on line 96, and enter:
@@ -1928,7 +1939,7 @@ You could process that portion with the
 command.
 In these examples,
 the second sentence is the block of text
-that is filtered to the command.
+sent to the command.
 An exclamation mark appears on the last line
 to prompt you for the UNIX command:
 .sp .7v
@@ -1955,7 +1966,7 @@ Some people around
 .LP 0
 Enter the UNIX command and press
 .I RETURN .
-The input is replaced by the output.
+The output replaces the input.
 .sp .7v
 .ig
 	In the .X2 section below, the original book
@@ -1996,7 +2007,7 @@ To repeat the previous command, the syntax is:
 It is sometimes useful to send sections of a coded document to
 .CW nroff
 to be replaced by formatted output.
-However, remember that the \(lqoriginal\(rq input is replaced by the output.
+However, remember that the output replaces the \(lqoriginal\(rq input.
 .PP
 If there is a mistake,
 such as an error message being sent instead of the expected output,
@@ -2012,11 +2023,10 @@ The
 and
 .CW vi
 editors can edit multiple files.
-The advantage to editing multiple files is speed.
-Staying in the same editing session and traveling between files
+Staying in the same editing session and moving between files
 saves abbreviations and
-command sequences you have defined
-and keep named buffers
+command sequences you have defined,
+and keeps named buffers,
 so you can copy text from one file to another.
 .
 .Bh "Invoking \f[CB]vi\fP on Multiple Files"
@@ -2026,26 +2036,26 @@ When you first invoke
 you can name more than one file to edit files sequentially,
 and then use
 .CW ex
-commands to travel between the files.
+commands to move between the files.
 The following:
 .Ps
 $ \f(CBvi\fP \fIfile1 file2\fP
 .Pe
 .LP
-invokes
+opens
 .I file1
 first.
 After you have finished editing the first file,
-the
+use the
 .CW ex
 command
 .CW :w
-writes (saves)
+to write (save)
 .I file1 ,
 and
 .CW :n
 .ix [ex] editor, switching files %key ex editor, switching files
-loads the next file (\c
+to load the next file (\c
 .I file2 ).
 .PP
 Suppose that you know you want to edit two files,
@@ -2059,10 +2069,14 @@ $ \f[CB]vi letter note\fP
 .LP
 The message:
 .Ps
-Two files to edit
+2 files to edit
 .Pe
 .LP
-appears on the screen.
+appears on the screen,
+but you may not see it on modern computers
+because
+.CW vi
+opens the file faster than you can view the message.
 The first named file,
 .CW letter ,
 appears.
@@ -2085,10 +2099,9 @@ Perform any edits and use
 to quit the editing session.
 .PP
 There is no practical limit
-to the number of files you can invoke
+to the number of files you can tell
 .CW vi
-on at one time.
-.\" XXX test: shell has a max buffer size?
+to open at one time.
 You can use any of the shell's pattern-matching characters,
 or even more complex constructions.
 Suppose you were writing a program,
@@ -2100,9 +2113,9 @@ The command:
 $ \f[CB]vi `grep -l getcursor *`\fP
 .Pe
 .LP
-would invoke
+tells
 .CW vi
-on all of the files in the current directory
+to open all of the files in the current directory
 containing the string
 .CW getcursor .
 The command:
@@ -2134,9 +2147,9 @@ issues a warning message:
 4 more files to edit
 .Pe
 .LP
-You must type
-.CW :q!
-if you want to exit without editing all of the files.
+To exit without editing all of the files,
+type
+.CW :q! .
 .
 .Bh "Opening New Files"
 .LP
@@ -2174,8 +2187,7 @@ and press
 saves the file
 .CW letter
 and the file remains on the screen.
-You can now switch to another file,
-because your edits are saved.
+You can now switch to another file.
 Open the file
 .ig
 	The original book had letter in the next line.
@@ -2198,7 +2210,7 @@ The
 .ix [vi] editor, current~and~alternate filenames %key vi editor, current and~alternate filenames
 editor \(lqremembers\(rq two filenames at a time
 as the current and alternate filenames.
-These can be referred to by the symbols
+Refer to them with the symbols
 .CW %
 (current filename)
 and
@@ -2238,7 +2250,9 @@ The command:
 .LP
 is also useful.
 It discards your edits
-and returns to the last saved version of the current file.
+and returns to the last saved version of the current file
+(some word processors and graphical editors
+have a \[lq]Revert[\rq] menu selection to do the same).
 The
 .CW %
 symbol, by contrast,
@@ -2264,11 +2278,11 @@ You could have typed:
 .LP
 Named buffers provide one convenient way
 to move text from one file to another.
-Named buffers are not cleared when a new file is loaded into the
+When you load a new file into the
 .CW vi
 buffer with the
 .CW :e
-command.
+command, the editor does not clear the yank buffers.
 Thus, by yanking text in one file
 (into multiple named buffers if necessary),
 reading in a new file with
@@ -2355,7 +2369,13 @@ Often, you type the same long phrases over and over in a file.
 You can define abbreviations that
 .CW vi
 automatically expands into the full text
-whenever you type the abbreviation in insert mode.
+whenever you type the abbreviation in insert mode.\**
+.FS
+This is actually more useful for Markdown files,
+that do not have an analog to
+.CW nroff/troff
+strings.
+.FE
 To define an abbreviation, use the
 .CW ex
 command:
@@ -2367,16 +2387,21 @@ Where
 .I abbr
 is an abbreviation for the specified
 .I phrase .
-The sequence of characters that make up the abbreviation
-is expanded in insert mode
+The
+.CW vi
+editor expands the sequence of characters
+that make up the abbreviation
+in insert mode
 only if you type it as a full word;
+.CW vi
+does not expand
 .I abbr
-is not be expanded within a word.
+within a word.
 .PP
 Suppose that in the file
 .CW letter
 you want to enter text that contains a frequently recurring phrase,
-such as a difficult product or company name.
+such as a long product or company name.
 The command:
 .Ps
 :ab IMRC International Materials Research Center
@@ -2396,7 +2421,7 @@ IMRC expands to the full text:
 the International Materials Research Center
 .Pe
 .LP
-When you are choosing abbreviations,
+When you choose abbreviations,
 select combinations of characters that don't ordinarily occur
 while you are typing text.
 .
@@ -2414,7 +2439,7 @@ you can assign the sequence to an unused key.
 The
 .CW map
 command acts a lot like
-.CW ab
+.CW ab ,
 except that you define a macro for command mode
 instead of insert mode.
 .RS
@@ -2422,7 +2447,7 @@ instead of insert mode.
 lfCW l.
 :map \fIx sequence\fP	Define character \fIx\fP as a \fIsequence\fP of editing commands
 :unmap x	Disable the \fIsequence\fP defined for \fIx\fP
-:map	List the characters that are currently mapped
+:map	List the currently mapped characters
 .TE
 .RE
 .LP
@@ -2436,6 +2461,11 @@ that are available for user-defined commands:
  *     \e     _  (underscore)
 .Pe
 .LP
+The extended
+.CW vim
+editor expands mapping in several dimensions;
+support for function keys is only the beginning.
+.PP
 Depending on your terminal,
 you may also be able to associate map sequences
 with special function keys.
@@ -2525,17 +2555,17 @@ even if you move between files.
 It can therefore be a convenient way
 of making the same edits in a number of files.
 .PP
-All the
+You can use all
 .CW vi
 and
 .CW ex
-commands can be used in
+commands in
 .CW map
-sequences, with the exception that the
+sequences, except that you cannot use the
 .CW p
 or
 .CW put
-command cannot be used to replace entire lines
+command to replace entire lines
 yanked in the same mapping.
 If you try to yank and then put back a deleted line within a
 .CW map ,
@@ -2576,6 +2606,8 @@ format, so that it looks like this:
 \&.IP "map" 10n
 An ex command...
 .Pe
+.\" XXX not to be a Debbie Downer, but something like this
+.\" would be easier to deal with using sed.
 .LP
 The best way to do this
 is to perform the edit on one of the entries
@@ -2615,6 +2647,11 @@ so that it can be re-executed with a single key-stroke.
 	:map z I.IP "^[ea" 10n^M^[2x~
 	I don't know if the UTP example was correct
 	Remark by: Heinz-Jürgen Oertel
+
+	Vim has a more readable syntax:
+	:map <F8> I.IP "<Esc>ea" 10n<CR><Esc>3x~
+	Heinz, are you sure it should be "2x"?
+	-- LK 20261119
 ..
 :map z I.IP "^[ea" 10n^M^[3x\(ap
 .Pe
@@ -2634,7 +2671,30 @@ appears when you type
 Now, typing
 .CW z
 performs the entire series of edits.
-.PP
+If you are using
+.CW vim ,
+it's easier to create a readable map.
+The following example maps the function key
+.B F8
+to the same sequence:
+.Ps
+:map <F8> I.IP "<Esc>ea" 10n<CR><Esc>3x~
+.Pe
+.LP
+The characters between the
+.CW <>
+brackets are easy to interpret:
+.Ls B
+.Li
+.B <F8>
+is the function key
+.Li
+.B <Esc>
+is the Escape key
+.B <CR>
+is the Return key
+.Le
+.LP
 Don't be discouraged if your first attempt at key mapping fails.
 A small error in defining the
 .CW map
@@ -2691,7 +2751,7 @@ found in either the
 .CW termcap
 or
 .CW terminfo
-database and knows the escape sequence normally
+database, and knows the escape sequence normally
 output by the function key).
 .PP
 As with other keys,
@@ -2832,13 +2892,17 @@ by typing
 Now, whenever you place the cursor at the beginning of a word
 and type
 .CW @g ,
-that word in your text is changed to
+.CW vi
+changes that word in your text to
 .I gadfly .
 Because
-.CW @
-is interpreted as a
 .CW vi
-command, . repeats the entire sequence,
+interprets
+.CW @
+as a
+command,
+.CW \&.
+repeats the entire sequence,
 even if it is an
 .CW ex
 command.
@@ -2846,11 +2910,11 @@ The command
 .CW @@
 repeats the last
 .CW @ ,
-and
+and you can use
 .CW u
 or
 .CW U
-can be used to undo the effect of
+to undo the effect of
 .CW @ .
 The
 .CW @

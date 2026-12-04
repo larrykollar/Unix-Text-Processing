@@ -45,7 +45,7 @@ build a macro set to achieve those effects.
 .PP
 The macros used to produce this book are a good example
 of a custom macro package.
-They were developed to create a distinctive and consistent
+We developed them to create a distinctive and consistent
 style for a series of books on UNIX by different authors.
 Although this macro package must of course do all of the
 basics we've talked about, many of its macros provide
@@ -75,7 +75,7 @@ other documents larger than the technical papers that
 .CW ms
 and
 .CW mm
-were originally designed for.
+were meant to handle.
 These extensions include improved methods for handling
 tables of contents and indexes.
 .Le
@@ -105,10 +105,11 @@ ways to redress these problems.
 .Ah "Creating a Custom Macro Package"
 In this chapter, we present an extended macro package
 designed for technical documentation.
-Based on the
+Steve Talbott of Masscomp originally developed it,
+based on the
 .CW ms
-macro package, these extensions were originally developed
-by Steve Talbott of Masscomp; they have been extended and
+macro package.
+These extensions have been extended and
 altered during several years of use in our technical writing
 and consulting business.
 Because we needed to produce technical manuals for a number
@@ -132,7 +133,7 @@ or capabilities for all documents, and format macros that
 were most often used to control the appearance or
 structure of a document.
 .PP
-The format macros can be modified for the specifications
+You can modify the format macros for the specifications
 of a unique document format.
 Each format design has its own file, and the user only
 needs to specify which of these formats are to be read in
@@ -246,9 +247,9 @@ option to
 .CW nroff
 and
 .CW troff
-is used to select a particular version of the format macros.
-For instance, the first set of format macros is designed
-for producing our Nutshell Handbooks.
+selects a particular version of the format macros.
+For instance, the first set of format macros
+produces our Nutshell Handbooks.
 To format a document using the macros defined in
 .CW tmac.Snutshell ,
 a user would enter:
@@ -330,11 +331,11 @@ definition.
 As discussed in the previous chapter, we redefined the
 .CW \&.IZ
 macro to allow the setting of various page sizes.
-Because the standard
-.CW \&.IZ
-macro is invoked from
+Because
 .CW tmac.s
-at the start of the formatting run, we can't
+calls the standard
+.CW \&.IZ
+macro at the start of the formatting run, we can't
 overwrite its definition.
 We must either delete the standard
 .CW \&.IZ
@@ -388,31 +389,29 @@ are often the only major structural elements.
 They divide the book into major topics, and give readers
 stopping points to digest what they have read.
 .PP
-Chapters are usually distinguished
-from a formatting point of view
-by a page break
+From a formatting point of view,
+chapters usually start with a page break
 and some kind of nonstandard typesetting.
 For example, a chapter number and title
 may be set in large type,
 with body text beginning lower on the page.
 .PP
-In technical books and manuals, which are often not read
-straight through as much as they are used for reference,
+In technical books and manuals, used for reference
+rather than reading straight through,
 frequent section headings within a chapter give the reader
 guideposts.
 There are often several levels of heading\(emmore
-or less depending on whether the book is intended
-primarily for reading or for reference.
+or less depending on whether the book is
+for reading or for reference.
 This book uses three levels of heading within a chapter,
 one for major changes in topic, the others for
 less significant changes.
 .PP
-Section headings can be distinguished merely by type font
-and size changes, as in this book, or by section numbering
-as well.
+You can distinguish section headings by type font
+and size changes, as in this book, or by section numbering.
 Properly used, section numbers can be very helpful in a
 technical manual.
-They allow detailed cross references to different parts
+They allow detailed cross-references to different parts
 of the book without using page numbers.
 Cross-referencing by page number
 requires special handling, usually as part of a
@@ -432,7 +431,7 @@ with accurate table of contents and cross-references
 in five minutes or less.
 .page 513
 .PP
-Detailed breakdown of a chapter into subsections can also
+Breaking a chapter into subsections can also
 help the writer of a technical manual.
 Because a manual
 (unlike an essay or
@@ -520,7 +519,7 @@ either of these packages to define the format of headings.
 .PP
 Because headings are the signposts to the book's structure,
 changing their appearance can make a big difference in
-how the book is read.
+how users read the book.
 Different levels of headings need to stand out from the
 text to a greater or lesser degree, so that readers can
 easily scan the text and find the topic that they want.
@@ -551,7 +550,7 @@ As described in the previous section, our custom macro
 package incorporates several different versions of the
 basic macros required to produce technical documents.
 In each version, the name of the heading macro is the
-same, but its definition is modified slightly to produce
+same, but we slightly modify its definition to produce
 a different appearance.
 These different versions help us conform to the document
 styles used by our clients.
@@ -565,7 +564,7 @@ nearly so.
 Thus, we don't increase the number of new macros that
 our users must learn, and it eliminates the recoding
 of existing documents to achieve a new format.
-In modern terms, this is called
+In modern terms, we call this
 .I "separating the structure from the format" .
 You might find it possible to reuse
 content written for one client
@@ -575,7 +574,7 @@ to produce different outputs for each client.
 .PP
 This approach is also useful when you support different
 types of output devices.
-Originally, our designs were developed for the HP LaserJet
+Originally, we developed our designs for the HP LaserJet
 printer, that supports a limited set of fonts and sizes.
 When we purchased an Apple LaserWriter
 and Linotronic L100 typesetter,
@@ -589,7 +588,7 @@ The chapter heading is in a class by itself, because it
 requires more emphasis than subsection headings, and because
 the macro that produces it may need to initialize or reset
 certain registers used within the chapter (such as section,
-figure, or table numbers).
+figure, page, or table numbers).
 .PP
 In an arbitrary reversal of terminology,
 we call our chapter macro
@@ -692,26 +691,29 @@ The code for this is quite cumbersome, but works nonetheless:
 if the first argument to the macro is non-numeric, it is
 tested to see if it is one of the first ten letters in
 the alphabet.
-If so, a number is stored into the register, but the
-output format is changed to alphabetic.
+If so, the macro stores a number into the register,
+but changes the output format to alphabetic.
 .PP
 If the argument is not a letter between A and J,
 the macro prints a message.
 This message is more verbose
 than you would generally want to use,
-but it is included to make the pointthat you
+but we include it to make the point that you
 can include detailed messages.
 .PP
 The macro next sets up the special page numbering scheme
-used in many computer manuals\(emthe chapter
-number is followed by a hyphen and the page
-number (e.g., 1-1).
+used in many computer manuals\(emthe page number
+consists of the chapter number, followed by a hyphen
+and the chapter page number (e.g., 1-1).
 This numbering scheme makes it easier to make last minute
 changes without renumbering and reprinting the entire book.
+If the book is in a ring binder,
+users can update the book by replacing new and changed pages,
+instead of having to replace the entire book.
 .PP
 Finally, the macro initializes counters for automatically
 numbering figures and tables.
-We'll see how these are used in a few pages.
+We'll show how to use these shortly.
 .PP
 The next portion of the macro is the part that is most
 variable\(emit controls the actual
@@ -801,7 +803,7 @@ Getting Started with Alcuin\fP
 .ch17@end
 .Fe "Some Different Styles of Chapter Heading"
 .PP
-The macro for the first heading in Figure 17-1 is used
+Use the macro for the first heading in Figure 17-1
 as follows:
 .Ps
 \&.Se 2 "Getting Started with Alcuin"
@@ -869,15 +871,15 @@ this code:
 .RS
 .Ls B
 .Li
-The actual section title,
+It forces the actual section title,
 as specified in the second argument,
-is forced to all uppercase using the
+to all uppercase using the
 .CW \&.tr
 request.
 .Li
 .ix extended [ms] macros, drawing horizontal~lines %key extended ms macros, drawing horizontal lines
-The horizontal line under the title
-is drawn using a utility macro called
+It draws the horizontal line under the title
+using a utility macro called
 .CW \&.Hl
 .I "horizontal line" ), (
 that draws a line the width of the page,
@@ -900,7 +902,7 @@ less any indent that is in effect:
 .ft P
 .Li
 .ix no-space mode
-No-space mode is turned on at the end of the macro,
+The macro turns on no-space mode at its end,
 to inhibit inconsistent spacing
 caused by users placing spacing requests or paragraph macros
 after the
@@ -967,14 +969,14 @@ numbered sections.
 We have defined a version of the
 .CW ms
 .CW \&.NH
-macro that is called internally by our own heading macros.
+macro that our own heading macros call internally.
 It has the same name and uses the same internal registers
 as the
 .CW ms
-macro, but the font and spacing requests specified in the
+macro, but we removed the font and spacing requests specified in the
 .CW ms
 .CW \&.NH
-macro are removed.
+macro.
 All that this macro does
 is generate the section number string.
 .Ps
@@ -1003,8 +1005,8 @@ is generate the section number string.
 Study this macro,
 because it shows several clever ways
 to use number registers.
-First, the argument to the macro
-is placed into a number register.
+First, the macro places its argument
+into a number register.
 This register selects which of a series
 of further registers to increment:
 .Ps
@@ -1014,18 +1016,18 @@ of further registers to increment:
 \&	.
 \&.nr H\\\\n(NS +1
 .Pe
-If the macro is called as
-.CW "\&.NH 1" ,
-register
-.CW H1
-is incremented; if the call is
+If the argument is 1
+.CW "\&.NH 1" ), (
+it increments register
+.CW H1 ;
+if the call is
 .CW "\&.NH 2" ,
-register
-.CW H2
-is incremented, and so on.
+it increments register
+.CW H2 ,
+and so on.
 Then, depending on the value of that same
 .CW NS
-register, the appropriate register value is appended
+register, it appends the appropriate register value
 to the section number string
 .CW SN .
 .page 521
@@ -1069,12 +1071,12 @@ The heading actually runs into the text and is
 separated from it only by a period.
 .Le
 .RE
-All levels of headings can be either numbered or unnumbered,
+All headings can be either numbered or unnumbered,
 depending on the state of a number register called
 .CW nH .
 If
 .CW nH
-is 0, heading are unnumbered; if it is 1, they are numbered.
+is 0, headings are unnumbered; if it is 1, they are numbered.
 .PP
 Here is one version of the
 .CW \&.Ah
@@ -1118,11 +1120,11 @@ in case the user embeds an italic font switch in the heading.
 Third, don't forget to enter no-space mode to ensure
 consistent spacing following the heading.
 .PP
-As you can see, the
+As you can see, we call the
 .CW \&.NH
-macro is called to generate a section heading only if the
+macro to generate a section heading only if the value of the
 .CW nH
-register has been set.
+register has non-zero.
 In addition, the macro checks to make sure that a major section
 number has been specified by the
 .CW \&.Se
@@ -1133,7 +1135,7 @@ sets the first number in the numbered heading string
 .CW H1  ). (
 If
 .CW \&.Se
-was called, the subsection headings start at level 2,
+called this macro, the subsection headings start at level 2,
 otherwise they start from the top.
 .PP
 To make it very easy for even novice users to specify
@@ -1178,7 +1180,7 @@ to remember whether the title goes in the right footer or
 the left, and so on.
 They enter the title of the book and chapter as
 arguments to the respective macros.
-The disadvantage is that users are insulated from an
+The disadvantage is that this approach insulates users an
 understanding of what is really going on, which
 may be an obstacle to learning more advanced skills.
 .
@@ -1188,7 +1190,7 @@ To give you an idea of how easy it is to change the look
 of a document by redefining a few macros, let's look at
 how we could redefine the heading for this section.
 One popular layout style in technical manuals uses a very
-wide left margin in which only the headings are printed,
+wide left margin to print only headings,
 as follows.
 .	\" Note: see below for why this is coded as so.
 .	\" --Michael Hobgood
@@ -1224,6 +1226,14 @@ Here's the modified macro to produce this heading:
 	places in this O'Reilly book, where the example code
 	doesn't produce the claimed output.
 	--Michael Hobgood
+
+	XXX todo: I'll look to see if I kept a copy of the extensions
+	I wrote when I used groff for work. It used the wide layout for
+	levels 1-3, narrow for level 4 and body text. As I recall, .po
+	defaulted to the body text margin, backed out only for headings,
+	and level 3 headings were wrapped entirely in the margin. In any
+	case, if this doesn't work, we need to fix it.
+	-- LK 20261130
 ..
 .ix [troff] formatter, page offset %key troff formatter, page offset
 .ix page offset
@@ -1251,8 +1261,8 @@ Here's the modified macro to produce this heading:
 .Ah "Figure and Table Headings"
 .ix extended [ms] macros, figure numbering %key extended ms macros, figure numbering
 .ix extended [ms] macros, table numbering %key extended ms macros, table numbering
-In technical manuals,
-it is common to number and title all figures and tables,
+Technical manuals
+commonly number and title figures and tables,
 both for easy reference from within the text,
 and for collection into lists of
 figures and tables for the table of contents.
@@ -1295,7 +1305,7 @@ As you can see, the
 .CW \&.Fs
 .I "figure start" ) (
 macro allows the user to reserve space
-for pasted in a figure,
+for a pasted-in figure,
 and for it to float to a new page, using the
 .CW ms
 \(lqfloating keep\(rq mechanism.
@@ -1315,18 +1325,19 @@ If a keep is in effect,
 terminates it.
 In addition, it prints the figure caption below the figure
 and adds a consistent amount of space below the caption.
-The figure is automatically numbered
+It automatically numbers the figure
 with the section number,
-and a figure number incremented each time the macro is called.
-As you may remember, this figure number register,
+and increments a figure number.
+As you may remember, the
+.CW \&.Se
+macro initializes the figure number register,
 .CW fG ,
-was initialized to 0 in
-.CW \&.Se .
+to 0.
 .PP
 To give the user some options with figure numbering,
 a second argument allows the user to turn it off entirely.
-In addition, if the section is unnumbered,
-the section number and hyphen are omitted.
+In addition, for unnumbered sections,
+it omits the section number and hyphen.
 This involves a little juggling of strings
 and number registers (which is something you should
 get used to when you write macros).
@@ -1492,22 +1503,22 @@ In fact, there is not much to it.
 .ix number~registers, as~nested~list~counter
 .ix number~registers, autoincrementing
 .ix number~registers, naming~by interpolation
-One number register,
+It uses a number register,
 .CW l0 ,
-is used as a counter for nested lists.
-As you can see, this register is initialized to 0
+as a counter for nested lists.
+As you can see, we initialized this register to 0
 outside of the list macro definition itself.
-Then, when the
+Then, when you call the
 .CW \&.Ls
-macro is called, this register is autoincremented
-at the same time as it is used to define the
+macro, it auto-increments this register
+at the same time it defines the
 name of another number register:
 .Ps
 \&.nr l\\n+(l0 0 1
 .Pe
-It is this second number register interpolation\(em
-.CW l\en+(l0 \(emthat
-is actually used to number the list.
+The macro uses this second number register interpolation\(em
+.CW l\en+(l0 \(em\c
+to number the list.
 This is a technique we promised to show you
 when we first described number registers.
 We create a series of related number register names by
@@ -1519,14 +1530,14 @@ in the name.
 .ix %end lists, numbered~([mS]) %key lists, numbered (mS)
 .PP
 Think this through for a moment.
-The first time
-.CW \&.Ls
-is called, the request:
+The first time you call
+.CW \&.Ls ,
+the request:
 .page 527
 .Ps
 \&.nr l\\\\n(l0 0 1
 .Pe
-defines a number register that is actually called
+defines the number register
 .CW l1
 (the letter
 .I l
@@ -1572,9 +1583,9 @@ macro:
 \&.IP "\\\\n(l\\\\n(l0." "\\\\n(i\\\\n(l0" \\}
 \&..
 .Pe
-The actual list counter itself
-(as opposed to the nesting counter)
-is incremented, and the appropriate value printed.
+This increments the actual list counter itself
+(as opposed to the nesting counter),
+and prints the appropriate value.
 .PP
 .ix [ms] macros, [.IP] macro %key ms macros, [.IP] macro
 .ix [.IP] macro %key IP macro
@@ -1646,7 +1657,7 @@ not just at a position half the depth of the indent,
 but exactly in the middle of the indent
 by adjusting the indent by the width
 of the mark argument.
-Number registers are used for clarity,
+We use number registers for clarity,
 to avoid nesting
 the various constructs too deeply.
 .PP
@@ -1837,8 +1848,8 @@ could lead to loss of data or damage to equipment
 A warning, if missed or disregarded,
 could cause injury or death.
 .PP
-Obviously, this is a simple macro\[em]all
-that is required is some way of making the note,
+Obviously, this is a simple macro\[em]you
+need only make the note,
 caution, or warning stand out from the body of the text.
 You could redefine the macro shown here in any number
 of ways depending on the style of your publications.
@@ -2064,14 +2075,14 @@ The second technique is to use the
 .CW \&.tm
 request to write the desired information to
 standard error output.
-Then that output is redirected to capture the messages
+Then your custom macros redirect that output to capture the messages
 in a file, where they can be automatically processed
 and then inserted in the right place during a second pass.\**
 .FS
-In 1987, two-pass formatting was considered
+In 1987, people considered two-pass formatting
 a waste of computing resources,
 but it became the most efficient
-way to format a table of contents at least 25\~years ago.
+way to format a table of contents since at least 2000\~A.D.
 .FE
 .page 533
 .PP
@@ -2096,7 +2107,7 @@ to handle.
 The second approach, on the other hand,
 opens up all kinds of possibilities
 for integration with other tools in the UNIX environment.
-The output can be saved, edited, and processed in
+You can save, edit, and process output in
 a variety of ways.
 As you can imagine from our philosophy of
 letting the computer do the dirty work,
@@ -2124,7 +2135,7 @@ This macro makes these remarks stand out in the
 text and then collects them for output again
 at the end of the document.
 .Ps
-\&.de Rn		\\" Note to reviewers : $1 = Note
+\&.de Rn		\\" Note to reviewers : $1 = Text of note
 \&.		\\" Print note in text and at end
 \&. 	    	\\" Output note first
 \&.sp
@@ -2189,13 +2200,14 @@ This allows the reviewer or the writer
 to go back and find the note in context.
 In the
 .CW \&.Pn
-macro, we use an autoincrementing counter to number
+macro, we use an auto-incrementing counter to number
 personal notes; this number is output through
 .CW \&.IP .
-It is followed by the note and the page reference
+After printing the number,
+it prints the note, then the page reference
 in parentheses.
 .PP
-The formatting of text inside a diversion can be
+Formatting of text inside a diversion can be
 tricky.
 The text could be formatted twice:
 when it is read into the diversion,
@@ -2210,7 +2222,7 @@ turn it off when invoking the diversion.
 You can also use transparent output
 .CW \e! ) (
 to hide macros or requests
-so they are executed
+to execute them
 when the diversion outputs.
 We also process the
 diversion in a separate environment.
@@ -2223,8 +2235,7 @@ and
 support a special request called
 .CW \&.em
 that allows you to specify a macro
-to execute at the very end of the processing run,
-after everything else is finished.
+to execute at the very end of the processing run.
 .ix [.em] request %key em request
 .ix [troff] formatter, [.em] request %key troff formatter, [.em] request
 .PP
@@ -2271,6 +2282,7 @@ diversions that have not been properly closed
 (this might happen, for example, if you requested a
 floating keep, but its contents had not yet been
 printed out).
+.\" XXX test: does groff -ms do this?
 .page 535
 .PP
 The end macro is a good place to output any special
@@ -2324,9 +2336,9 @@ package as shown in the last chapter, our
 .CW \&.EM
 does not need a
 .CW \&.NP ).
-The list collected by the
+The end macro prints the list collected by the
 .CW \&.Rn
-macro is printed on a new page, looking something
+macro on a new page, looking something
 like this:
 .page 536
 .TOPHAT 100
@@ -2455,9 +2467,9 @@ and
 .CW \et )
 were specified in the
 .CW \&.tC
-macros.
-(And to protect the escape sequence inside a
-diversion, an extra backslash was required).
+macros
+(and protecting the escape sequence inside a
+diversion requires an extra backslash).
 .PP
 Now we can obtain a table of contents each
 time we format the document.
@@ -2535,10 +2547,10 @@ as follows:
 .Pe
 Each time
 .CW \&.tC
-is called, register
+is called, it increments register
 .CW xX
-is incremented by 1, and its value, divided by
-100, is placed into another register,
+by 1, and places its value, divided by
+100, into another register,
 .CW x0 .
 Until the value of register
 .CW xX
@@ -2551,8 +2563,7 @@ From 100 to 199,
 .CW x0
 is equal to 2, and so on.
 .PP
-Accordingly, the first macro into which output
-is diverted\(emrepresented as
+Accordingly, it diverts 100 entries into
 .CW x\e\en(x0 \(emis
 .CW x1 ,
 the next
@@ -2573,10 +2584,11 @@ than 400 entries.
 If there are fewer entries, one or more of these
 diverted macros may be empty, but there's no
 harm in that.
-If there are more than 400, the contents of
+If there are more than 400, it would still collect
+the contents of
 .CW \&.x5
-.I "et al" ) (
-would still have been collected, but we would have
+.I "et al" ), (
+but we would have
 failed to print them out.
 We have the option of adding another in the series
 of calls in the end macro, or rebuking the user
@@ -2628,8 +2640,8 @@ to standard error using
 .ix [.tm] request %key tm request
 and rely on an external script
 to capture and process the entries.
-.\" XXX Obsolete the next paragraph;
-.\" XXX the .sy request is considered unsafe.
+.\" Obsoleted the next paragraph;
+.\" the .sy request is considered unsafe.
 .ig
 .PP
 In
@@ -2721,8 +2733,8 @@ A macro for a simple index might look like this:
 .Pe
 .PP
 You might also want to have a macro
-that doesn't print the page number,
-but is used for a cross-reference:
+for a cross-reference,
+that doesn't print the page number:
 .Ps
 \&.XN	\\" Cross-reference Index entry, no page number
 \&.tm INDEX:\\\\$1
@@ -2758,7 +2770,7 @@ as an optional second argument.
 This second argument defines
 a number register and string to save, and
 .page 541
-held until the index and macro is called
+held until calling the index and macro
 with the same argument.
 The index and macro print the starting number,
 followed by a hyphen and the current page number.

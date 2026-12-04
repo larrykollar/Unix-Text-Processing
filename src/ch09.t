@@ -89,7 +89,7 @@ You don't need to understand what you are typing.
 .PP
 The
 .CW eqn
-preprocessor was designed to be easy to learn and use.
+preprocessor is easy to learn and use.
 This implies that normal mathematical conventions such as
 operator precedence and parentheses cannot be used.
 Nor does
@@ -193,7 +193,7 @@ in an appropriately smaller size,
 and adjusting the length and size of fraction bars.
 Following mathematical convention, variables are made
 italic, parentheses, operators, and digits are made
-roman, and normal spacing is automatically adjusted to
+roman, and it automatically adjusts normal spacing to
 make the expression look better.
 .
 .Ah "Using \f[CB]eqn\fP"
@@ -282,24 +282,25 @@ start the beginning of each equation with an
 and end with an
 .CW .EN .
 Note that they may or may not also be defined as macros.
-They are recognized by
+The
 .CW eqn
+recognizes them
 as flags to begin and end processing.
 .PP
-If they are not defined as macros by the package you use,
+If the package you use does not define them as macros,
 you can define them yourself, or supplement them with
 .CW troff
 requests (such as
 .CW .ce
 to center the equation) as desired.
 .PP
-If you are using the
+The
 .CW ms
-macro package,
+macro package defines
 .CW .EQ
 and
 .CW .EN
-are defined as macros, and the equation is centered by default.
+as macros, and centers the equation by default.
 Thus, if you type:
 .Ps
 \&.EQ
@@ -355,7 +356,7 @@ pair so the format looks like:
 \&.DE
 .Pe
 This automatically centers the displayed equation.
-You can also use a break producing request (such as
+You can also use a break-producing request (such as
 .CW .br
 or
 .CW .sp )
@@ -460,16 +461,17 @@ However, we typically show the results as a displayed equation.
 .
 .Ah "Spaces in Equations"
 .ix [eqn] preprocessor, spaces~in equations %key eqn preprocessor, spaces in equations
-You may have noticed in the previous example that the word
+You may have noticed in the previous example that we surrounded the word
 .CW sub
-is surrounded by blanks, and the subscript is separated from the =
+by blanks, and separated the subscript from the
+.CW =
 sign with a blank.
-Spaces and new lines are used to tell
+Spaces and newlines tell
 .CW eqn
 that certain words belong to the
 .CW eqn
 vocabulary and deserve special treatment.
-The spaces and new lines that you type in the input equation do
+The spaces and newlines that you type in the input equation do
 .I not
 appear in the printed output.
 .PP
@@ -500,7 +502,7 @@ Note that
 .CW eqn
 ignored the spaces and newlines.
 .PP
-Use spaces as freely as possible
+Use spaces
 to break up more complex equations
 and make your input more readable and easier
 to edit.
@@ -516,7 +518,7 @@ A useful rule of thumb is: when in doubt, use a space.
 You may want to fine-tune the printed appearance of an equation by
 adding space between groups of terms.
 If you want to print spaces in the output, use a tilde (\c
-.CW  \(ap)
+.CW \(ap)
 for each space.
 A circumflex (\c
 .CW ^ )
@@ -1189,7 +1191,7 @@ yields:
 partial x / partial t
 .EN
 Digits, parentheses, brackets, punctuation marks, and the
-following mathematical words are converted into roman font
+following mathematical words use roman font
 instead of the italic font used for other text:
 .Ps
 sin  cos  tan  sinh cosh tanh arc
@@ -1354,9 +1356,9 @@ A
 .CW left
 does not need a corresponding
 .CW right .
-If the
+If you omit the
 .CW right
-part is omitted, use braces to enclose the quantity that you want
+part, use braces to enclose the quantity that you want
 the left bracket to cover.
 This is useful when you are making piles, described in the
 next section.
@@ -1385,8 +1387,9 @@ rcol {half above -1}
 .EN
 This produces a matrix with the first column left justified and
 the second column right justified.
-Each item is separated from the item below it by the word
-.CW above .
+The word
+.CW above
+separates each item from the item below it.
 You can also center the columns using
 .CW ccol .
 You can adjust each column separately and use as many columns
@@ -1486,7 +1489,7 @@ vec	`x vec`
 dyad	`x dyad`
 .TE
 .RE
-The following examples show how these keywords are used:
+The following examples show how to use these keywords:
 .Ps
 #cr e hat pes#
 .Pe
@@ -1526,7 +1529,7 @@ It also makes
 and
 .CW under
 the right length to cover the entire item.
-Other marks are centered above the character(s).
+It centers other marks above the character(s).
 .PP
 Typing words with diacritical marks may seem confusing at first
 because you have to leave spaces around the letter and its
@@ -1539,7 +1542,7 @@ doesn't print the spaces you type in.
 .ix [eqn] preprocessor, abbreviating~a string %key eqn preprocessor, abbreviating a string
 In some documents, you often type the same string of characters,
 either within the text or within several equations.
-If you notice a string that is frequently used,
+If you notice a string you use frequently,
 name it using a
 .CW define
 statement within
@@ -1592,9 +1595,9 @@ is acceptable, but:
 define X 'X bar'
 \&.EN
 .Pe
-is not because
+is not because it defines
 .CW X
-is defined in terms of itself.
+in terms of itself.
 If you want to do this, protect the
 .CW X
 in the definition with double quotation marks, as in:
@@ -2076,11 +2079,11 @@ and suppresses output so
 .CW groff
 only prints error messages.
 .PP
-If you are only interested in finding
+If you just want to find
 mismatched delimiters or malformed
 .CW \&.EQ /\C
 .CW \&.EN
-pairs, you can compile the
+pairs, compile the
 .CW checknr
 utility in the Heirloom doctools repository.
 .ix %end [eqn] preprocessor %key eqn preprocessor

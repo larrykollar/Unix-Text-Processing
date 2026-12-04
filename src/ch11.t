@@ -50,9 +50,9 @@ the right book for the right occasion.
 .PP
 At times, you might discover a program
 with unusual or specialized capabilities;
-at other times, you may be frustrated by a demanding program
-or confused by inconsistencies
-from one program to the next.
+at other times, a demanding program
+or inconsistencies between programs
+can be frustrating.
 These qualities originate from the open design of UNIX,
 and serve to distinguish this text processing environment
 from the closed systems of most word processors.
@@ -63,7 +63,7 @@ and show how you can apply
 one or more UNIX programs
 as solutions to these problems.
 The emphasis is on the interactive use of these programs,
-although many of them can be used effectively in shell scripts
+although you can use many of them effectively in shell scripts
 or as parts of other programs.
 In the next chapter, we go into more detail about shell
 scripts.
@@ -78,7 +78,7 @@ You edit and print files;
 create and copy files;
 delete files accidentally and lose your edits;
 and look through files to find
-the information that is contained in them.
+the information contained in them.
 Increasingly, files contain the goods that you trade.
 You exchange not only printed copies of documents, but using
 USB drives, CD or DVD discs, or the Internet,
@@ -110,7 +110,7 @@ Work for a given client can be kept in
 a directory named for the client,
 with a subdirectory for each separate manual.
 Within each manual's subdirectory,
-individual chapters are named consistently,
+name individual chapters consistently,
 .CW ch01_intro ,
 .CW ch02_install ,
 and so on.
@@ -178,9 +178,9 @@ prints the full directory name.
 Specify the search directories in
 .CW CDPATH
 between colons.
-Directories listed in
+The shell searches directories listed in
 .CW CDPATH
-are searched in order from left to right.
+in order, from left to right.
 .PP
 Another useful alias (Bash style):
 .Ps
@@ -374,7 +374,8 @@ To look through an
 entire file system or a large directory hierarchy,
 most modern systems
 have an indexed search facility
-that can quickly find any files given a name.
+that can quickly find any files given a filename
+or content in a file.
 On Mac\~OS\~X, Spotlight is available from the menu bar
 (or using
 .CW mdfind
@@ -386,7 +387,9 @@ from the Command Prompt).
 .PP
 Linux supports a number of different
 optional indexed search facilities.
-If none are installed on your system,
+In some cases, a facility may be installed but not activated.
+If your system does not have one installed,
+or you prefer not to activate it,
 use a utility called
 .CW find .
 .ix	%begin [find] command %key find command
@@ -420,13 +423,14 @@ To use
 .CW find ,
 specify the pathnames of the directories that you want to search;
 then place one or more conditions upon the search.
-The name of a particular file that you want to search for is
-considered one of these conditions.
-It is expressed as:
+The name of a particular file (or a pattern) that you want to search for is
+one of these conditions.
+Specify it as one of:
 .Ps
 -name \fIfilename\fP
+-name '\fIpattern\fP'
 .Pe
-To obtain a listing of the pathnames of files that are found,
+To obtain a listing of the pathnames of matching files,
 specify the
 .CW -print
 condition (\c
@@ -453,16 +457,17 @@ A slash
 represents the root directory;
 use it if you want to
 search the entire file system.
-Note that the search can take some time,
-and that if you do not have read permissions to a directory,
+Note that the search can take some time;
+if you do not have read permissions to a directory,
 you get a message saying it cannot be opened.
 .PP
 In the next example, we add another condition,
 .CW -user ,
 and limit the search to files named
 .CW memo
-that are owned by the user
-.CW fred .
+that the user
+.CW fred
+owns.
 This is helpful when you are searching
 for a file that has a
 .ix	files, searching~for
@@ -482,7 +487,7 @@ $ \f(CBfind /work /home -name 'memo*' -user fred -print\f(CW
 /work/alcuin/memo.523
 /work/caslon/memo.214
 .Pe
-Two directory hierarchies are searched,
+This command searches two directory hierarchies,
 .CW /work
 and
 .CW /home .
@@ -529,7 +534,7 @@ The time you spend studying this command pays off.
 .
 .Bh "File Characteristics"
 .LP
-Most of us are concerned only with the contents of a file.
+Most of us care only about the contents of a file.
 However, to look at files from UNIX's point of view,
 files are labeled containers
 that are retrieved from storage
@@ -557,7 +562,7 @@ contains a certain number of
 each representing a character.
 The date and time
 .CW "Jun 10 15:18" ) (
-refer to the last time the file was modified.
+refer to the last time someone modified the file.
 .ix	files, date~and~time last~modified
 The file has an
 .I owner
@@ -616,7 +621,7 @@ you can look for files
 that belong to a particular user.
 You can also look for files
 that are larger than a particular size,
-or were modified more recently than a certain date.
+or modified after a certain date.
 .PP
 Don't get stuck thinking
 that the only handle you can pick a file up with
@@ -635,7 +640,16 @@ at a rate that is usually too swift.
 The
 .CW less
 .ix	%begin [less] command %key less command
-command displays a file one page at a time.
+command\**
+.FS
+The developers of
+.CW less
+were fond of saying \[lq]less is more,\[rq] as
+it extends the POSIX
+.CW more
+command.
+.FE
+displays a file one page at a time.
 You can use it as a
 .I filter ,
 .ix	filter
@@ -650,9 +664,10 @@ You can also use
 .CW less
 to examine unformatted files,
 proofing formatting codes as well as text.
-Although these are frequently used commands,
+Although you might frequently used
+.CW less ,
 not everyone is aware
-that they have interactive subcommands, too.
+that it has interactive subcommands, too.
 You can search for a pattern;
 execute a UNIX command;
 move to another file specified on the command line;
@@ -754,11 +769,11 @@ command also has many options
 that you can be use to perform some oddball tasks.
 For example, the
 .CW -n
-option adds line numbers:
+option adds line numbers.
 .Ps
 $ \f(CBpr -n test\f(CW
 .Pe
-The following is displayed:
+outputs:
 .page 300
 .Ps
 Jul  4 14:27 1987  test Page 1
@@ -922,7 +937,7 @@ is to look for strings matching a regular expression
 and print only those lines that are found.
 Use
 .CW grep
-when you want to look at how a particular word is used in one
+when you want to look at how users have used a particular word in one
 or more files.
 .Ps
 $ \f(CBgrep "run[- ]time" ch04\f(CW
@@ -1011,11 +1026,11 @@ invokes
 on all of the files in the current directory containing the
 string
 .CW getcursor .
-Because the
+When you enclose the
 .CW grep
-command is enclosed in single backquotes
+command in single backquotes
 .CW "` `" ), (
-its output becomes the list of files to be edited.
+its output becomes the list of files to edit.
 .PP
 The
 .CW grep
@@ -1060,10 +1075,10 @@ option to
 it is actually not the best way to solve the problem.
 You'll notice that even though
 .CW grep
-is working on more than one file, the filenames are not
-printed because the data is actually passed to
+is working on more than one file,
+it does not print the filenames because
 .CW grep
-from a pipe.
+reads the data from a pipe.
 The reason is that
 .CW grep
 is being invoked many times (once for each file that is found),
@@ -1080,10 +1095,10 @@ In this case, you can use:
 .Ps
 $ \f(CBgrep "[aA]lcuin" `find /work/docbook -print`\f(CW
 .Pe
-Because
+Because this invokes
 .CW grep
 .ix	%end [grep] command %key grep command
-is invoked only once, this command runs much faster.
+only once, it runs much faster.
 .page 303
 .PP
 There is a potential danger in this approach.
@@ -1096,10 +1111,10 @@ This command provides an extended version of the same function
 the shell provides with backquotes.
 It converts its input into a form
 that you can use as an argument list
-by another command.
-The command to which the argument list is passed
-is specified as the first argument to
-.CW xargs .
+for another command.
+The first argument to
+.CW xargs
+is the command that uses the argument list.
 So, you would write:
 .Ps
 $ \f(CBfind /work/docbook -print | xargs grep "[aA]lcuin"\f(CW
@@ -1116,9 +1131,9 @@ This script takes the pathname for
 as the first argument and the pattern for
 .CW grep
 as the second.
-The list of files found is passed to
+It passes the list of files found to
 .CW grep
-by
+through
 .CW xargs :
 .Ps
 find $1 | xargs grep "$2"
@@ -1184,7 +1199,7 @@ is the vertical bar
 which serves as an
 .I or
 operator between two expressions.
-Lines matching either expression are printed,
+Lines satisfying either expression match,
 as in the next example:
 .Ps
 $ \f(CBegrep "stdscr|curscr" ch03\f(CW
@@ -1250,7 +1265,7 @@ Using
 .CW vim
 or
 .CW gvim ,
-or programming editors like Brackets or VScodium,
+or programming editors like Brackets, Kate, or VScodium,
 you can take advantage of built-in spelling libraries
 to flag spelling errors.
 .PP
@@ -1258,7 +1273,7 @@ The traditional UNIX
 .CW spell
 .ix	[spell] command %key spell command
 command reads one or more files and prints a list of words that
-are possibly misspelled.
+it does not find in its library.
 You can redirect the output to a file, then use
 .CW grep
 to locate each of the words, and
@@ -1288,7 +1303,7 @@ we use
 .CW aspell
 in the following examples.
 .ig
-.\" I think we can remove proof because aspell does the heavy lifting. -LK
+.\" XXX I think we can remove proof because aspell does the heavy lifting. -LK
 .PP
 In the next chapter, though, we introduce a shell script named
 .CW proof
@@ -1505,7 +1520,7 @@ aspell -n -p \fIdictfile\fP check \fIfile\fP
 The
 .CW aspell
 command checks this list
-after it has gone through its own dictionary.
+after it goes through its own dictionary.
 .PP
 The
 .CW aspell
@@ -1536,8 +1551,8 @@ option to
 You cannot read or update
 these lists directly.
 They are compressed files, compiled from a list of words
-represented as hash codes.
-(Hash-coding is a special technique for quick search of
+represented as hash codes
+(hash-coding is a special technique for quick search of
 information.)
 .PP
 When you start
@@ -1581,7 +1596,9 @@ The
 .CW hyphen
 .ix	[hyphen] command %key hyphen command
 command was meant for
-.CW nroff -\c
+.CW nroff -
+or
+.CW "troff -a" -\c
 formatted files to print a list of words that
 have been hyphenated at the end of a line.
 While the utility or its source is not generally available,
@@ -1657,11 +1674,11 @@ the analysis of writing style.
 Unfortunately,
 like most of the programs described in this chapter,
 the Writer's Workbench is not available.
-It was originally developed for internal use at Bell Labs,
+Bell Labs originally developed it for internal use,
 and was available in early releases of UNIX
 to the academic community.
 But it was made into a separate product
-when UNIX was commercially released.
+when AT&T released UNIX as a commercial product.
 .PP
 The three original programs are
 .CW style ,
@@ -1672,7 +1689,15 @@ and
 The GNU project has replacements for
 .CW style
 and
-.CW diction .
+.CW diction ,
+and the GNU version of
+.CW diction
+includes an option (\c
+.CW -s
+or
+.CW --suggest )
+that replaces
+.CW explain .
 .\" xxx https://www.gnu.org/software/diction/diction.html
 The WWB versions automatically called
 .CW deroff
@@ -1742,7 +1767,7 @@ Regardless of the differences between the algorithms,
 they all give you a general idea of
 the required reading level
 for what you have written.
-You should adjust your style
+Adjust your style
 according to the audience level you want to reach.
 This may not be a trivial task,
 but it may be vital
@@ -1860,7 +1885,7 @@ to a file, or page through it on the screen.
 .PP
 We find that we ignore
 .CW diction 's
-advice much of the time\(emthe exception list is applied across
+advice much of the time\(emit applies the exception list across
 the board, without regard for context.
 For example, you'll notice that it flagged the phrase
 .I "number of"
@@ -1918,13 +1943,14 @@ These programs included
 .Li
 .CW abst ,
 which evaluates the abstractness of your writing.
+Consider using ArtsEngine or WordTangible as replacements.
 .Li
 .CW acro ,
 which looks for acronyms (any word printed in all capital
 letters) so you can check that they have been properly defined.
 .Li
 .CW dictadd ,
-which allows you to add to the dictionaries used by
+which allowed you to add to the dictionaries used by
 .CW diction ,
 .CW spell ,
 and
@@ -1932,23 +1958,24 @@ and
 .Li
 .CW double ,
 which looks for double words.
+The GNU
+.CW diction
+program does this.
 .Li
 .CW findbe ,
 which looks for syntax that may be difficult to understand.
 .Li
 .CW morestyle ,
-which looks for abstract words and lists the frequency with
-which each word is used and the word diversity (the number of
-different words divided by the total number of words).
-The
-.CW morestyle
-program also gives a count of the number of negative
-constructions contained in your writing.
+which ran
+.CW abst ,
+diversity ,
+and
+.CW neg .
 .page 312
 .Li
 .CW org ,
-which prints the first and last sentence of each paragraph, so
-you can analyze paragraph transitions and the flow of ideas
+which printed the first and last sentence of each paragraph, so
+you could analyze paragraph transitions and the flow of ideas
 within your writing.
 .Li
 .CW punct ,
@@ -1956,36 +1983,43 @@ which checks punctuation (e.g., the placement of commas
 and periods with quotation marks).
 .Li
 .CW sexist ,
-which checks your writing against a dictionary of sexist words
+which checked your writing against a dictionary of sexist words
 and phrases.
 .Li
 .CW spellwwb ,
-which lists possible spelling errors in a slightly more usable
+which listed possible spelling errors in a slightly more usable
 format than the standard
 .CW spell
 program, and
 .CW spelladd ,
-which allows you to build a local dictionary of spelling
+which allowed you to build a local dictionary of spelling
 exceptions (words that
 .CW spell
-regards as errors, but that you know to be correct).
+regarded as errors, but that you knew to be correct).
+The
+.CW aspell
+utility covers all these functions.
 .Li
 .CW splitrules ,
-which finds split infinitives.
+which finds split infinitives
+(this was an artificial rule, and no longer applies).
 .Li
 .CW syl ,
-which prints the average number of syllables in the
+which printed the average number of syllables in the
 words you use.
+GNU
+.CW style
+now provides this information.
 .Le
 .RE
-You can run these programs individually or use one of several
+You could run these programs individually or use one of several
 control programs.
 The
 .CW wwb
-program runs just about everything.
+program ran just about everything.
 The
 .CW proofr
-program runs those programs that help you proofread (such as
+program ran programs that help you proofread (such as
 .CW spell ,
 .CW double ,
 .CW punct ,
@@ -1993,16 +2027,16 @@ and
 .CW diction ).
 The
 .CW prose
-program runs those that analyze style (such as
+program ran those that analyze style (such as
 .CW style
 and
 .CW sexist ).
 .PP
-There is also an interactive version of
+There was also an interactive version of
 .CW proofr
 called
 .CW proofvi ,
-which stores its output in a temporary file and then allows you
+that stored its output in a temporary file and then allowed you
 to edit your original, stepping through each flagged problem.
 ..
 .
@@ -2026,6 +2060,8 @@ so that you can go back and
 reconstruct any previous version.
 .CW SCCS
 was the original source control system,
+.CW CVS
+replaced it,
 but modern UNIX systems provide
 .CW git .
 .Li
@@ -2040,7 +2076,7 @@ between files
 .LP
 The
 .CW diff
-command displays different versions of lines that are found when
+command displays different versions of lines found when
 comparing two files.
 It prints a message that uses
 .CW ed -like
@@ -2051,10 +2087,10 @@ for append,
 for change, and
 .CW d
 for delete) to describe how a set of lines has changed.
-This is followed by the lines themselves.
+The lines for each version follow.
 The
 .CW <
-character precedes lines from the first file and
+character precedes lines from the first file, and
 .CW >
 precedes lines from the second file.
 .page 313
@@ -2063,8 +2099,11 @@ Let's create an example to explain the output produced by
 .CW diff .
 Look at the contents of three sample files:
 .sp 1v
+.\" The display had these file names in all caps,
+.\" but the examples showed them in lower case.
+.\" I changed the "table" header. --LK 20261121
 .Ps
- \s+2\fBTESTl\fP\s0          \s+2\fBTEST2\fP\s0          \s+2\fBTEST3\fP\s0
+ \s+2\fBtest1\fP\s0          \s+2\fBtest2\fP\s0          \s+2\fBtest3\fP\s0
 .sp 1v
 apples          apples          oranges
 oranges         oranges         walnuts
@@ -2089,15 +2128,15 @@ To understand the report, remember that
 is prescriptive,
 describing what changes you need to make to the
 first file to make it the same as the second file.
-This report specifies that only the third line is affected,
+This report specifies that only the third line is different,
 exchanging walnuts for grapes.
 This is more apparent if you use the
 .CW -e
 option, which produces an editing script
-that can be submitted to
+suitable for submitting to
 .CW ed ,
 the UNIX line editor
-(you must redirect standard output
+(redirect standard output
 to capture this script in a file).
 .Ps
 $ \f(CBdiff -e test1 test2\f(CW
@@ -2111,7 +2150,7 @@ brings
 .CW test1
 into agreement with
 .CW test2 .
-(Later in this section, we'll look at how to get
+(Later in this section, we show how to get
 .CW ed
 to execute this script.)
 If you compare the first and third files,
@@ -2127,10 +2166,9 @@ To make
 .CW test1
 the same as
 .CW test3 ,
-you'd have to delete the first line (\c
+you have to delete the first line (\c
 .I apples )
-and
-append the third line from
+and append the third line from
 .CW test3
 after the third line in
 .CW test1 .
@@ -2158,7 +2196,7 @@ command to look at differences between three files.
 For each set of differences, it displays a row of equals signs (\c
 .CW ==== )
 followed by 1, 2, or 3, indicating which file is different;
-if no number is specified, then all three files differ.
+if it does not specify a number, then all three files differ.
 Then, using
 .CW ed -like
 notation, it describes the differences for each file.
@@ -2180,9 +2218,9 @@ $ \f(CBdiff3 test1 test2 test3\f(CW
 With the output of
 .CW diff3 ,
 it is easy to keep track of which file is which; however, the
-prescription given is a little harder to decipher.
+output is a little harder to decipher.
 To bring these files into agreement,
-you have to add apples at the beginning of the third file;
+you have to add \[lq]apples\[rq] at the beginning of the third file;
 change line 3 of the second file to line 3 of the first file;
 and change lines 2 and 3 of the third file,
 effectively dropping the last line.
@@ -2207,8 +2245,8 @@ chestnuts
 w
 q
 .Pe
-If you reverse the second and third files, a different script
-is produced:
+If you reverse the second and third files,
+it produces a different script:
 .Ps
 $ \f(CBdiff3 -e test1 test3 test2\f(CW
 3c
@@ -2218,8 +2256,8 @@ grapes
 w
 q
 .Pe
-As you might guess, this is basically the same output as doing
-a
+As you might guess,
+this is basically the same output as running
 .CW diff
 on the first and third files.
 (The only difference in the output is the result of a rather
@@ -2233,6 +2271,7 @@ script that ends with the commands
 that save the edited version of the file;
 .CW diff
 requires that you supply them.)
+.PP
 Another useful program is
 .CW sdiff
 .ix	[sdiff] command %key sdiff command
@@ -2287,7 +2326,7 @@ You have to specify the
 option and the name of an output file to be created.
 The
 .CW sdiff
-command then displays a
+command displays a
 .CW %
 prompt after each set of differences.
 You can compare the different versions
@@ -2359,8 +2398,8 @@ document.
 .\" XXX rewrite as files for a website/SSG
 As another example, suppose a company has a number of text files
 that comprise its help facility.
-These files are shipped with the
-product and maintained online by the customer.
+The company ships these files with the
+product, and the customer maintains them online.
 When there is a documentation update,
 the customer needs to update these files.
 One way to accomplish this is to replace each text file in its
@@ -2373,7 +2412,7 @@ The
 .CW -e
 option creates an editing script for
 .CW ed
-that can be used to recreate the second file from the first.
+that you could use to recreate the second file from the first.
 .Ps
 $ \f(CBdiff -e help.txt help.new > help.chgs\f(CW
 $ \f(CBcat help.chgs\f(CW
@@ -2502,10 +2541,10 @@ We'll use the
 option to suppress printing identical lines.
 To make the example fit on the printed page,
 we specify a 45-character line length.
-(An 80-character line length for the screen
+(An 80-character line length for a terminal
 is a long-standing standard, but modern UNIX systems
 with graphic displays support much wider lines.)
-Because the total line length is limited to 45 characters,
+Because in this example, we limit the total line length to 45 characters,
 .CW sdiff
 displays only the first 15 or so characters of
 the line for each file;
@@ -2549,9 +2588,10 @@ An initial .@is converted<
 The file
 .CW ch01.new
 contains the portions of each file
-that were selected along with
+selected along with
 all the lines that both files have in common.
 .\" XXX candidate for deletion
+.ig
 .PP
 Another program worth mentioning is
 .CW bdiff
@@ -2567,6 +2607,7 @@ and then passes each one through
 It maintains line numbering as though
 .CW diff
 were operating on one large file.
+..
 .\" XXX end delete candidate
 .
 .Bh "Git"
@@ -2582,8 +2623,8 @@ a smaller file describing changes
 instead of a wholly new version of the file.
 This indicates a potential application for
 .CW diff ,
-which is fully realized in source code control systems
-such as Git.
+which source code control systems
+such as Git use fully.
 Git keeps track of the changes to files
 .ix	files, tracking changes to (Git)
 that take place at different stages of a software
@@ -2594,7 +2635,7 @@ the revised versions of this book
 the current version, \[lq]UTP Revisited\[rq])
 are maintained in an online Git server called GitHub.
 .PP
-Suppose your first draft of a manual is stored in Git.
+Suppose you stored your first draft of a manual in Git.
 The second draft, of course,
 has changes to the first draft.
 .PP
@@ -2621,9 +2662,9 @@ This provides several advantages:
 .Ls B
 .Li
 You have a complete history of changes,
-including when the changes were committed
-and who made them
-(and, if the writer includes it, why).
+including the date and time of each commit,
+who made them,
+and (if the writer includes it) why.
 .Li
 You can revert individual commits if needed,
 or even regenerate earlier drafts.
@@ -2699,17 +2740,17 @@ The basic operation that
 .CW make
 performs is to compare two sets of files.
 It compares the date or time stamp of pairs of files.
-If the unformatted source file was modified
-since the formatted file was made,
+If someone modified the unformatted source file
+after the formatted file was made,
 .CW make
 executes the specified command to \(lqremake\(rq the formatted file.
 .PP
 To use
 .CW make ,
 you have to write a description file, usually named
-.CW makefile
+.CW Makefile
 (or
-.CW Makefile ),
+.CW makefile ),
 that resides in the working directory for the project.
 The
 .CW Makefile
@@ -2720,12 +2761,12 @@ At the top of this hierarchy is a
 .I target .
 For our purposes, think of the target
 as a printed copy of a book;
-the components are formatted files generated by processing an
+the components are formatted files, generated by processing an
 unformatted file with
 .CW nroff .
 .PP
 Here's the
-.CW makefile
+.CW Makefile
 that reflects these dependencies.
 .Ps
 manual: ch01.fmt ch02.fmt ch03.fmt
@@ -2733,7 +2774,7 @@ manual: ch01.fmt ch02.fmt ch03.fmt
 ch01.fmt: ch01
       nroff -mm ch01 > ch01.fmt
 ch02.fmt: ch02
-.	\"Note: a typo in the original had the next line as:
+.	\" Note: a typo in the original had the next line as:
 .	\" tbl ch02 | nroff -mm > ch01.fmt
       tbl ch02 | nroff -mm > ch02.fmt
 ch03.fmt: ch03a ch03b ch03c
@@ -2797,7 +2838,7 @@ When you enter the command
 it spools the three formatted files to the printer.
 However, it performs a sequence of operations
 before this final action.
-It evaluaes the dependency line for each component,
+It evaluates the dependency line for each component,
 determining whether the coded file was modified
 since the last time the formatted file was made.
 The formatting command executes only
@@ -2826,9 +2867,10 @@ Only
 .CW ch03.fmt
 needs to be remade.
 As soon as that formatting command finishes,
-the command underneath the target
-.CW manual
-is executed, spooling the files to the printer.
+.CW make
+executes the command underneath the target
+.CW manual ,
+spooling the files to the printer.
 .PP
 Although this example shows limited use of
 .CW make 's
@@ -2907,6 +2949,7 @@ this
 chapter
 we
 present
+a
 miscellany
 of
 unix
@@ -2917,10 +2960,15 @@ processing
 applications
 in
 addition
+we
+introduce
+several
+UNIX
+utilities
 .Pe
 One use for
 .CW wordlist
-is to count the number of times each word is used.
+is to count the number of times a document uses each word.
 The following example shows partial output
 from a draft of Chapter 1 of this book.
 .Ps
@@ -3022,7 +3070,7 @@ option for removing all but one identical set of lines.
 Usually this is sufficient, but
 .CW uniq
 does have several options,
-which gives you additional flexibility.
+that give you additional flexibility.
 For example, here's the sorted output of four files:
 .Ps
 $ \f(CBsort test*\f(CW
@@ -3081,7 +3129,7 @@ You wouldn't expect
 to be useful on a document containing long lines of text.
 However, if you start sentences on a new line
 when creating the input file (as we recommended in Chapter 3),
-scanning a sorted file can produce some interesting things.
+scanning a sorted file can produce some interesting results.
 The following command sorts the contents of
 .CW ch03
 and pipes the output through
@@ -3153,7 +3201,7 @@ option
 the comparison, putting the greatest
 number first.
 .Ps
-$ \f(CBderoff ch03 | wordlist | sort -fd | uniq -c | sort -rfd\f(CW
+$ \f(CBderoff ch03 | wordlist | sort -fd | uniq -c | sort -rn\f(CW
   666 the
   234 to
   219 is
@@ -3169,6 +3217,13 @@ $ \f(CBderoff ch03 | wordlist | sort -fd | uniq -c | sort -rfd\f(CW
     1 aborted
     1 abort
 .Pe
+If you have the legacy
+.CW deroff ,
+then you can replace
+.CW "deroff\~ch03 | wordlist"
+with
+.CW "deroff\~-w" .
+.PP
 We show other examples of
 .CW sort
 .ix	[sort] command %key sort command
@@ -3191,15 +3246,16 @@ When you use
 .CW sort
 or
 .CW join ,
-each line is separated into
+the programs separate each line into
 .I fields
 by blanks or tabs.
-Normally, the first field is the key field, on which the
-.ix	%begin fields, in~[sort] %key fields, in sort
+Normally, the first field is the
+.I "key field" ,
+that the
 .CW sort
 or
 .CW join
-is performed.
+programs operate on.
 You can use options to change the key field.
 You must sort the file in ascending ASCII sequence
 before sending it to
@@ -3306,6 +3362,7 @@ in both the first and second files.
 For example, let's suppose that we had generated a list of
 UNIX commands found in Berkeley 4.2 and another list of commands
 found in AT&T System V.2.
+.\" XXX update to use MacOS and Linux
 We can use
 .CW comm
 to produce a compact listing of commands found exclusively in
@@ -3361,7 +3418,7 @@ found on both systems, you'd enter:
 .Ps
 $ \f(CBcomm -l2 bsd4.2 attV.2\f(CW
 .Pe
-Only the third column would be shown.
+This would show only the third column.
 .PP
 By specifying
 .CW -
@@ -3446,7 +3503,7 @@ Decimal     Hexadecimal  ASCII
 009   09    HT
 \&.TE
 .Pe
-Each column is separated by a tab.
+The table uses tabs to separate columns.
 A tab is the default field delimiter for
 .CW cut ;
 use the
@@ -3603,7 +3660,8 @@ The
 .CW -d
 option allows you to specify a substitute for the tab.
 This can be any single character or a list of characters.
-Special characters can be represented as follows: newline (\c
+Represent special characters as follows:
+newline (\c
 .CW \\\\n ),
 tab (\c
 .CW \\\\t ),
@@ -3611,8 +3669,10 @@ backslash (\c
 .CW \\\\\\\\ ),
 and empty string (\c
 .CW \\\\0 ).
-Each character in the list is assigned in sequence to replace
-a newline, and the list is recycled as many times as necessary.
+If you specify a list,
+.CW paste
+assigned each character in the list in sequence to replace
+a newline, and it recycles the list as many times as necessary.
 We can use
 .CW paste
 to present our three-column table in six columns:
@@ -3628,9 +3688,9 @@ Decimal     Hexadecimal  ASCII  =
 008   08    BS    009   09    HT
 \&.TE
 .Pe
-The
+Use the
 .CW -s
-option is used for a single file.
+option for a single file.
 It tells
 .CW paste
 to merge subsequent lines in the same file
@@ -3678,7 +3738,7 @@ The most common use of
 .CW tr
 is to change each character in one string to the corresponding
 character in a second string.
-(A string of consecutive ASCII characters can be represented as
+(You can represent a string of consecutive ASCII characters as
 a hyphen-separated range.)
 .PP
 For example, the command:
@@ -3766,7 +3826,7 @@ that we could edit with
 .page 333
 .
 .Bh "Splitting Large Files"
-.\" XXX rewrite, focusing on csplit
+.\" XXX TODO: rewrite, focusing on csplit
 .LP
 Splitting a single large file into smaller files can be done out
 of necessity\[em]when you come across a program that can't handle
@@ -3843,14 +3903,14 @@ The naming convention for files created by
 .CW csplit
 is different than
 .CW split .
-Files are named
+It names files
 .CW xx00 ,
 .CW xx01 ,
 .CW xx02
 and so on.
 If you want to specify a prefix that is different than
 .CW xx ,
-you can do so with the
+use the
 .CW -f
 option.
 .PP
@@ -3889,9 +3949,9 @@ It produces the following listing:
 .Pe
 From this listing, we select the appropriate places at which to
 split the file and supply these numbers to split.
-The
+Use the
 .CW -f
-option is used to supply a filename prefix.
+option to supply a filename prefix.
 .Ps
 $ \f(CBcsplit -f ch03. ch03 175 1133\f(CW
 6803                \fINumber of bytes in each segment\fP
@@ -3906,9 +3966,9 @@ The
 .CW csplit
 command prints a character count for each of the three files it
 created.
-(This count can be suppressed using the
+Suppress the count using the
 .CW -s
-option.)
+option.
 .PP
 The second way to use
 .CW csplit
@@ -3929,8 +3989,9 @@ In one project we were working on, one large file contained a
 number of commands in reference page format.
 We decided it would be easier if we put each command in its own
 file.
-The beginning of a reference header was marked by the macro
+The macro
 .CW ".Rh 0" .
+marks the beginning of a reference header.
 First, we used
 .CW grep
 to determine the number of times this macro occurred.
@@ -3944,9 +4005,9 @@ We reduce this number by 1 and surround it with braces:
 $ \f(CBcsplit -s -f ch04. ch04 "/.Rh 0/" {42}\f(CW
 .Pe
 .ix	%end [csplit] command %key csplit command
-The pattern is enclosed within double quotation marks
+You need to enclose the pattern within double quotation marks,
 because it contains a space.
-If you use the C shell, you must protect the braces from being
+If you use the C shell, protect the braces from being
 interpreted by placing them in double quotation marks as well.
 This command creates 43 files:
 .Ps
@@ -4034,7 +4095,7 @@ the features of each model:
 .\" first time I ever used space as a tab in tbl...
 .\" let's see what happens. --LK, 9 Oct 2026
 .TS
-allbox center tab( );
+box center tab( );
 cb cb cb cb
 l  c  c  c .
 Model CM Wi-Fi Tel
@@ -4055,12 +4116,11 @@ other than cutting and pasting
 sections in a word processor.
 Other writers may have made changes
 based on bug reports or customer feedback,
-without considering how changing one product
+without considering how changing one product document
 might not affect others.
 So, over time,
 each product's content might
-.I drift
-away from the others.
+\[lq]drift\[rq] away from the others.
 .PP
 Looking at the table above,
 you can see that all four products
@@ -4260,10 +4320,10 @@ Note that the CT32 definitions do not include the
 .CW Router
 register.
 The construct
-.CW "\&.if d Router"
-is true if the
+.CW "\&.if r Router"
+is true if you have defined the
 .CW Router
-register was defined, regardless of its value.
+register, regardless of its value.
 The CB32 definition file
 would define neither the
 .CW Phone
@@ -4369,19 +4429,19 @@ either hard disks or solid state drives (SSDs)
 as the primary storage medium.
 No matter how large a disk drive is, sooner or later,
 users will obey Franklin's Law and fill it to capacity.
-Frequently, there are useless files that can be deleted.
+Frequently, there are useless files to delete.
 You can remove inactive files,
 such as an early draft of a document,
 after you have made a copy
 to a flash drive or a cloud server.
-After a project is finished,
+After finishing a project,
 you probably want to make several copies
 of all important files.
 At a later time, should you need files that have been stored
 off-line, you can easily restore them to the system.
 .PP
 We are going to describe how to use the
-.\" xxx rewrite for cp -R and tar
+.\" XXX TODO: rewrite for cp -R and tar
 .\" use du -k to get a directory size in 1k blocks
 .\" or du -m to get size in meg
 .CW cpio
@@ -4542,7 +4602,7 @@ Administrators frequently use
 .CW find
 to generate a list of files that have been modified within a
 certain time period.
-The conditions
+Follow the conditions
 .CW -mtime
 (\c
 .I "modification time" )
@@ -4550,8 +4610,8 @@ and
 .CW -atime
 (\c
 .I "access time" )
-can be followed by a number indicating a number of days.
-This number can be preceded by a plus sign, indicating
+with a number indicating a number of days.
+Precede this number by an optional plus sign, indicating
 .I "more than"
 that number of days, or a minus sign, indicating
 .I "less than"
@@ -4629,7 +4689,7 @@ $ \f(CBls -l ch04.t\f(CW
 $ \f(CBgzip -v ch04.t\f(CW
 ch04.t:  68.3% -- replaced with ch04.t.gz
 .Pe
-The original file is replaced by a compressed file with a
+This replaces the original file by a compressed file with a
 .CW \&.gz
 appended to the original filename.
 .Ps
@@ -4793,7 +4853,7 @@ we'd have to simulate the examples by hand.
 .PP
 After you invoke
 .CW script ,
-your input and output is copied to a file.
+it copies your input and output to a file.
 By default,
 the name of this file is
 .CW typescript ,

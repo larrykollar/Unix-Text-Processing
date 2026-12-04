@@ -285,9 +285,9 @@ justified the text in the first example
 by adding extra space between words.
 .PP
 Most typewritten material is filled but not justified.
-In printer's terms, it is called
+Printers call it
 .I "ragged right" .
-Books, magazines, and other typeset materials, by contrast, are usually
+Books, magazines, and other typeset materials, by contrast, are
 .I "right justified" .
 Occasionally, you see printed material (such as ad copy)
 where the right end of each line is justified,
@@ -299,8 +299,8 @@ or
 rather than
 .I "justified" .
 .PP
-When it is difficult to perform filling or justification or both
-because a long word falls at the end of a line,
+When a long word at the end of a line
+makes it difficult to perform filling or justification or both,
 the formatter has another trick
 to fall back on (one we are all familiar with):
 hyphenation.
@@ -315,7 +315,7 @@ in much the same way as a human typesetter
 used to set cold lead type.
 Human typesetters used to assemble a line of type
 by placing individual letters in a tray
-until each line was filled.
+until they filled each line.
 There were several options for filling
 as the typesetter reached the end of the line:
 .LP
@@ -347,20 +347,19 @@ measuring the length of the line
 and making adjustments to the spacing
 to make the line come out even
 (assuming that the line is to be justified).
-Input lines are collected into a temporary storage area, or
+They collect input lines into a temporary storage area, or
 .I buffer ,
-until enough text has been collected for a single output line.
-Then they output that line, and collect the next line.
+until collecting enough text has been collect the next line.
 .PP
 It is in the process of justification
 that you see the first significant difference
 between the two programs.
-The
+Use the
 .CW nroff
-program was designed for screen display or typewriter-like printers;
+program for screen display or typewriter-like printers;
 .CW troff
-was designed for use with phototypesetters
-(and later, laser printers).
+with phototypesetters
+and laser printers.
 .ix justification, [nroff]~vs.~[troff] %key justification, nroff vs.~[troff]
 .PP
 A typewriter-style printer has characters all of the same size\c
@@ -486,7 +485,8 @@ as with the Times Roman, Times Bold,
 Times Italic, and Times Bold-Italic just shown.
 However, you can see other fonts, such as Helvetica,
 in the running headers on each page.
-Bold and italic fonts are generally used for emphasis;
+Emphasized text generally uses
+bold and italic fonts;
 computer books such as this
 use a constant-width typewriter font for examples and
 other \(lqcomputer voice\(rq statements.
@@ -505,7 +505,7 @@ the same font comes in different sizes.
 In this book,
 the section headings within each chapter
 are slightly larger for emphasis.
-Type sizes are measured in units called
+The unit of measure for type sizes is
 .I points .
 .ix point~size
 We'll talk more about this later,
@@ -585,9 +585,10 @@ $ \f[CB]tbl report | nroff\fP
 .Pe
 There are numerous options to
 .CW nroff .
-They are described at various points in this book
-(as appropriate to the topic)
-and summarized in Appendix B.
+This book describes those options
+at various points, 
+as appropriate to the topic;
+Appendix B summarizes them.
 .ix [nroff] formatter, command~line options %key nroff formatter, command line options
 .PP
 One basic option is
@@ -605,7 +606,7 @@ and another may do it by suppressing a newline
 and printing the underscores in a second pass over the line).
 The default device is the Teletype Model 37 terminal,
 an obsolete device.
-Other devices are listed in Appendix B.
+Appendix B lists other devices.
 If you don't recognize any of the printers or terminals,
 the safest type is probably
 .CW lp:
@@ -613,16 +614,53 @@ the safest type is probably
 $ \f[CB]nroff -Tlp\fP \f[BI]file\fP
 .Pe
 .CW Groff
-supports
-.CW -T \fIascii\fR,
-.CW -T \fIlatin1\fR,
+provides the
+.CW grotty
+device, that supports several pseudo-devices,
+based on encoding:
+.CW -T \~\c
+.I ascii ,
+.CW -T \~\c
+.I latin1 ,
 and
-.CW -T \fIutf8\fR,
+.CW -T \~\c
+.I utf8
 for ASCII-based systems, and
-.CW -T \fIutf8\fR
+.CW -T \~\c
+.I utf8
 and
-.CW -T \fIcp1047\fR
+.CW -T \~\c
+.I cp1047
 for EBCDIC-based systems.
+To generate (or simulate) output to a paper terminal,
+pass the
+.CW -c
+option to
+.CW grotty .\**
+.FS
+To do this with
+.CW groff 's
+pipeline-building tool, use the
+.CW -P-c
+option.
+If you are using an old-style pipeline,
+just give the
+.CW -c
+option to
+.CW grotty .
+.FE
+If your terminal program supports
+underlined and bolded text, you can omit the
+.CW -c
+option, or use it and pipe the output through the
+.CW ul
+utility.
+If your terminal program supports oblique
+(italicized) text, give the
+.CW -i
+option to
+.CW grotty
+to display them in oblique text instead of underlined.
 .PP
 In examples in this book, we omit the
 .CW -T
@@ -632,7 +670,7 @@ and use whichever type gives the best results with your equipment.
 Like most UNIX programs,
 .CW nroff
 prints its results on standard output.
-So, assuming that the text is stored in a file called
+So, assuming that you want to format a file called
 .CW letter ,
 type:
 .Ps
@@ -683,8 +721,6 @@ a wide range of output devices).
 We'll discuss the original version of
 .CW troff ,
 before discussing the newer versions.
-The C/A/T typesetter was designed
-so it could use only four fonts at one time.
 .PP
 Early phototypesetters worked by projecting light
 through a film containing the outline of the various characters.
@@ -694,7 +730,9 @@ in front of the light source as it flashed,
 photographing the character onto photographic paper or negative film.
 Lenses enlarged and reduced the characters
 to produce various type sizes.
-The C/A/T typesetter had a wheel divided into four quadrants,
+The C/A/T typesetter
+could use only four fonts at one time.
+It had a wheel divided into four quadrants,
 where the operator could mount four different typefaces.
 .PP
 Typically, the four fonts were the standard (roman),
@@ -711,7 +749,7 @@ Figure 4-1 shows the characters available in these standard fonts.
 .LP 0
 Later,
 .CW troff
-was modified to support other typesetters and,
+supported other typesetters and,
 more importantly, laser printers.
 The later version of
 .CW troff
@@ -854,13 +892,15 @@ with laser printers, many of which use
 .I "downloadable fonts" .
 .ix [troff] formatter, downloadable fonts %key troff formatter, downloadable fonts
 .ix fonts, downloadable
-An electronic image of each character is loaded from the computer
+.CW Troff
+loads an electronic image of each character
+from the computer
 into the printer's memory,
 typically at the start of each printing job.
 There may be additional \(lqfont files\(rq
 containing character outlines in this case,
-but these files are used by the software
-that controls the printer, and have nothing to do with
+but the software that controls the printer
+uses these files, and they have nothing to do with
 .CW troff
 itself.
 In other cases, the printer stores font images in ROM (read-only memory).
@@ -875,13 +915,12 @@ formats the page,
 using tables describing the widths of
 the characters used by the printer,
 and generates instructions about page layout, spacing, and so on.
-The actual job of driving the printer
-is handled by another program,
-generally referred to as a
+Another program, generally referred to as a
 .I "printer driver"
 or
 .CW troff
-.I postprocessor .
+.I postprocessor ,
+handles the actual job of driving the printer.
 .ix %begin [troff] formatter, postprocessors %key troff formatter, postprocessors
 .PP
 To use
@@ -932,7 +971,7 @@ command.
 In our generic example, we use
 .CW lp
 without any options,
-assuming that the appropriate printer is connected as the
+assuming that the appropriate printer is the
 .I default
 printer).
 .PP
@@ -1037,9 +1076,11 @@ For example, the request to create vertical space is:
 .Ps
 \&.sp
 .Pe
-There are also requests that can be embedded anywhere in the text.
+There are also requests that you can embed anywhere in the text.
 These requests are commonly called
-.I "escape sequences" .
+.I "escape sequences"
+or
+.I escapes .
 .ix [troff] formatter, escape~sequences %key troff formatter, escape sequences
 Escape sequences usually begin with a backslash
 .page 68
@@ -1150,12 +1191,13 @@ even in the address block of the letter,
 where we would have preferred
 to leave them as they were.
 Blank lines in the input produce blank lines in the output,
-and the partial lines at the ends of paragraphs are not adjusted.
+and the
+formatter does not adjust partial lines at the ends of paragraphs.
 .PP
 The most noticeable aspect of the raw formatting
 is a little difficult to reproduce here, though we've tried.
-No top or left margin is automatically allocated by
-.CW nroff .
+.CW Nroff
+does not automatically allocate top or left margin.
 .
 .Ah "Turning Filling On and Off"
 .LP 0
@@ -1206,7 +1248,8 @@ request, which tells
 to stop filling altogether.
 The formatter prints text following this request
 exactly as it appears in the input file.
-Use this request when you want text to be laid out as it was typed in.
+Use this request when you want text to be laid out
+the same way you typed it.
 .PP
 Because we do want the body of the letter to be filled,
 we must turn filling back on with the
@@ -1399,7 +1442,7 @@ It's easy to see where you would use
 or
 .CW "\.ad l" .
 Let's suppose that you would like a ragged margin for the body of your
-letter, to make it look more like it was prepared on a typewriter.
+letter, to make it look more like you prepared it on a typewriter.
 Follow the
 .CW \.fi
 request we entered previously with
@@ -1493,7 +1536,7 @@ The following requests cause a break:
 You can intersperse all other requests with text
 without causing a break.
 In addition, as discussed later,
-even these requests can be introduced
+you can invoke these requests
 with a special \(lqno break\(rq control character (\c
 .CW '
 .ix breaks, no-break control~character
@@ -1522,7 +1565,7 @@ by widening the blank space between words.
 If you do not want the space between two words
 adjusted or split across output lines,
 precede the space with a backslash.
-This is called an
+This is an
 .I "unpaddable space" .
 .ix unpaddable space
 .PP
@@ -1546,7 +1589,7 @@ you might follow an abbreviation like Mr.\e with an unpaddable space:
 .ix %begin [troff] formatter, hyphenation %key troff formatter, hyphenation
 .LP
 As pointed out previously,
-hyphenation is closely related to filling and justification,
+hyphenation helps with filling and justification,
 in that it gives
 .CW nroff
 and
@@ -1617,9 +1660,9 @@ request, or you can issue multiple
 .CW \.hw
 requests as you need them.
 .PP
-However, if you just want to make sure
-that a particular instance of a word is hyphenated the way you want,
-you can use the hyphenation indication character sequence
+However, if you just want to hyphenate
+a particular instance of a word,
+use the hyphenation indication character sequence
 .CW \e% .
 As you type the word in your text, type the two characters
 .CW \e%
@@ -1637,7 +1680,7 @@ of a formatting request
 that does not consist of a request name
 following a period in column one.
 We show you many more of these later.
-This sequence is embedded in the text,
+This sequence is part of the text,
 but does not print out.
 .PP
 In general,
@@ -1837,10 +1880,10 @@ and
 .ix pica (defined)
 .ix point~size
 A pica is 1/6 of an inch; a point is about 1/72 of an inch.
-These units were originally developed to measure the size of type,
+These units measure the size of type,
 and the relationship between these two units
 is not as arbitrary as it might seem.
-A standard 12-point type is 1 pica high.
+A standard 12-point glyph is 1 pica high.
 .PP
 You can specify horizontal measures,
 such as the depth of an indent,
@@ -1883,14 +1926,15 @@ and
 .CW troff
 programs measure not in any of these units,
 but in device-dependent basic units.
-Any measures you specify
-are converted to basic units
+They convert
+any measures you specify
+to basic units
 before the formatters use them.
-Typically,
+Depending on the output device,
 .CW nroff
 .ix [nroff] formatter, device units %key nroff formatter, device units
 measures in horizontal units of 1/240 of an inch and
-.CW otroff
+.CW troff
 .ix [troff] formatter, device units %key troff formatter, device units
 uses a unit of 1/432 inch.
 These units too are not as arbitrary as they may seem.
@@ -1927,7 +1971,8 @@ Each device (and formatter)
 has its own resolution:
 .CW groff 's
 PostScript and PDF devices have a resolution of 1/72000 inch
-(or 1/1000 point).
+(or 1/1000 point),
+providing full support for 2400dpi laser printers.
 Plan9-based
 .CW troff s
 usually provide 1/720 inch (1/10 point)
@@ -1950,7 +1995,7 @@ request:
 \&.sp 3i
 .Pe
 The numeric part of any scale indicator can include decimal fractions.
-Before the specified value is used,
+Before using the specified value,
 .CW nroff
 and
 .CW troff
@@ -2022,21 +2067,20 @@ The request:
 is not what you want either.
 In performing arithmetic, as with fractions, the formatter converts
 scaled values to device units.
-In
-.CW otroff ,
-this means the previous expression is really evaluated as:
+.CW Otroff
+evaluates the previous expression as:
 .Ps
 \&.ll (7*432u)/(2*432u)
 .Pe
-If you really want half of 7 inches, you should specify the expression
+The result is 3.5 units (rounded down to 3 units), not 3.5 inches.
+If you really want half of 7 inches, specify the expression
 like this:
 .Ps
 \&.ll 7i/2u
 .Pe
 You could easily divide 7 by 2 yourself and specify 3.5i.
 The point of this example
-is that when you are doing arithmetic\c
-\(em\c
+is that when you are doing arithmetic\(em\c
 usually with values stored
 in variables called number registers
 (more on these later)\(em\c
@@ -2119,8 +2163,9 @@ This gives us 1\(14 inches for both the right and left margins.
 The
 .CW \.po
 request specifies a left margin, or page offset, of 1\(14 inches.
-When the 6-inch line length is added to this, it leaves a similar
-margin on the rlght side of the page.
+Add the 6-inch line length to the offset, and it leaves a similar
+margin on the right side of the page
+(1\[14]i + 6i + 1\[14]i = 8.5i).
 .PP
 Let's take a look at how our sample letter formats now.
 One paragraph of the output should give you the idea.
@@ -2154,16 +2199,16 @@ so you can get away without setting this value
 (\c
 .CW groff
 defaults to a full 1\~inch margin).
-.\" XXX Check this vs. heirloom and others…
+.\" XXX test: Check this vs. heirloom and others…
 .PP
-(Keep in mind that all
+Keep in mind that all
 .CW nroff
-output examples are actually simulated with
+output examples in this book actually use
 .CW troff ,
-and are reduced to fit on our own 5-inch wide printed page.
+reduced to fit on our own 5-inch wide printed page.
 As a result, the widths shown in our example output are not exact,
 but suggest what the actual result would be on an 8\(12-by-11
-inch page).
+inch page.
 .
 .Bh "Setting Indents"
 .LP
@@ -2176,7 +2221,7 @@ either for a single line or an entire block of text.
 You may also want to center one or more lines of text.
 .PP
 To do a single-line indent,
-as is commonly used to introduce a paragraph, use the
+a common way to introduce a paragraph, use the
 .CW \.ti
 (\c
 .I "temporary indent" )
@@ -2213,11 +2258,11 @@ request, by contrast, sets an indent that remains in effect until it is
 changed.
 .ix [.in] request %key in request
 .ix [troff] formatter, [.in] request %key troff formatter, [.in] request
-For example, if you had entered the line
+For example, if you enter the line
 .CW "\.in 5"
 between the paragraphs, (instead of
 .CW "\.ti 5" ),
-the result would have looked like this:
+the result would look like this:
 .sp .7v
 .SS
 .Ps
@@ -2237,12 +2282,15 @@ materials that you sent me.
 .SE
 .sp .8v
 .LP
-All succeeding paragraphs are indented,
+The
+.CW \.in
+request indents
+all succeeding paragraphs
 until the indent is reset.
 The default indent (the value at the left margin) is 0.
 .PP
-These two indent requests can be combined to give a \(lqhanging
-indent.\(rq
+You can combine these two indent requests
+to give a \(lqhanging indent.\(rq
 Remember that you can specify negative values to many requests that take
 numeric arguments.
 Here is the first case where this makes sense.
@@ -2261,7 +2309,7 @@ Alcuin...
 .Pe
 .page 80
 The first line starts at the margin,
-and subsequent lines are indented:
+and the formatter indents subsequent lines:
 .sp .7v
 .SS
 .Ps
@@ -2285,16 +2333,16 @@ I want to clarify a couple of points.
 .LP
 To line up an indented paragraph like this in
 .CW nroff ,
-just count the number of characters you want to space over, then use
-that number as the size of the indent.
+count the number of characters you want to space over,
+then use that number as the size of the indent.
 But this trick is not so simple in
 .CW troff .
-Because characters, and even spaces, are not of constant width, it is
-more difficult to create a hanging indent.
+Because characters, and even spaces, are not of constant width,
+creating a hanging indent is more difficult.
 Ens are a good unit to use for indents.
-Like ems, they are relative to the point size, but they are much closer
+Like ems, they are relative to the point size, but are much closer
 to the average character width than an em.
-As a result, they are relatively intuitive to work with.
+Thus, they are relatively intuitive to work with.
 An indent of
 .CW 5n
 is about where you expect a 5-character indent to be from familiarity
@@ -2328,10 +2376,11 @@ This line is centered.
 .sp .8v
 .LP
 Centering takes into account any indents that are in effect.
-That is, if you have used
+That is, if you use
 .CW \.in
 to specify an indent of 1 inch, and the line length is 5 inches,
-text is centered within the 4-inch span following the indent.
+the formatter centers
+text within the 4-inch span following the indent.
 .PP
 To center multiple lines, specify a number as an argument to the
 request:
@@ -2364,6 +2413,7 @@ Notice that
 centered all three
 .I text
 lines, ignoring the blank line between.
+.\" XXX test: does groff follow this spec?
 .PP
 To center an indeterminately large number of lines, specify a very large
 number with the
@@ -2378,7 +2428,7 @@ request, then turn it off by entering
 .PP
 In looking at the examples, you probably noticed that centering
 automatically disables filling and justification.
-Each line is centered individually.
+The formatter individually centers each line.
 However, there is also the case in which you would like to center an
 entire filled and justified paragraph.
 (This paragraph style is often used to set off quoted material in a book
@@ -2472,7 +2522,7 @@ and
 but the settings are likely to be different, and the results on the
 screen definitely unaesthetic.
 .PP
-Once you get used to the fact that tabs do not line up on
+Once you get used to tabs not lining up on
 the screen in the same way as they do on the printed page, you can use
 tabs quite effectively.
 .PP
@@ -2503,12 +2553,11 @@ The request:
 \&.ta 1i +1.5i +.5i
 .Pe
 sets tabs at the same positions as the previous example.
-Values preceded with a plus sign are added to the value of the last tab
-stop.
+A plus sign adds to the value of the last tab stop.
 .PP
 You can also specify the alignment of text at a tab stop.
-Settings made with a numeric value alone are left adjusted, just as they
-are on a typewriter.
+Settings made with a numeric value alone are left adjusted,
+just as they are on a typewriter.
 However, by adding either the letter
 .CW R
 or
@@ -2556,8 +2605,8 @@ First         Second           Third
 .sp .8v
 .PP
 .ix [troff] formatter, aligning numeric~data %key troff formatter, aligning numeric data
-Right-adjusted tabs can be useful for aligning numeric data.
-This is especially true in
+Use right-adjusted tabs to align numeric data.
+This is especially useful in
 .CW troff ,
 where all characters (including blank spaces) have different sizes, and,
 as a result, you can't just line things up by eye.
@@ -2592,8 +2641,8 @@ As on a typewriter, if you have already spaced past a tab position
 (either by printing characters, or with an indent or other horizontal
 motion), a tab in the input pushes text over to the next available
 tab stop.
-If you have passed the last tab stop, any tabs present in the input
-are ignored.
+If you have passed the last tab stop,
+the formatter ignores any tabs present in the input.
 .PP
 .ix no-fill mode
 You must be in no-fill mode for tabs to work correctly.
@@ -2635,29 +2684,29 @@ spaces), and
 underlines the entire text string.
 .page 84
 .PP
-These requests are used just like
+These requests are similar to
 .CW \.ce .
-Without an argument, they underline the text on the following input
-line.
+Without an argument,
+they underline the text on the following input line.
 You can use a numeric argument to specify that more than one line should
-be underlined.
+be underlined. 
 .PP
 Both of these requests produce italics instead of underlines in
 .CW troff.
-Although there is a request,
-.CW \.uf ,
-that allows you to reset the underline font to some other font than
-italics,*
+Although the
+.CW \.uf
+request resets the underline font
+to some other font than italics,\**
 .FS
-* This request is generally used when the document is being typeset in a
+Use this request when typesetting the document in a
 font family other than Times Roman.
-It might be used to set the \(lqunderline font\(rq to Helvetica Italic,
+For example, use it to set the \(lqunderline font\(rq to Helvetica Italic,
 rather than the standard Italic.
 .FE
 there is no way to have these requests produce underlining
 even in
 .CW troff .
-(The
+The
 .CW ms
 and
 .CW mm
@@ -2665,8 +2714,8 @@ macro packages both include a
 .I macro
 to do underlining in
 .CW troff ,
-but this uses an entirely different mechanism, which is not explained
-until Chapter 15).
+but this uses an entirely different mechanism, which we explain
+until Chapter 15.
 .ix %end [.cu] request %key cu request
 .ix %end [troff] formatter, [.cu] request %key troff formatter, [.cu] request
 .ix %end [.ul] request %key ul request
@@ -2675,6 +2724,7 @@ until Chapter 15).
 .Bh "Inserting Vertical Space"
 .ix [troff] formatter, vertical spacing %key troff formatter, vertical spacing
 .ix vertical spacing
+.\" XXX discuss groff's .blm macro here
 .LP
 As you have seen, a blank line in the input text results in a blank line
 in the output.
@@ -2818,13 +2868,13 @@ This is the third line.
 .SE
 .sp .8v
 .LP
-Sure enough, the second line is printed above the first, but because we
-haven't restored the original position, the third line is then printed
-on top of the first.
+Sure enough, the formatter prints the second line above the first,
+but because we haven't restored the original position,
+the third line prints on top of the first.
 .PP
-When you make negative vertical motions, you should always make
-compensatory positive motions, so that you end up at the correct
-position for future output.
+When you make negative vertical motions,
+always make compensatory positive motions,
+so that you end up at the correct position for future output.
 The previous example would have avoided disaster if it had been coded:
 .Ps
 This is the first line.
@@ -2834,36 +2884,45 @@ This is the second line.
 This is the third line.
 .Pe
 .page 86
-(Notice that you need to space down one less line than you have spaced
-up because, in this case, printing the second line \(lquses up\(rq one
-of the spaces you went back on).
+You need to space down one less line than you spaced up
+because, in this case, printing the second line \(lquses up\(rq
+one of the spaces you went back on).
 .PP
-These kind of vertical motions are generally used for line drawing
-(e.g., for drawing boxes around tables), in which all of the text is
-output, and the formatter then goes back up the page to draw in the
-lines.
+Generally, you use
+these kind of vertical motions for line drawing
+(e.g., for drawing boxes around tables),
+in which all of the text is output,
+and the formatter then goes back up the page
+to draw in the lines.
 At this stage, you may not find an immediate use for
 this capability.
 Nonetheless, we are sure that a creative person,
 knowing that it is there,
-finds the right tool for a job.
-(We'll show a few creative uses of our own later).
+finds the right tool for a job
+(we'll show a few creative uses of our own later).
 .PP
-You probably aren't surprised that a typesetter can go back up the page.
-But you may wonder how a typewriter-like printer can go back up the page
-like this.
+You probably understand that a typesetter can go back up the page.
+But you may wonder how a typewriter-like printer
+can go back up the page like this.
 The answer is that it can't.
+.ig
+XXX I don't agree with this. The daisy-wheel printer
+XXX I used in 1985 could do negative vertical motions.
+XXX It was a Diablo printer, I don't remember the model number.
+XXX I do remember writing an nroff driver for it.
+XXX --LK 20261114
+..
 If you do any reverse line motions (and you do when you use certain
 macros in the standard packages, or the
 .CW tbl
 and
 .CW eqn
-preprocessors), you must pass the
+preprocessors), pass the
 .CW nroff
 output through a special filter program called
 .CW col
 to get all of the motions sorted out beforehand,
-so the page is printed in the desired order:
+and print the page in the desired order:
 .Ps
 $ \f[CB]nroff\fP \f[I]files\fP \f[CB]| col | lp\fP
 .Pe
@@ -2893,7 +2952,7 @@ An argument of 3 specifies triple-spaced lines.
 .Ah "Page Transitions"
 .ix %begin [troff] formatter, page~transition %key troff formatter, page transition
 .LP
-If we want space at the top of our one-page letter, it is easy enough to
+If we want space at the top of our one-page letter,
 insert the command:
 .Ps
 \&.sp 1i
@@ -2922,10 +2981,10 @@ The
 .I "break page" )
 .ix [.bp] request %key bp request
 .ix [troff] formatter, [.bp] request %key troff formatter, [.bp] request
-request allows you to force a page break.
-If you do this,
-the remainder of the current page is filled with blank lines,
-and output starts again at the top of the second page.
+request forces a page break.
+If you do this, the formatter fills
+the remainder of the current page with blank lines,
+and output starts again at the top of the next page.
 If you care to test this, insert a
 .CW \.bp
 anywhere in the text of our sample letter, then process the letter with
@@ -2940,8 +2999,8 @@ you find that the text following the
 begins on line 67 (11 inches at 6 lines per inch equals 66 lines per
 page).
 .PP
-To automatically leave space at the top and bottom of each page, you
-need to use the
+To automatically leave space at the top and bottom of each page,
+use the
 .CW \.wh
 (\c
 .I when )
@@ -2953,8 +3012,7 @@ In
 and
 .CW troff
 parlance, this request sets a
-.I trap \c
-\(em\c
+.I trap \(em\c
 a position on the page at which to execute the specified macro.
 .ix [troff] formatter, traps %key troff formatter, traps
 .PP
@@ -2971,27 +3029,27 @@ It doesn't work with single requests.
 .PP
 There's not all that much to defining macros, though.
 A macro is a sequence of stored requests
-that can be executed all at once with a single command.
+that you can execute all at once with a single command.
 We'll come back to this later, after we've looked at the process of
 macro definition.
 .PP
 For the moment, let's assume that we've defined two macros, one
 containing the commands that handle the top margin, and another for
 the bottom margin.
-The first macro is called
+The first macro is
 .CW \.TM ,
 and the second
 .CW \.BM .
-(By convention, macros are often given names consisting of uppercase
+By convention, macros often have names consisting of uppercase
 letters, to distinguish them from the basic
 .CW nroff
 and
 .CW troff
 requests.
-However, this is a convention only, and one that is not always
-followed).
+However, this is a convention only,
+and one that is not always followed.
 .PP
-To set traps that execute these macros, we would use the
+To set traps that execute these macros, use the
 .CW \.wh
 request as follows:
 .Ps
@@ -3002,9 +3060,9 @@ The first argument to
 .CW \&.wh
 specifies the vertical position on the page at which to execute the
 macro.
-An argument of 0 always stands for the top of the page, and a negative
-value is always counted from the bottom of the page, as defined by the
-page length.
+An argument of 0 always stands for the top of the page,
+and a negative value means to start from the bottom of the page,
+as defined by the page length.
 .PP
 In its simplest form, the
 .CW \.TM
@@ -3039,8 +3097,8 @@ The
 .CW nroff
 and
 .CW troff
-programs were designed with the typesetting heritage in mind.
-Until fairly recently, most typesetters produced continuous output
+programs observed the typesetting heritage.
+Until the 1980s, typesetters produced continuous output
 on rolls of photographic paper or film.
 This output was manually cut and pasted up onto pages.
 .Li
@@ -3056,8 +3114,7 @@ information about the current type style,
 switch to the style used
 by the header or footer, and then revert to the original style when
 it returns to the main text.
-Or consider the matter of footnotes\c
-\(em\c
+Or consider the matter of footnotes\(em\c
 the position at which the
 page ends is different when a footnote is on the page.
 The page transition trap must make some allowance for this.
@@ -3089,27 +3146,31 @@ the standard on Berkeley UNIX systems is
 Berkeley UNIX systems also support a third macro package called
 .CW me .
 .ix [me] macros %key me macros
-In addition, there are specialized macro packages for formatting
-viewgraphs, standard UNIX reference manual pages (\c
+In addition, specialized macro packages exist
+for formatting viewgraphs,
+standard UNIX reference manual pages (\c
 .CW man ),
 .ix [man] macros %key man macros
 and UNIX permuted indexes (\c
 .CW mptx ).
 .ix [mptx] macros %key mptx macros
-Only the
+This book covers only the
 .CW ms
 and
 .CW mm
-packages are described in this book.
-The macro packages have already taken into account many of the
+packages.
+The macro packages handle many of the
 complexities in page transition (and other advanced formatting
 problems), and provide many capabilities that would take considerable
 time and effort to design yourself.
 .PP
-Of course, it is quite possible to design your own macro package,
+Of course, you can design your own macro package,
 and we examine all of the details later.
-(In fact, this book is coded with neither of the standard macro
-packages, but with one developed by Steve Kochan and Pat Wood of
+Another approach is to extend a macro package
+with features you need for your own work
+(this book extends the
+.CW ms
+package, based on one developed by Steve Kochan and Pat Wood of
 Pipeline Associates, the consulting editors of this series, for use
 specifically with the Hayden UNIX library).
 .ix %end [troff] formatter, page~transition %key troff formatter, page transition
@@ -3126,15 +3187,16 @@ introduced, plus several new requests that you should find
 useful.
 .PP
 First, let's talk about page length.
-It's important to remember that the printing area is defined by the
-interaction of the page length and the location of the traps you define.
+Interaction between the page length
+and the location of your traps
+define the printing area.
 For example, you could define a text area 7.5 inches high (as we did in
 preparing copy for this book) either by
 .LP
 .RS
 .Ls B
 .Li
-changing the page length to 9.5 inches, and setting 1-inch margins
+changing the page length to 9 inches, and setting 0.75-inch margins
 at the top and bottom;
 .Li
 leaving the page length at 11 inches, and setting 1.75-inch margins
@@ -3213,8 +3275,7 @@ are anonymous.
 .Pe
 the
 .CW \.bp
-request causes a line break, and the text is not filled
-properly:
+request causes a line break without properly filling the text:
 .sp .7v
 .SS
 .Ps
@@ -3262,9 +3323,9 @@ minute masterpieces are anonymous.
 .SE
 .sp .8v
 .LP
-(In fact, most page transition macros use this feature to make
+Most page transition macros use this feature to make
 paragraphs continue across page boundaries.
-We'll take a closer look at this in later chapters).
+We'll take a closer look at this in later chapters.
 .PP
 Another very useful request is the conditional page break, or
 .CW \.ne
@@ -3276,7 +3337,7 @@ request.
 If you want to make sure an entire block of text appears on the same
 page, you can use this request to force a page break if there isn't
 enough space left.
-If there is sufficient space, the request is ignored.
+If there is sufficient space, the formatter ignores the request.
 .PP
 For example, the two requests:
 .Ps
@@ -3288,14 +3349,15 @@ might be used to reserve blank space to paste in an illustration that is
 .PP
 The
 .CW \.ne
-request does not cause a break, so you should be sure to precede it with
+request does not cause a break, so precede it with
 .CW \.br
-or another request that causes a break if you don't want the remnants of
-the current line buffer carried to the next page if the
+or another request that causes a break
+if you don't want the remnants of
+the current line buffer carried to the next page if
 .CW \.ne
-is triggered.
+causes a page break.
 .PP
-It is often better to use
+Use
 .CW \.ne
 instead of
 .CW \.bp ,
@@ -3305,15 +3367,15 @@ want a page break at a particular point.
 If, in the course of editing, an
 .CW \.ne
 request moves away from the bottom of the page, it has no effect.
-But a
+But
 .CW \.bp
 always starts a new page,
 sometimes leaving a page nearly blank
 when the text in a file has been changed significantly.
 .PP
-There are other special spacing requests that can be used for this
-purpose.
-(Depending on the macro package, these may have to be used).
+There are other special spacing requests
+you can use.
+Depending on the macro package, you may have to use them.
 For example,
 .CW \.sv
 (\c
@@ -3323,12 +3385,12 @@ For example,
 requests a block of contiguous space.
 If the remainder of the page does not contain the requested amount of
 space, no space is output.
-Instead, the amount of space requested is remembered and is output when
-an
+Instead, the formatter remembers the amount of space requested
+and outputs it when it encounters an
 .CW \.os
 (\c
 .I "output saved space" )
-request is encountered.
+request.
 .ix %begin [.os] request %key os request
 .ix %begin [troff] formatter, [.os] request %key troff formatter, [.os] request
 .PP
@@ -3441,7 +3503,7 @@ the
 request inhibits the action of
 .CW \.bp ,
 .I unless
-a page number is specified.
+you specify a page number.
 This means (at least in the existing macro packages), that the sequence:
 .Ps
 \&.bp
@@ -3473,12 +3535,13 @@ The
 .CW -o
 option takes a list of page numbers as its argument.
 .ix [troff] formatter, selecting output pages~from command~line %key troff formatter, selecting output pages from command~line
-The entire file (up to the last page number in the list) is processed,
-but only the specified pages are output.
-The list can include single pages separated by commas, or a range of
-pages separated by a hyphen, or both.
-A number followed by a trailing hyphen means to output from that page to
-the end.
+The formatter processes the entire file
+(up to the last page number in the list),
+but outputs only the specified pages.
+The list can include single pages separated by commas,
+or a range of pages separated by a hyphen, or both.
+A number followed by a trailing hyphen means
+to output from that page to the end.
 For example:
 .Ps
 $ \f[CB]nroff -ms -o1,5,7-9,13-\fP \f[I]file\fP
@@ -3494,8 +3557,9 @@ In old
 .CW troff
 (\c
 .CW otroff ),
-you were limited to four fonts at a time, because the fonts had to be
-physically mounted on the C/A/T typesetter.
+you could only use four fonts at a time,
+because you had to physically mount the fonts
+on the C/A/T typesetter.
 With
 .CW ditroff
 and a laser printer or a modern typesetter, you can use a virtually
@@ -3503,12 +3567,17 @@ and a laser printer or a modern typesetter, you can use a virtually
 	The word modern in the above line was misspelled in
 	the original book.  It was spelled "modem".
 	-- Michael Hobgood
+    I'm guessing that was a scanning error. -- LK 20261115
 ..
-unlimited number of fonts in the same document.
+unlimited number of fonts in the same document.\**
+.FS
+.CW Groff
+supports up to 40 font positions.
+.FE
 .PP
 In
-.CW otroff
-you needed to specify the basic fonts that are in use with the
+.CW otroff ,
+you needed to specify the basic fonts in use with the
 .CW \.fp
 (\c
 .I "font position" )
@@ -3517,13 +3586,14 @@ request.
 .ix [troff] formatter, [.fp] request %key troff formatter, [.fp] request
 .ix fonts, mounted
 Normally, at the front of a file (or, more likely, in the macro
-package), you would use this request to specify which fonts are mounted
+package), this request specifies which fonts to mount
 in each of the four quadrants (positions) of the typesetter wheel.
-By default, the roman font is mounted in position 1, the italic font in
-position 2, the bold font in position 3, and the special font in
-position 4.
+By default, the formatter mounts the roman font in position 1,
+the italic font in position 2,
+the bold font in position 3,
+and the special font in position 4.
 That is,
-.CW troff
+.CW otroff
 acts as though you had included the lines:
 .Ps
 \&.fp 1 R
@@ -3531,21 +3601,21 @@ acts as though you had included the lines:
 \&.fp 3 B
 \&.fp 4 S
 .Pe
-In
-.CW ditroff ,
-up to ten fonts are automatically mounted, with the special font in
-position 10.
-Which fonts are mounted, and in which positions, depends on the output
-device.
+.CW Ditroff
+automatically mounts up to ten fonts,
+with the special font in position\~10.
+The output device determines
+which fonts to mount, and in which positions.
 See
 .pdfhref L -D AppendixD -- Appendix D
 for details.
-The font that is mounted in position 1 is the body type of
+The font mounted in position 1 is the body type of
 the text\(em\c
-it is the font to use if no other specification
-is given.
-The special font is also used without any intervention on your part when
-a character not in the normal character set is requested.
+it is the default font.
+The formatter uses the special font
+without any intervention on your part
+when your input requests a character
+outside the normal character set.
 .PP
 To request one of the other fonts, you can use either the
 .CW \.ft
@@ -3578,19 +3648,23 @@ This line is set in roman type.
 .SE
 .sp .8v
 .LP
-You can also change fonts using an inline font
-.I "escape sequence" .
-For example, the preceding sentence was coded like this:
+You can also change fonts using
+an inline font \fIescape sequence\fP.
+For example, we coded the preceding sentence like this:
 .Ps
 \&...an inline font \efIescape sequence\efP.
 .Pe
+.ig
+    Changed the source to match the example.
+    -- LK 20261115
+..
 You may wonder at the
 .CW \efP
 at the end, rather than
 .CW \efR .
 The
 .CW P
-command is a special code that can be used with either the
+command is a special code that you can use with either the
 .CW \.ft
 request or the
 .CW \ef
@@ -3616,6 +3690,7 @@ these width tables are in the directory
 in files whose names begin with
 .CW ft .
 .ix [/usr/lib/font] %key /usr/lib/font
+.\" XXX replace this with a modern version
 If you list the contents of this directory, you might see something like
 this for
 .CW otroff :
@@ -3634,11 +3709,11 @@ You can pick out the familiar R, I, B, and S fonts, and may guess that
 and
 .CW ftHB
 refer to Helvetica, Helvetica Italic, and Helvetica Bold fonts.
-However, unless you are familiar with typesetting, the other names might
-as well be Greek to you.
+However, unless you are familiar with typesetting,
+the other names might mean nothing.
 In any event, these width tables, normally supplied with
 .CW troff ,
-are for fonts that are commonly used with the C/A/T typesetter.
+are for fonts that commonly used with the C/A/T typesetter.
 .ft I
 If you are using a different device, they may be of no use to you.
 .ft P
@@ -3676,14 +3751,15 @@ HX.out   I.out     LI.out   PA.out   PB.out   PI.out
 PX.out   R.out     O.out    RS.out   S.out    S1.out
 .Pe
 .page 94
-Here, the font name is followed by the string
+Here, the font name uses the extension
 .CW \.out .
 .PP
-Again, the font names themselves are probably Greek to you.
+Again, the font names themselves probably mean nothing to you.
 However, with
 .CW ditroff ,
-you can actually use any of these names, and see what results they give
-you, because all fonts should be available at any time.
+you can use any of these names,
+and see what results they give,
+because all fonts should be available at any time.
 .PP
 For the sake of argument, let's assume that your typesetter or other
 .CW troff \c
@@ -3746,20 +3822,32 @@ Special Mathematical Font
 .PP
 When specifying two-character font names with the
 .CW \ef
-escape sequence, you must add the
+escape sequence, add the
 .CW (
-prefix as well.
-For example, you would specify Helvetica Italic by the inline sequence
-.CW \ef(HI ,
+prefix.
+For example, specify Helvetica Italic with the inline sequence
+.CW \ef(HI
+(or
+.CW \e[HI] ),
 and Helvetica Bold by
-.CW \ef(HB .
+.CW \ef(HB
+(or
+.CW \e[HB] ).
 .page 95
 .PP
 There is another issue when you are using fonts other than the Times
 Roman family.
 Assume that you decide to typeset your document in Helvetica rather than
 Roman.
-You reset your initial font position settings to read:
+The
+.CW groff
+formatter makes this easy;
+specify
+.CW \&.fam\ H
+at the beginning of your document
+or macro package.
+For other formatters,
+reset your initial font position settings to read:
 .ix [.fp] request %key fp request
 .ix [troff] formatter, [.fp] request %key troff formatter, [.fp] request
 .Ps
@@ -3796,10 +3884,13 @@ requests:
 Because you don't need to use the
 .CW \.fp
 request to set font positions with
-.CW ditroff ,
-and the range of fonts is much greater, you may have a problem knowing
+.CW ditroff
+or
+.CW groff ,
+and the range of fonts is much greater,
+you may have a problem knowing
 which fonts are mounted in which positions.
-A quick way to find out which fonts are mounted is to run
+A quick way to find out is to run
 .CW ditroff
 on a short file, sending the output to the screen.
 For example:
@@ -3821,13 +3912,35 @@ x font 10 S
 \&...
 .Pe
 The font positions should appear at the top of the file.
-In this example, you see the following fonts: (Times) Roman, (Times)
-Bold, (Times) Italic, (Times) Bold Italic, Constant Width, Constant
-Bold, Helvetica, Helvetica Bold, Helvetica Italic, and Special.
-Which font is mounted in which position is controlled by the file
+In this example, you see the following fonts:
+.Ls B
+.Li
+(Times) Roman
+.Li
+(Times) Bold
+.Li
+(Times) Italic
+.Li
+(Times) Bold Italic
+.Li
+Constant Width
+.Li
+Constant Bold
+.Li
+Helvetica
+.Li
+Helvetica Bold
+.Li
+Helvetica Italic
+.Li
+Special
+.Le
+The
 .CW DESC\.out
+file
 in the device subdirectory of
 .CW /usr/lib/font .
+mounts each font.
 See
 .pdfhref L -D AppendixD Appendix D
 for details.
@@ -3838,11 +3951,13 @@ for details.
 .ix [troff] formatter, special characters %key troff formatter, special characters
 .LP
 .page 96
-A variety of special characters that are not part of the standard ASCII
-character set are supported by
+The
 .CW nroff
 and
-.CW troff .
+.CW troff
+formatters support a variety of special characters
+that are not part of the standard ASCII character set.
+.\" XXX need to introduce Unicode symbols/glyphs here
 These include Greek letters, mathematical symbols, and graphic
 characters.
 Some of these characters are part of the font referred to earlier as the
@@ -3850,13 +3965,15 @@ Some of these characters are part of the font referred to earlier as the
 .ix fonts, special
 Others are part of the standard typesetter fonts.
 .PP
-Regardless of the font in which they are contained, special characters
-are included in a file by means of special four-character escape
-sequences beginning with
-.CW \e( .
+Regardless of the font,
+include special characters
+using escape sequences beginning with
+.CW \e(
+or
+.CW \e[ .
 .PP
 Appendix B gives a complete list of special characters.
-However, some of the most useful are listed in Table 4-4, because even
+However, we list some of the most useful in Table 4-4, because even
 as a beginner you may want to include them in your text.
 Although
 .CW nroff
@@ -3909,16 +4026,16 @@ down arrow#\e(da#\(da
 .Te
 .PP
 We'll talk more about some of these special characters as we use them.
-Some are used internally by
+The
 .CW eqn
-for producing mathematical equations.
+preprocessor uses some to produce mathematical equations.
 The use of symbols such as the copyright, registered trademark, and
 dagger is fairly obvious.
 .page 97
 .PP
 However, you shouldn't limit yourself to the obvious.
 Many of these special characters can be put to innovative use.
-For example, the square root symbol can be used to simulate a check
+For example, you can use the square root symbol to simulate a check
 mark, and the square can become an alternate type of bullet.
 As we'll show in Chapter 15, you can create additional, effective
 character combinations, such as a checkmark in a box, with overstriking.
@@ -3931,7 +4048,7 @@ wait until need and imagination provide a use for them.
 .ix %begin point~size
 .LP
 Typesetting also allows for different overall sizes of characters.
-Typesetting character sizes are described by units called
+Character sizes use units called
 .I points.
 A point is approximately 1/72 of an inch.
 Typical type sizes range from 6 to 72 points.
@@ -4001,7 +4118,8 @@ escape sequence.
 For example, many books reduce the point size when they print the word
 \s-2UNIX\s0
 in the middle of a line.
-The preceding sentence was produced by these input lines:
+The following input lines produce
+the preceding sentence:
 .page 98
 .Ps
 For example, many books reduce the point size when
@@ -4100,12 +4218,12 @@ This line is set in 18-point type and 20-poi
 Typically, the body of a book is set with a single size of type (usually
 9 or 10 point, with vertical spacing set to 11 or 12 points,
 respectively).
-Larger sizes are used occasionally for emphasis, for example, in chapter
+Use larger sizes for emphasis, for example, in chapter
 or section headings.
-When the type size is changed,
-you need to changed the vertical spacing as well,
-or the type overruns the previous line, as follows, where
-14-point type is shown with only 10-point spacing.
+When you change the type size,
+you need to change the vertical spacing as well.
+Otherwise, the type overruns the previous line,
+as shown when 14-point type uses 10-point spacing.
 .sp
 .SS
 .Ps
@@ -4121,12 +4239,12 @@ or the type overruns the previous line, as follows, where
 .sp .8v
 .page 99
 .PP
-Vertical spacing is changed with the
+To change vertical spacing, use the
 .CW \.vs
 request.
 .ix %begin [.vs] request %key vs request
 .ix %begin [troff] formatter, [.vs] request %key troff formatter, [.vs] request
-A vertical space request is typically paired with a point size request:
+Pair a vertical space request with a point size request:
 .ix [troff] formatter, [.ps] request %key troff formatter, [.ps] request
 .ix [.ps] request %key ps request
 .Ps
@@ -4151,9 +4269,11 @@ spaces down 6 points, or half the current vertical line spacing.
 However, if you change the baseline vertical spacing to 16, the
 .CW \.sp
 request spaces down 16 points.
-Spacing specified in any other units are unaffected.
-What all this adds up to is the commonsense observation that a blank
-line takes up the same amount of space as one containing text.
+This does not affect
+spacing specified in any other units.
+What all this adds up to is the commonsense observation
+that a blank line takes up the same amount of space
+as one containing text.
 .PP
 When you use double and triple spacing, it applies a multiplication
 factor to the baseline spacing.
@@ -4184,15 +4304,15 @@ cover some of the basic concepts here.
 This helps you understand what the macro packages are doing
 and how they work.
 .PP
-To define a macro, you use the
+To define a macro, use the
 .CW \.de
 request, followed by the sequence of requests that you want to execute
-when the macro is invoked.
+when calling the macro.
 .ix [.de] request %key de request
 .ix [troff] formatter, [.de] request %key troff formatter, [.de] request
-The macro definition is terminated by the request
+The request
 .CW \.\.
-(two dots).
+(two dots) terminates the macro definition.
 The name assigned to the macro is the argument to the
 .CW \.de
 request.
@@ -4280,8 +4400,10 @@ and it is probably a good habit to quote all strings.
 .ix %begin [troff] formatter, number~registers %key troff formatter, number registers
 .ix %begin number~registers
 .LP
-When you use a specific value in a macro definition,
-you are limited to that value when you use the macro.
+When you use a
+.I hard-coded
+value in a macro definition,
+you cannot change that value without changing the macro.
 For example, in the paragraph macro definition shown previously,
 the space is always 1, and the indent is always
 .CW 5n .
@@ -4292,17 +4414,18 @@ and
 .CW troff
 allow you to save numeric values in special variables known as
 .I "number registers" .
-If you use the value of a register in a macro definition, the action of
-the macro can be changed just by placing a new value in the register.
+If you use the value of a register in a macro definition,
+you can change the action of the macro
+by placing a new value in the register.
 For example, in
 .CW ms ,
-the size of the top and bottom margins is not specified with an absolute
-value, but with a number register.
+a number register specifies
+the size of the top and bottom margins.
 .ix number~registers, in~[ms] %key number registers, in~ms
 As a result, you don't need to change the macro definition to change
 these margins; just reset the value of the appropriate number
 register.
-Just as importantly, the contents of number registers can be used as
+Just as importantly, you can use the contents of number registers as
 .I flags
 (a kind of message between macros).
 There are conditional statements in the markup language of
@@ -4316,10 +4439,12 @@ has the value
 .I x ,
 then do thus-and-so.
 Otherwise, do this.\(rq
-For example, in the
+For example, the
 .CW mm
-macros, hyphenation is turned off by default.
-To turn it on, you set the value of a certain number register to 1.
+macros turn off hyphenation by default.
+To turn it on, set the value of the
+.CW \en(Hy
+number register to 1.
 Various macros test the value of this register, and use it as a signal
 to re-enable hyphenation.
 .ix hyphenation, in [mm] %key hyphenation, in mm
@@ -4330,21 +4455,21 @@ To store a value into a number register, use the
 request.
 .ix [.nr] request %key nr request
 .ix [troff] formatter, [.nr] request %key troff formatter, [.nr] request
-This request takes two arguments: the name of a number register,*
+This request takes two arguments: the name of a number register,\**
 .FS
-*Number register names can consist of either one or two characters, just
+Number register names can consist of either one or two characters, just
 like macro names.
 However, they are distinct\c
 \(em\c
-that is, a number register and a macro can
-be given the same name without conflict.
+that is, you can give a number register and a macro
+the same name without conflict.
 .FE
 and the value to be placed into it.
 .PP
-For example, in the
+For example, the
 .CW ms
-macros, the size of the top and bottom margins is stored in the
-registers
+macros store the size of the top and bottom margins
+in the registers
 .CW HM
 (\c
 .I "header margin" )
@@ -4353,8 +4478,8 @@ and
 (\c
 .I "footer margin" ).
 To reset these margins from their default value of 1 inch to 1.75 inches
-(thus producing a shorter page like the one used in this book), all you
-would need to do is to issue the requests:
+(thus producing a shorter page like the one used in this book),
+issue the requests:
 .Ps
 \&.nr HM 1.75i
 \&.nr FM 1.75i
@@ -4407,7 +4532,7 @@ and
 programs allow you to associate a text string with a one- or
 two-character string name.
 When the formatter encounters a special escape sequence including the
-string name, the complete string is substituted in the output.
+string name, it substitutes the complete string in the output.
 .PP
 To define a string, use the
 .CW \.ds
@@ -4430,7 +4555,7 @@ If you want to
 a string with one or more blank spaces, though, you
 should begin the definition with a quotation mark.
 Even in this case, there is no concluding quotation mark.
-As always, the string is terminated by a newline.
+As always, a newline terminates the string.
 .page 102
 .PP
 You can define a multiline string by hiding the newlines with a
@@ -4441,7 +4566,7 @@ For example:
 \&.ds LS This is a very long string that goes over \e
 more than one line.
 .Pe
-When the string is interpolated, it is subject to filling
+When interpolating the string, it is subject to filling
 (unless no-fill mode is in effect)
 and may not be broken into lines at the same
 points as you've specified in the definition.
@@ -4451,45 +4576,54 @@ escape sequences:
 .Ps
 \e*a
 \e*(ab
+\e*[abc]
 .Pe
 where
 .I a
-is a one-character string name, and
+is a one-character string name,
 .I ab
-is a two-character string name.
+is a two-character string name, and
+.I abc
+is a string name of any number of characters.
 .PP
 To use the
 .I nt
-string we defined earlier, you would type:
+string we defined earlier, type either of:
 .Ps
 \e*(nt
+\e*[nt]
 .Pe
-It would be replaced in the output by the words
+The formatter replaces it in the output by the words
 .I "Nroff and Troff" .
 .PP
 Strings use the same pool of names as macros.
-Defining a string with the same name as an existing macro will make the
-macro inoperable, so it is not advisable to go around wildly defining
+Defining a string with the same name as an existing macro makes the
+macro inoperable, so learn what string and macro names
+your package already uses before defining many
 shorthand strings.
+We are not trying to discourage their use,
+but strings that allow reusing text in other projects
+pays off in efficency gains.
 The
 .CW vi
-editor's abbreviation facility (described in Chapter 7) is a more
-effective way to save yourself work typing.
+editor's abbreviation facility (described in Chapter 7) is another
+way to save yourself work typing.
 .PP
-Strings are useful in macro design in much the same way number registers
-are\c
-\(em\c
+Strings are useful in macro design
+in much the same way number registers are\(em\c
 they allow a macro to be defined in a more general way.
 For example, consider this book, which prints the title of the chapter
 in the header on each odd-numbered page.
-The chapter title is not coded into the page top macro.
-Instead, a predefined string is interpolated there.
+The page top macro does not contain the chapter title.
+Instead, it interpolates a predefined string there.
 The same macro that describes the format of the chapter title on the
-first page of the chapter also defines the string that will appear in
+first page of the chapter also defines the string that appear in
 the header.
 .PP
-In using each of the existing macro packages, you may be asked to define
-or interpolate the contents of an existing string.
+.\" XXX todo: This paragraph is obsolete, long names allow
+.\" XXX users to use strings for just about anything. -- LK 20261202
+Existing macro packages may require you to define
+an existing string.
 For the most part, though, string definitions are hidden inside macro
 definitions, so you may not run across them.
 However, there are a couple of handy predefined strings you may find
@@ -4500,10 +4634,10 @@ yourself using, such as:
 which always contains the current date in the
 .CW ms
 macro package.
-(The equivalent string in
+The equivalent string in
 .CW mm
 is
-.CW \e*(DT ).
+.CW \e*(DT .
 For example, if you wanted a form letter to contain the date that it was
 formatted and printed rather than the date it was written, you could
 interpolate this string.
@@ -4555,7 +4689,7 @@ but recognizes the older form as well.
 It also means that you can invoke a macro package of your own from the
 command line by storing the macro definitions in a file with the
 appropriate pathname.
-This file is added to any other files in the formatting run.
+The formatter adds this file before any other files in the formatting run.
 This means that if you are using the
 .CW ms
 macros you could achieve the same result by including the line:
@@ -4570,9 +4704,9 @@ request reads another file into the input stream, and when its contents
 have been exhausted, returns to the current file.
 .ix [.so] request %key so request
 .ix [troff] formatter, [.so] request %key troff formatter, [.so] request
-Multiple
+Files can nest multiple
 .CW \.so
-requests can be nested, not just to read in macro definitions, but also
+requests, not just to read in macro definitions, but also
 to read in additional text files).
 .PP
 The macros in the standard macro packages are no different (other than

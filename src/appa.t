@@ -531,7 +531,7 @@ lfCW lfCW lfCW s.
 .Bh "\f[CB]vi set\fP Options"
 .ix	[vi] editor, setting options %key vi editor, setting options
 .LP
-The following options can be specified with the
+You can specify the following options with the
 .CW :set
 command.
 .\" The row separation in the table below needs to be slightly
@@ -992,10 +992,10 @@ prompt:
 \f(CWex\fI filename
 .Pe
 .LP
-Any of the options described for invoking \f(CWvi\fP
-may also be used with \f(CWex\fP.
-In addition, the \f(CWvi\fP command \f(CWQ\fP
-can be used to quit the \f(CWvi\fP editor and enter \f(CWex\fP.
+You can use any of the options described for invoking \f(CWvi\fP
+with \f(CWex\fP.
+You can also use the \f(CWvi\fP command \f(CWQ\fP
+to quit the \f(CWvi\fP editor and enter \f(CWex\fP.
 .PP
 .ix	[ex] editor, exiting %key ex editor, exiting
 To exit \f(CWex\fP:
@@ -1032,13 +1032,13 @@ is a line number or range of lines
 that are the object of the
 .I command .
 .PP
-The following options can be used with commands.
+You can use the following options with commands.
 .RS
 .IP "\f[CW]!" 12
 Indicates a variant form of the command.
 .IP "\f[I]parameters" 12
-Indicates that additional information can be supplied.
-A parameter can be the name of a file.
+Indicates that you can supply additional information.
+For example, a parameter can be the name of a file.
 .IP "\f[I]count" 12
 Is the number of times the command is to be repeated.
 .IP "\f[I]flag" 12
@@ -1104,7 +1104,7 @@ at the completion of the command).
 addresses all lines in the file.
 .PP
 .ix	[ex] editor, address symbols %key ex editor, address symbols
-The following address symbols can be used.
+You can use the following address symbols.
 .\" Typefaces in the addresses below differs a bit from the
 .\" printed UTP.  I'm trying to keep to italics for variable
 .\" things and courier for the rest.  /Andreas 2002-10-21
@@ -1445,10 +1445,11 @@ number#T{
 .br
 .R
 Print each line specified by
-.I address
+.I address ,
 preceded by its buffer line number.
+You can use
 .CW #
-may be used as an abbreviation for
+as an abbreviation for
 .CW number
 as well as
 .CW nu .
@@ -1517,10 +1518,10 @@ quit#T{
 .CW q[!]
 .br
 .R
-Terminates current editing session.
-If the file was not saved since the last change,
+Terminates the current editing session.
+If you have not saved the file since the last change,
 or if there are files in the argument list
-that have not yet been accessed,
+that you have not yet accessed,
 you cannot quit without the
 .CW !
 flag.
@@ -2025,9 +2026,9 @@ enclosed in slashes (\f(CW/\fIpattern\fP/\fR).
 Address types cannot be mixed when specifying two addresses.
 Patterns can make use of regular expressions,
 as described at the beginning of this appendix.
-Additionally,
+Additionally, you can use
 .CW \en
-can be used to match any newline in the pattern space
+to match any newline in the pattern space
 (resulting from the
 .CW N
 command),
@@ -2047,8 +2048,8 @@ operator following a pattern causes
 .CW sed
 to apply the command to all lines that do not contain the pattern.
 .PP
-A series of commands can be grouped after one pattern
-by enclosing the command list in curly braces:
+To group a series of commands after one pattern,
+enclose the command list in curly braces:
 .DS
 [\f[CW]/\fIpattern\fP/\fR][\f(CW,/\fIpattern\f[CW]/\fR]\f(CW{\fI
 command1
@@ -2408,9 +2409,7 @@ it prints multiple copies of the line.
 Write the line to a
 .I file
 if a replacement was done.
-A maximum of ten different
-files
-can be opened.
+You can open up to ten different files.
 .\" restore line length
 .nr LL \n[xyz]
 .RE
@@ -2453,7 +2452,7 @@ rather than when outputting the pattern space.
 Exactly one space must separate the
 .CW w
 and the filename.
-A maximum of ten different files can be opened.
+You can open up to ten different files.
 T}
 .\" -----------------------------------------------------------------------
 x#T{
@@ -2521,7 +2520,7 @@ as described at the beginning of this appendix.
 .CW {\fIprocedure\fP}
 .br
 .R
-The following additional pattern rules can be used in
+You can use the following additional pattern rules in
 .CW awk :
 .IP \(bu
 The special pattern
@@ -2535,10 +2534,11 @@ The special pattern
 likewise, specifies procedures
 that take place after processing the last input line.
 .IP \(bu
+Use
 .CW ^
 and
 .CW $
-can be used to refer to the beginning and end of a field, respectively,
+to refer to the beginning and end of a field, respectively,
 rather than the beginning and end of a line.
 .IP \(bu
 A pattern can be a relational expression
@@ -2556,7 +2556,7 @@ selects lines for which the
 second field is greater than the first.
 Comparisons can be either string or numeric.
 .IP \(bu
-Patterns can be combined with the Boolean operators
+You can combine patterns with the Boolean operators
 .CW ||
 (or),
 .CW &&
@@ -2614,19 +2614,19 @@ control flow commands
 .Bh "Variables and Array Assignments"
 .ix	[awk], variables %key awk, variables
 .LP
-Variables can be assigned a value with an
+Assign a value to a variable with an
 .CW =
 sign. For example:
 .Ps
 FS = ``,''
 .Pe
-Expressions using the operators
+You can assign expressions using the operators
 .CW + ,
 .CW - ,
 .CW / ,
 and
 .CW %
-(modulo) can be assigned to variables.
+(modulo) to variables.
 .PP
 .ix	[awk], arrays %key awk, arrays
 You can create arrays with the
@@ -2641,14 +2641,14 @@ and
 .CW -=
 increment or decrement an array,
 as in the C language.
-Array elements can be subscripted with numbers
+You can subscript array elements with numbers
 (\fIarray\fP[1], ..., \fParray\fP[\fPn\fP])
 or with names.
 .\" The sentence below is in parenthesis in the paper copy, but
 .\" lacks the right ). I decided to remove the left ( at well.
 .\" /Andreas 2002-10-22
 For example, to count
-the number of occurrences of a pattern, you could use the following program:
+the number of occurrences of a pattern, use the following program:
 .Ps
 \f[CW]/\fIpattern\fP/ {\fIn\fP["/\fIpattern\fP/"]++}
 END {print \fIn\fP["/\fIpattern\fP/"]}
@@ -2675,13 +2675,14 @@ and
 .I upper ,
 do
 .I command .
-A series of commands must be put within braces.
+Put a series of commands within braces.
+You can use
 .CW <=
-or any relational operator can be used;
+or any relational operator; use
 .CW ++
 or
 .CW --
-can be used to decrement variable.
+to increment or decrement the variable.
 T}
 .\" -----------------------------------------------------------------------
 for#T{
@@ -2785,7 +2786,7 @@ printf#T{
 .br
 .R
 Formatted print statement.
-Fields or variables can be formatted
+You can format fields or variables
 according to instructions in the
 .I format
 argument.
@@ -2824,7 +2825,7 @@ can also contain embedded escape sequences:
 .CW \et
 (tab) are the most common.
 .LP
-Spaces and literal text can be placed in the
+Place spaces and literal text in the
 .I format
 argument by surrounding the entire argument with quotation marks.
 If there are multiple expressions to be printed,

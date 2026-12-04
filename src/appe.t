@@ -27,7 +27,7 @@ If you have both
 .CW ms
 and
 .CW mm
-on your system, you may be interested in looking at both packages,
+on your system, look at both packages,
 perhaps evaluating features.
 In general,
 .CW ms
@@ -59,7 +59,7 @@ mm:ms:\fIDescription\fP
 .LP
 In
 .CW mm ,
-the default paragraph type can be changed from block to indented by
+you can change the default paragraph type from block to indented by
 setting the number register
 .CW Pt
 to 1 or 2.
@@ -83,9 +83,9 @@ The
 .CW ms
 macros do not provide a macro for inhibiting the normal justification of
 paragraphs.
-However, the
+However, you can use the
 .CW .na
-request can be used to do this.
+request to do this.
 .
 .Ah Displays
 .ix displays, [mm]~vs.~[ms] %key displays, mm vs.~[ms]
@@ -93,16 +93,17 @@ request can be used to do this.
 .\" .Rn "Book errata: should be `displays are left justified'
 .\" Added final 's' to "displays".  /Andreas 2002-10-02
 .LP
-Displays are produced in a very similar way in both macro packages,
+Both macro packages produce
+displays in a very similar way,
 using the
 .CW "DS\fP/\f(CWDE
 pair of macros.
-In
-.CW mm ,
-displays are left justified; in
-.CW ms ,
-displays are indented.
-The options that allow you to change the placement of the display are
+The difference is (by default)
+.CW mm
+left justifies displays;
+.CW ms
+indents displays.
+The options to change the display placement are
 basically the same.
 .PP
 The
@@ -112,19 +113,20 @@ for static and floating displays
 .CW .DF ). (
 In
 .CW ms ,
-this is done with a separate pair of keep macros
+a separate pair of keep macros
 .CW KS\fP/\f(CWKF \& (
 and
-.CW KE ).
+.CW KE )
+do this.
 .PP
 In
 .CW mm ,
-you can turn on fill mode within the display and specify an indent from
-the right margin.
-This is used for quoted material and has its equivalent in
+you can turn on fill mode within the display
+and specify an indent from the right margin.
+You can use this for quoted material, and the
 .CW ms
-with the
-.CW Qp
+equivalent is
+.CW QP
 or the
 .CW QS\fP/\f(CWQE
 pair.
@@ -164,10 +166,10 @@ The
 (change to roman) macros used for changing fonts are the same.
 The
 .CW mm
-macros allow up to seven arguments for alternating with the previous
+macros supports up to seven arguments for alternating with the previous
 font, but
 .CW ms
-is limited to two.
+supports only two.
 .
 .Ah "Change Point Size"
 .LP
@@ -231,17 +233,17 @@ and
 .LP
 Numbered and unnumbered section headings are available in both packages.
 The
+.CW ms
+macros use
 .CW .SH
 and
-.CW .NH
-macros are used in
-.CW ms .
+.CW .NH .
 The
+.CW mm
+macros use
 .CW .H
 and
-.CW .HU
-macros are used in
-.CW mm .
+.CW .HU .
 The main difference is where you specify the heading string.
 In
 .CW mm ,
@@ -258,11 +260,13 @@ The pair of macros used for footnotes is the same
 .CW .FS \& (
 and
 .CW .FE ),
-although automatic numbering of footnotes is provided in
-.CW mm .
-One difference is that in
+although
 .CW mm
-the footnote at the bottom of the page is printed in 8 points.
+provides automatic numbering of footnotes.
+One difference is that
+.CW mm
+prints the footnote at the bottom of the page
+in 8 points.
 The
 .CW mm
 macros also provide a pair of macros

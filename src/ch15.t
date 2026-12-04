@@ -523,7 +523,7 @@ preprocessor also uses many of these escape sequences, as
 well as others that are more appropriate for creating
 special effects with text characters.
 .PP
-The escape sequences are listed in Table 15-1.
+Table 15-1 lists the escape sequences.
 As you can see, there are quite a few!
 Fortunately, the average user
 can ignore many of these.
@@ -776,12 +776,12 @@ second time.
 There are a number of escape sequences for
 .I local
 vertical motions.
-They are so called because they take place within a line,
+\[lq]Local\[rq] motions take place within a line,
 without causing a break or otherwise
 interrupting the filling and justification process.
 .PP
-However, this is not to say that the motions they cause
-are limited.
+However, local motions are not as limited
+as the name might suggest.
 For example, you can use
 .CW \ev  ,
 the vertical motion escape sequence to move anywhere on
@@ -825,12 +825,12 @@ As you can see,
 .CW .sp
 causes a break as well as a downward
 movement on the page.
-The partially collected line is output before the movement
-takes place.
+The formatter outputs the partially collected line
+before performing the movement.
 With
 .CW \&'sp  ,
-the line currently being collected is completely
-filled and output before the spacing takes place.
+the formatter completely fills and outputs
+the collected line before performing the movement.
 With
 .CW \ev  ,
 the motion is completely independent of the
@@ -840,7 +840,7 @@ It is also independent of traps, as we discovered once when
 trying to put a pointing finger
 (\(rh)
 at the bottom of a
-page to indicate that the subject was continued on the
+page to indicate that we continued the subject on the
 overleaf.
 We used a macro invoked by the page bottom trap to print
 the finger.
@@ -860,11 +860,10 @@ it does not trigger a trap.
 .PP
 Long-winded examples aside, that is why
 .CW \ev
-is considered
-a local motion.
-In general,
+is a local motion.
+In general, you would use
 .CW \ev
-escape sequences are used in pairs to go
+escape sequences in pairs to go
 away from, and then back to, the current vertical
 position.
 .PP
@@ -899,9 +898,9 @@ makes a 3-point vertical motion to return to the original baseline;
 restores the original size;
 .Li
 prints an optional third argument immediately following.
-(This allows punctuation to be introduced immediately
+This allows punctuation to be introduced immediately
 following the superscript, rather than on the next line.
-If no third argument is supplied, it is ignored).
+A missing third argument has no effect.
 .Le
 .RE
 You could implement this macro using the
@@ -940,7 +939,7 @@ changes with local motions.
 .Ah "Local Horizontal Motions"
 .ix [troff] formatter, local horizontal~motions %key troff formatter, local horizontal motions
 .ix local horizontal~motions
-Much of what has been said about local vertical motions is
+Much of what we have said about local vertical motions is
 true for local horizontal motions.
 They take place independently of the process of filling
 and justification and so, if improperly used, can result
@@ -959,7 +958,7 @@ space between two special characters, or open up additional
 space on a line. For example,
 \*[squashed>>]
 produced by
-.CW >\eh'-1p'>\fP
+.CW >\eh'-1p'>\efP
 looks better than
 .CW >> .
 .PP
@@ -978,7 +977,7 @@ one space.
 That sounds trivial, but it isn't.
 When it justifies a line,
 .CW troff
-feels free to expand the spaces between words.
+can expand the spaces between words.
 (The default space size is normally
 .Fraction 12 36
 of an em, but
@@ -1038,7 +1037,7 @@ were introducing into our files with
 As you've probably gathered from the preceding discussion,
 you can specify the distance for a horizontal or vertical
 motion using any of the units discussed in Chapter 4.
-The values can be given explicitly, or by interpolating
+You can explicitly specify values, or interpolate
 the value of a number register.
 In addition, as discussed in Chapter 4, you can use a
 vertical bar
@@ -1081,10 +1080,10 @@ produces:
 .ch15@end
 .page 449
 .PP
-What is really supplied as an argument to
+When you use the absolute position indicator,
+the actual argument to
 .CW \eh
-when you use
-the absolute position indicator is the
+is the
 .I distance
 from the current position on the input line to the
 specified position.
@@ -1191,9 +1190,8 @@ However, to be on the safe side, you should refer to it by
 .page 450
 its special character name in
 .CW troff\(em\e(ul .
-(The baseline rule can be specified with the
-sequence
-.CW \e(ru ).
+You can specify the baseline rule with the sequence
+.CW \e(ru .
 .ix %end [troff] formatter, underlining %key troff formatter, underlining
 .ix %end underlining, in~[troff] %key underlining, in troff
 .PP
@@ -1242,9 +1240,9 @@ equal to the length of the argument
 .I "on the input line" ,
 then draws a line from that point to the current position.
 The optional second argument lets you specify
-punctuation without separating it with the space that is
-required if it were entered on the next input line.
-(This reverse motion is implicit in the negative value
+punctuation without separating it with a space,
+as if you entered it on the next input line.
+This reverse motion is implicit in the negative value
 generated by the absolute position request
 .CW |0
 \[em]that is,
@@ -1255,7 +1253,7 @@ Lines drawn with
 and a negative distance generate a
 negative horizontal motion for the specified distance.
 The line is then drawn in a positive direction back to
-the current position).
+the current position.
 .PP
 That is:
 .Ps
@@ -1281,9 +1279,9 @@ In
 you can underline by using an italic
 font switch, or the
 .CW \&.ul
-request, because italics
-are represented in
+request, because
 .CW nroff
+represents italics
 by underlines.
 .page 451
 .PP
@@ -1330,16 +1328,17 @@ but with
 another special character, the
 .I "root en"
 .CW \ern  ). (
-This character is used when drawing equations to produce the
-top bar in a square root symbol, but it is just as useful
+This character produces the
+top bar in a square root symbol
+when drawing equations, but it is just as useful
 when you want to draw a line over the top of some text without
 moving back up the page.
 The second horizontal line is drawn, as usual, with
 .CW \e(ul  .
 .PP
-Both lines can be drawn back to zero without compensating
-horizontal motions because, as we have already noted,
-horizontal lines drawn backwards actually generate a reverse
+You can draw both lines back to zero without compensating
+horizontal motions because, as we already noted,
+horizontal lines drawn backwards generate a reverse
 horizontal motion followed by a line drawn back to the
 current position.
 .\" XXX test: is this true for groff?
@@ -1408,22 +1407,22 @@ Note that the macro causes a break (with either
 .CW .br
 or
 .CW .sp  )
-before the diversion is started and before it is terminated.
+before starting and ending the diversion.
 Note also how the predefined read-only registers
 .CW dn
 and
 .CW dl
 measure the height and width of the diversion
 and therefore set the dimensions of the box.
-(The contents of these registers are not used directly when
-the lines are drawn, because the registers are read-only,
+(The macro does not directly use the contents of these registers when
+drawing the lines, because the registers are read-only,
 and the width needs to be adjusted to account for a small
 amount of spacing between the box rule and the text
 contained in the box).
 .PP
 Second, because these macros are complex, they use quite a few
 number registers.
-We want to use register names that are mnemonic, but not use
+We want to use mnemonic register names, but not use
 up names that might be useful for user-level macros.
 We get around this problem by using names that combine
 lowercase and uppercase letters.
@@ -1446,15 +1445,15 @@ to the height and width, respectively, of the diversion.
 Because the box rule is a zero-width character, however,
 the macro needs to allow a small amount of space
 between the sides of the box and the text it encloses.
-It does this by specifying a 1-en indent (which is added to
+It does this by specifying a 1-en indent (added to
 any existing indent, in case the box occurs in a block of
 text that is already indented).
-When the diversion is output, it is indented 1 en.
+When outputting the diversion, it has a 1en indent.
 .PP
-After the diversion is output, the indent is reset to its
-previous value.
-However, twice the value of the indent is added to the box
-width.
+After outputting the diversion,
+the formatter resets the indent to its previous value.
+However, the macro adds twice the value of the indent
+to the box width.
 The box is thus drawn 2 ens wider than the text it
 encloses.
 The text starts in 1 en; the right side of the box
@@ -1614,13 +1613,13 @@ Note that
 .CW BS
 sets
 .CW bC
-to zero, to make sure that centering
-is not propagated into the current environment from a
+to zero, to avoid propagating centering
+into the current environment from a
 previous invocation of the box macros.
 .PP
 Likewise,
 .CW fI
-is set as a flag to indicate whether justification
+is a flag that indicates whether justification
 is enabled.
 The box is drawn in no-fill mode, but the macro must reset
 filling if it was previously enabled.
@@ -1919,10 +1918,10 @@ output) and looks like this:
 .ch15@end
 .sp .5v
 .LP
-The box was drawn using the following drawing commands.
-These commands are shown on separate lines for ease of
+It draws the box using the following drawing commands.
+We show these commands on separate lines for ease of
 reading.
-To make them draw continuously, we need to add the
+To make them draw continuously, add the
 .CW \ec
 escape sequence to the end of each line.
 This escape sequence joins succeeding lines as if the line
@@ -2069,7 +2068,7 @@ Because a screen has a fixed aspect ratio, we don't want
 the box to be proportional to the text it encloses.
 Hence, we give the user of the macro the ability to set
 the box width and height.
-If no arguments are specified, we provide default values.
+With no arguments, we provide default values.
 .PP
 Because the box size is fixed, there are some additional
 steps necessary in the closing macro.
@@ -2077,19 +2076,20 @@ First, we must decrement the specified box width and height
 by the distance used in drawing the curves, so that the user
 gets the expected size.
 Second, because the box is drawn from the lower left corner
-back up the page, we must make sure that the lower left
-corner is correctly positioned before we start drawing.
+back up the page, we must correctly position the lower left
+corner before we start drawing.
 .PP
 To do this, we again need to use a diversion.
 We measure the height of the diversion, then add enough
 additional space
 .CW "\&.sp + (\e\en(BHu-\e\en(dnu)" ) (
 to bring the
-starting point for drawing low enough so that the box is
-not drawn back over the text that precedes the
+starting point for drawing low enough so that
+the macro does not draw the box
+over the text that precedes the
 invocation of
 .CW \&.SS  .
-If you don't understand why this was done, delete this line
+If you don't understand why we did this, delete this line
 from the macro, and watch the results.
 .PP
 We've also centered the screen by default, and added a
@@ -2116,13 +2116,14 @@ Or, if you are using a PostScript-driven printer, you can
 integrate figures done with MacDraw, or issue PostScript
 commands to print grey screens over your text.
 .PP
-These capabilities are provided by the two requests
+The two requests
 .CW \e!
 and
-.CW .cf ,
+.CW .cf
 .I "copy filename [to standard output]"
 .ix [.cf] request %key cf request
 .ix [troff] formatter, [.cf] request %key troff formatter, [.cf] request
+provide these capabilities
 .CW ditroff only). (
 .PP
 The
@@ -2132,21 +2133,22 @@ request is the
 .ix transparent output
 .ix [troff] formatter, transparent output %key troff formatter, transparent output
 indicator.
-Any text following this escape sequence on a line is placed
-directly into the output stream, without any processing
-by
+This escape sequence places any text following on a line
+into the output stream, without any processing by
 .CW troff .
 This makes it possible to insert control lines
-that are interpreted by a postprocessor or an output device.
-(As mentioned in the last chapter, transparent output
-is also useful for embedding control lines in a diversion,
-to be executed when the text in the diversion is output).
+for a postprocessor or an output device.
+As mentioned in the last chapter,
+you can use transparent output
+to embed control lines in a diversion,
+and execute them when outputting the text in the diversion.
 .page 461
 .PP
-Likewise, the contents of the file specified as an
+Likewise, the formatter places
+the contents of the file specified as an
 argument to
 .CW .cf
-are placed directly on standard
+directly on standard
 output, without processing by
 .CW  ditroff  .
 .PP
@@ -2161,9 +2163,10 @@ If the postprocessor mucks with the data you send out,
 all bets are off.
 .PP
 .\" XXX this is soooo obsolete. Use \X etc
+.ig
 As of this writing, TranScript, Adobe Systems' own
 .CW troff
--Postscript converter, does not allow you to use
+Postscript converter, does not allow you to use
 .CW \e! .
 However, with Pipeline Associates'
 .CW devps ,
@@ -2187,6 +2190,11 @@ Experiment with your printer and postprocessor, or ask
 around to see if other users have solutions you can
 adapt to your situation.
 .\" XXX end obsolete section
+.CW Groff
+users can use the
+.CW \eX
+escape to send commands directly to the postprocessor.
+XXX
 .
 .Ah "Marking a Vertical Position"
 .ix [troff] formatter, marking~a vertical position %key troff formatter, marking a vertical position
@@ -2233,16 +2241,16 @@ This example produces the following output:
 .ch15@start
 .ch15@462@1
 .ch15@end
-Notice that it is entirely your responsibility to make sure that the
+It is entirely your responsibility to make sure that the
 second column doesn't overprint the first.
 In this example, we did this by manually adjusting the indent
 and the line length.
-In addition, because the second column is shorter than the first, a
-concluding
+In addition, because the second column is shorter than the first,
+we need a concluding
 .CW \&.sp
-is necessary to return to the original position
+to return to the original position
 on the page.
-If this had not been done, subsequent text would overprint the last
+Without it, subsequent text would overprint the last
 line of the first column.
 .PP
 .ix [troff] formatter, multi-column processing %key troff formatter, multi-column processing
@@ -2297,7 +2305,7 @@ These include
 .RS
 .Ls B
 .Li
-boldfacing an entire font by overstriking;
+boldfacing a font by overstriking;
 .Li
 marking and returning to a specific horizontal position;
 .Li
@@ -2401,8 +2409,8 @@ the output would look like this:
 .ch15@464@1 "3-1" "Special Uses for \(sr in \f[I]troff\fP
 .ch15@end
 .LP
-Another example is provided by the constant-width (CW) font
-used in this book.
+The constant-width (CW) font
+used in this book provides another example.
 Because the font is optimized for the LaserWriter,
 where the ink bleeds slightly into the paper,
 the font is very light on the typesetter.
@@ -2455,18 +2463,16 @@ The
 .CW \eh'|\enxu+2u'
 sequence returns to that absolute
 position, plus 2 units\(ema very small offset.
-When
+When the formatter prints
 .I word
-is printed a second time, an overstriking
-effect is created.
+a second time, it creates an overstriking effect.
 .PP
 This sequence might be useful if you were using a font
 that had no bold equivalent,
-and in circumstances where the
+and in circumstances where you would not use the
 .CW \&.bd
-request could not be used
-because the special effect
-was not desired for all instances of that font
+request because you may not want the special effect
+for all instances of that font
 on the same line.
 And, to be really useful,
 the sequence should probably be
@@ -2554,8 +2560,8 @@ output to get it to look right.
 For example, we once tried to simulate a checkmark in a
 box with the sequence:
 .CW \eo'\e(sq\e(sr'
-(note that the special character escape sequences
-are treated as single characters for the purpose
+(note that the formatter treats special character escape sequences
+as single characters for the purpose
 of overstriking).
 This example produced the following output:
 .ch15@start
@@ -2588,9 +2594,9 @@ The
 sequence outputs the following character,
 .I "but does not space over it".
 That means the current position after printing the
-character is the same as it was before
+character is the same as it was before printing
 .page 466
-the character was printed.
+the character.
 A subsequent character has its left edge
 at the same point as the character immediately following
 the escape sequence.
@@ -2693,12 +2699,16 @@ gives us the result we want.
 .PP
 The
 .CW \ex
-sequence is also useful when you want to allow
-extra space for an oversized letter at the start
+sequence is also useful when you want
+extra space for a
+.I "drop cap" \[em]\c
+an oversized letter at the start
 of a paragraph.
+.ix drop cap
 You've probably seen this technique used in some
 books on the first paragraph of a new chapter.
-It was commonly used in illuminated manuscripts.
+It is common in illuminated manuscripts.
+.\" XXX Is there an example missing here?
 .PP
 An application of
 .CW \eb
@@ -2763,7 +2773,7 @@ In
 .CW nroff
 and
 .CW troff  ,
-what is actually generated is the
+the formatters actually generate the
 .I distance
 from the current position
 .I "on the input line"
@@ -2775,8 +2785,7 @@ work.
 Suppose you want to create a table of contents
 where one entry (the page number)
 is all the way over to the right margin,
-and the other (the heading) is indented
-from the left, like this:
+and the heading is indented, like this:
 .page 468
 .ch15@start
 .ch15@468@1
@@ -2795,8 +2804,8 @@ This does not work.
 Indents cannot be combined with tabs.
 A tab character generates the distance from the current
 position of the input line to the tab stop.
-Therefore, the page number is indented an additional
-half-inch\(emextending out into the right
+Therefore, this indents the page number an additional
+half-inch\(emextending into the right
 margin\(eminstead of staying where you put it.
 .PP
 The way to achieve this effect (in no-fill mode)
@@ -2807,9 +2816,9 @@ When you use right or center-adjusted tabs,
 the text to be aligned on the tab is the entire string
 (including spaces) from one tab to the next,
 or from the tab to the end of the line.
-Text is aligned on a right-adjusted tab stop by
+The formatter aligns text on a right-adjusted tab stop by
 subtracting the length of the text from the distance
-to the next tab stop; text is aligned on a center-adjusted
+to the next tab stop; it aligns text on a center-adjusted
 tab stop by subtracting half the length of the text from
 the distance.
 .
@@ -2818,8 +2827,8 @@ the distance.
 .ix %begin leaders
 A leader works like a tab; however, it produces a
 character string instead of horizontal motion.
-A single character is repeated until a specific
-horizontal position is reached.
+It repeats a single character until
+reaching a specific horizontal position.
 There is actually a leader character, just as there is
 a tab character.
 But there is no key for it on most keyboards, so it
@@ -2838,7 +2847,7 @@ If you insert a
 into your file where you would
 normally insert a tab (incidentally, the tab itself is
 equivalent to
-.I ^I  ,
+.I ^I ,
 and shows up as such if
 you display a line with
 .CW "ex's :1"
@@ -2880,8 +2889,9 @@ This example produces the following in
 .ch15@start
 .ch15@469@1
 .ch15@end
-As you can see from the example, tabs and leaders can be
-combined effectively to line up both ends of the
+As you can see from the example,
+you can combine tabs and leaders
+effectively to line up both ends of the
 underlines.
 .PP
 A second way to create leaders is to redefine the output
@@ -2909,8 +2919,8 @@ Issuing a
 request without an argument restores
 the default value, which generates motion only.
 (Incidentally, the same is true of
-.CW \&.lc
-\(emthat is,
+.CW \&.lc \[em]\c
+that is,
 .CW \&.lc
 without an argument causes leaders to generate motion
 only, just like tabs.
@@ -2969,10 +2979,11 @@ produces the following output:
 .PP
 Within the field, the pad character (a space by default) is
 expanded so that the text evenly fills the field.
-The first line contains only a single space, so the two
-words are adjusted at either end of the field.
-The second line contains three spaces, so the words are
-evenly spaced across the field.
+The first line contains only a single space,
+so the formatter adjusts the two
+words at either end of the field.
+The second line contains three spaces,
+so it evenly spaces the words across the field.
 .PP
 By specifying a pad character other than a space, you can
 achieve fine control over spacing within the field.
@@ -3006,20 +3017,21 @@ produces the following output:
 .ch15@start
 .ch15@470@3
 .ch15@end
-You should also know that
-.CW .fc ,
-like many other advanced formatter requests, is used by the
+You should also know that the
 .CW tbl
-preprocessor to create complex tables.
+preprocessor uses
+.CW .fc ,
+with many other advanced formatter requests,
+to create complex tables.
 Avoid using it inside a table.
 .
 .Bh "Using Tabs and Leaders in Macros"
 .ix [troff] formatter, tabs~in macros %key troff formatter, tabs in macros
 .ix macros, tabs~and~leaders~in
-Within a macro definition,
-tabs and leader characters are not interpreted.
-They take effect when the macro is used,
-not when it is defined.
+Within a macro,
+tabs and leader characters take effect
+when you use the macro,
+not when you define it.
 Within a macro definition, you can also specify tabs and
 leaders with the escape sequences
 .CW \et
@@ -3028,10 +3040,9 @@ and
 These
 .page 471
 sequences are also not interpreted
-until the macro is used,
-and can be substituted for the actual tab or
-leader characters whenever interpretation is to be
-delayed.
+until you use the macro,
+and you can substitute them for the actual tab or
+leader characters whenever you need to delay interpretation.
 .
 .Ah "Constant Spacing"
 .ix [troff] formatter, constant spacing %key troff formatter, constant spacing
@@ -3039,7 +3050,7 @@ delayed.
 One font that you may frequently encounter,
 especially in the
 .CW ditroff
-environment, is called
+environment, is
 .CW CW
 .I "constant width"  ). (
 .ix fonts, constant~width
@@ -3077,6 +3088,7 @@ which got around the four font
 .CW troff
 limit by handling the constant-width font
 in a separate pass.
+.ig
 .\" XXX obsolete stuff follows...
 See the description of
 .CW cw
@@ -3107,6 +3119,7 @@ requests to give
 .CW troff
 the correct spacing).
 .\" XXX end obsolete passage
+..
 .PP
 There is also a request that allows you to simulate the
 effect of a constant-width font even when you are using
@@ -3165,14 +3178,14 @@ The
 request is also useful when you are creating
 vertically stacked labels, as shown earlier in this
 chapter.
-Normally, characters are positioned with their left edge at
+Normally, the formatter positions characters with their left edge at
 the current position on the output line.
 When constant spacing with
 .CW \&.cs
-is in effect, the left corner of the
+is in effect, it places the left corner of the
 .I "character box"
-is placed at that position, and the character itself
-is centered in the box.
+at that position, and centers the character itself
+in the box.
 You can see the difference between this graphically in
 the following example:
 .Ps
@@ -3235,7 +3248,7 @@ For example:
 \\S'15'
 .Pe
 slants characters 15 degrees to the right.
-This can be used to create a pseudo-italic font.
+You can use this to create a pseudo-italic font.
 The
 .CW \eS
 sequence without an argument turns off slanting.
@@ -3277,7 +3290,7 @@ It involves a special class of characters called
 .I ligatures  .
 As we've previously discussed, typeset characters have
 different widths.
-Even so, when two narrow characters are printed together,
+Even so, when printing two narrow characters together,
 such as a pair of
 .I f \/'s
 .	\" above line uses groff construct for spacing.
@@ -3293,10 +3306,10 @@ there are special characters called
 .ix [troff] formatter, ligatures %key troff formatter, ligatures
 .ix ligatures
 .ix [troff] formatter, ligatures %key troff formatter, ligatures
-which are really single characters
-designed so that they appear the same as a pair of
-narrow characters.
-(These are truly single characters, defined as such in
+which are single characters
+designed to appear the same as a pair of
+narrow characters
+(these are single characters, defined as such in
 .CW troff 's
 character set).
 .PP
@@ -3324,15 +3337,14 @@ The
 .CW troff
 formatter automatically converts any of
 these groups of characters to the equivalent ligature,
-although all ligatures are not supported by every
-output device.
+although not every output device supports all ligatures.
 .page 474
-(For example,
+For example,
 .I fi
 and
 .I fl
 are the only ones in
-the standard PostScript fonts).
+standard PostScript fonts.
 .ix PostScript
 .\" XXX Heirloom and neatroff use OpenType
 .\" XXX features to extend ligatures far beyond what's described here
@@ -3394,6 +3406,7 @@ Another approach is to do a character translation:
 .Ps
 \&.tr #.%\\\\	\\" Translate # to ., % to \\
 .Pe
+.\" XXX why didn't we do this? --LK 20261129
 (As usual, we have to double the backslash).
 Now, whenever
 .CW #
@@ -3429,8 +3442,7 @@ values, the request is:
 In addition, the translation must be in effect at the time
 the line is output.
 If you translate characters without first causing a break,
-any partially filled line is affected by the
-translation.
+the translation affects any partially filled line.
 .PP
 It is also possible (and recommended in some of the
 .CW troff
@@ -3464,15 +3476,14 @@ and then back again:
 \&.tr aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz
 \&..
 .Pe
-(The break is important.
+The break is important.
 These character translations must be in effect at the time
-the line is output, not when it is read into the buffer).
+the line is output, not when it is read into the buffer.
 .PP
-It is in this last case that you may have trouble with
-ligatures.
-If the
+In this case, you may have trouble with ligatures.
+If you define the
 .CW .UC
-macro were defined as shown in the
+macro as shown in the
 previous example, the line:
 .Ps
 \&.UC troff
@@ -3481,12 +3492,13 @@ might produce the following output:
 .ch15@start
 .ch15@475@1
 .ch15@end
-To have the macro work correctly, we would need to turn
+To have the macro work correctly, we need to turn
 ligatures off
 .CW ".lg 0" ) (
 for the duration of the translation.
 .ix %end [.tr] request %key tr request
 .ix %end [troff] formatter, [.tr] request %key troff formatter, [.tr] request
+.
 .	\" Note:
 .	\" The next two sections, Output Line Numbering and
 .	\" Change bars have several items that anyone changing
@@ -3538,12 +3550,13 @@ The request:
 .Pe
 turns numbering on, with the next line numbered
 .I N .
-For example, the next paragraph is numbered with
-.CW ".nm 1" .
+For example, we used
+.CW ".nm 1"
+to the next paragraph.
 .sp
 .nm 1
 .ti +.3i
-A 3-digit arabic number followed by a space is placed at the start of each line.
+This places a 3-digit arabic number followed by a space at the start of each line.
 (Blank lines and lines containing formatter requests do not count). The line length is
 not changed, so this results in a protruding right column, as in this paragraph. You may
 need to decrease the line length (by \f[C]\\w'000 'u\fP ) if you are numbering filled text
@@ -3581,7 +3594,7 @@ The \f[C].nn\fP
 request allows you to
 temporarily suspend numbering for a specified number of lines,
 as was done for this paragraph using the request \f[C].nn 4\fP.
-The specified number of lines is not counted.
+This does not count the specified number of lines.
 This could be useful
 if you were interspersing numbered lines of code
 with a textual discussion.
@@ -3595,12 +3608,12 @@ We'll do that now.
 .ll \n(.lu+\n(pNu
 .nm
 .ti +.3i
-The last line number used by \f[C].nm\fP is saved in the
-register \f[C]ln\fP, and it is possible to restart numbering
+The formatter saves the last line number used by \f[C].nm\fP in the
+register \f[C]ln\fP, and you can restart numbering
 relative to that number by preceding the initial line
 number you give to \f[C].nm\fP  with a + or a -.
 For example,
-to restart numbering at exactly the point it was turned
+to restart numbering from where you turned it
 off, you can use this request:
 .sp .5v
 \f[C]	.nm +0\fP
@@ -3654,10 +3667,11 @@ draw attention to a particular point in
 .mc      \" and turn it back off. This marks a single
 .			\" output line, as the original had/
 the text, like this.
-(These characters are oddly named.
+(These characters have names
+that describe their function.
 The right-hand character
 .CW \e(rh  ) (
-is a left-hand
+is a left hand
 that points to the right
 (\(rh);
 the left-hand character
@@ -3678,12 +3692,11 @@ is a right hand that points to the left
 .	\" results you do (i.e. correct) with the (\(lh).
 .	\" So, I _CAN'T_TRUST_MY_DISPLAY_
 (\(lh).
-These characters are mapped onto arrows on some
-output devices).
+Some output devices map these characters to arrows.
 .ti +.3i
 You can control the distance the mark character appears
 from the margin with an optional second argument.
-If no argument is given, the previous value is used: if
+If no argument is given, the formatter uses the previous value: if
 there is no previous value, the default distance is
 .CW 0.2i
 in
@@ -3702,27 +3715,27 @@ that compares two versions of a file,
 and produce a third file containing
 .CW .mc
 requests to mark the differences.
-Additions and changes are marked with a bar in the margin,
-as shown previously.
-Deletions are marked with an asterisk.
+It marks additions and changes with a bar in the margin,
+as shown previously,
+and marks deletions with an asterisk.
 .ti +.3i
 In our business, we find this very useful for producing
 interim drafts of technical manuals.
 We archive the first draft of the manual,
-as it was turned in to our client.
+as we turned it in to our client.
 Then, after review changes have been incorporated, we use
-.CW diffmk
-.ix [diffmk] command %key diffmk command
+.CW gdiffmk
+.ix [gdiffmk] command %key gdiffmk command
 to produce an annotated version for second
 draft review:
 .Ps
-$ \f[CB]diffmk draft1 draft2 marked_draft\fP
-$ \f[CB]ditroff ... marked_draft\fP
+$ \f[CB]gdiffmk draft1 draft2 marked_draft\fP
+$ \f[CB]groff ... marked_draft\fP
 .Pe
-This could also be done by manually inserting
+You could also do this by manually inserting
 .CW \&.mc
 requests as the edits were made.
-But, as stated in Chapter 12, why not let the computer
+But, as we said in Chapter 12, why not let the computer
 do the dirty work?
 .	\" Note:
 .	\" Thus ends the two special sections where the line
@@ -3798,7 +3811,7 @@ As a result, for a wordy prompt, you must tie the string
 together using an unobtrusive character like an underscore,
 as was done here.
 .PP
-Here's what would happen when this letter is formatted:
+Here's what would happen when we format this letter:
 .Ps
 $ \f[CB]nroff letter | lp\fP
 Enter_the_person's_name:	\f[CB]Tim O'Reilly\fP
@@ -3808,10 +3821,11 @@ Enter_the_street:	\f[CB]981 Chestnut Street\fP
 Enter_the_city,_state,_and_zip:	\f[CB]Newton, MA 02164\fP
 Enter_the_salutation:	\f[CB]Tim:\fP
 .Pe
-Note that a colon is appended to the prompt, and that the
+Note that the formatter appends a colon to the prompt,
+and you must press the
 .I RETURN
-key must be pressed twice after each response.
-If no prompt is specified,
+key twice after each response.
+If you do not specify a prompt,
 .CW \&.rd
 rings the
 terminal bell when it expects input.
@@ -3906,10 +3920,11 @@ or:
 .Ps
 $ \f[CB]nroff < names | lp\fP
 .Pe
-It is possible to imagine a more extensive data entry facility,
-in which a variety of blank forms are constructed using
-.CW troff  ,
-and filled in with the help of a data entry
+You could imagine a more extensive data entry facility,
+in which you use
+.CW troff
+to construct a variety of blank forms
+and fill them in with the help of a data entry
 front end.\**
 .FS
 For this idea, I am indebted to a posting on
@@ -3930,7 +3945,7 @@ data entry facility with a program other than
 .CW troff
 (which would allow features such as data entry validation
 and editing, as well as increased speed).
-The data entry front end needs to create as
+The data entry front end needs to
 output a data file containing string and number register
 definitions.
 .
@@ -3972,9 +3987,9 @@ the job of reorganization is trivial\(emall you need
 to do is change the filenames and re-alphabetize the list.
 .page 480
 .PP
-The only caution, which was mentioned previously in
-Chapter 8, is that you can't include data that must be
-handled by a preprocessor, such as tables and equations.
+The only caution, which we mentioned previously in
+Chapter 8, is that you can't include data that
+requires a preprocessor, such as tables and equations.
 .ix [eqn] preprocessor, problems~with [.so] request %key eqn preprocessor, problems with [.so] request
 .ix [pic] preprocessor, problems~with [.so] request %key pic preprocessor, problems with [.so] request
 .ix [tbl] preprocessor, problems~with [.so] request %key tbl preprocessor, problems with [.so] request
@@ -4038,9 +4053,10 @@ Another interesting request is
 .ix [troff] formatter, [.sy] request %key troff formatter, [.sy] request
 .ix [troff] formatter, executing~system~commands~from %key troff formatter, executing system~commands~from
 This request executes a specified system command.
-If the command has output, it is not interpolated into the
+If the command has output,
 .CW troff
-output stream, nor is it saved.
+does not interpolate it into the
+output stream, nor save it.
 However, you can redirect it into a file, and read that
 file into
 .CW troff

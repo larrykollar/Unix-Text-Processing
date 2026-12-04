@@ -78,8 +78,8 @@ what to do.
 You learn shortcuts that transfer more and more
 of the editing work to the computer\c
 \(em\&where it belongs.
-Not as much memorization is required
-as first appears from a list of
+You won't need to memorize
+the entire list of
 .CW vi
 commands.
 Like any skill,
@@ -170,10 +170,10 @@ A full pathname can be up to 4,096 bytes long,
 which may be an actual limit in practice.
 .FE
 .PP
-A filename can include any ASCII character
-except /,
-which is reserved as the separator
-between files and directories in a pathname.
+A filename can include any ASCII character except
+.CW / ,
+which separates
+files and directories in a pathname.
 You can include spaces in a filename
 by \(lqescaping\(rq them with a backslash
 or enclosing the filename in quotes.
@@ -185,8 +185,8 @@ numbers, and the characters
 .CW _
 (underscore).
 Remember that UNIX is case-sensitive:
-lowercase filenames are distinct from uppercase
-filenames, and, by convention, lowercase is preferred.
+lowercase filenames are distinct
+from uppercase filenames.
 .PP
 If you want to open a new file called
 .CW notes
@@ -290,8 +290,8 @@ Although
 .CW vi
 can run on almost any terminal,
 it must know what kind of terminal you are using.
-The terminal type is usually set as part of the UNIX login sequence.
-If you are not sure whether your terminal type is defined correctly,
+The UNIX login sequence usually sets the terminal type.
+If you are not sure whether your terminal type is correct,
 ask your system administrator
 or an experienced user
 to help you set up your terminal.
@@ -360,7 +360,7 @@ after the command.
 .PP
 A special group of commands
 echo on the bottom line of the screen.
-Bottom-line commands are indicated by special symbols.
+Special symbols indicate bottom-line commands.
 The slash (\c
 .CW / )
 and the question mark (\c
@@ -601,8 +601,7 @@ and
 .I BACKSPACE
 keys,
 but they are out of the way
-and the arrow keys
-are not supported on all terminals.
+and not all terminals support the arrow keys.
 .PP
 You can also combine the
 .CW h ,
@@ -655,7 +654,7 @@ This one concept
 gives you more options
 (and power)
 for each command.
-Keep it in mind as you are introduced to additional commands.
+Keep it in mind as we introduce additional commands.
 .
 .Bh "Movement by Lines"
 .ix [vi] editor, screen~lines~vs.~logical~lines %key vi editor, screen lines~vs.~logical~lines
@@ -854,7 +853,8 @@ and
 for
 .I yank
 (copy).
-Each type of edit is described in this section.
+This section describes
+each type of edit.
 Table 3-1 gives a few simple examples.
 .
 .Ts "Basic Editing Commands"
@@ -930,7 +930,7 @@ In the previous example,
 .ix [vi] editor, on~a dumb~terminal %key vi editor, on a dumb~terminal
 .ix terminal type
 moves existing text to the right
-as the new text is inserted.
+as it inserts the new text.
 That is because we are showing
 .CW vi
 on an \(lqintelligent\(rq terminal,
@@ -1211,7 +1211,7 @@ to finish the edit.
 Following an
 .CW r
 command,
-you are automatically returned to command mode.
+you automatically return to command mode.
 .ix %end [vi] editor, changing text %key vi editor, changing text
 .
 .Bh "Deleting Text"
@@ -1270,9 +1270,9 @@ The
 .CW dw
 command deletes from the cursor's position
 to the end of a word.
-Thus,
+Thus, you can use
 .CW dw
-can be used to delete a whole word, or a portion of a word.
+to delete a whole word, or a portion of a word.
 .sp .7v
 .ne 8
 .X1
@@ -1360,7 +1360,8 @@ You can move text by deleting it
 and then placing that deleted text elsewhere in the file,
 like a \(lqcut and paste.\(rq
 Each time you delete a text block,
-that deletion is temporarily saved in a buffer.
+.CW vi
+temporarily saves that deletion in a buffer.
 You can move to another position in the file
 and use the
 .CW put
@@ -1575,15 +1576,17 @@ with put commands.
 .LP
 .ix [vi] editor, repeating last~command %key vi editor, repeating last command
 .ix [vi] editor, undoing last change %key vi editor, undoing last change
-Each command that you give
-is stored in a temporary buffer
+.CW Vi
+stores each command you give
+in a temporary buffer,
 until you give the next command.
 If you insert
 .I the
 after a word in your file,
+.CW vi
+temporarily saves
 the command used to insert the text,
-along with the text that you entered,
-is temporarily saved.
+along with the text that you entered.
 If you need to repeat the same editing command,
 you can save time by duplicating the command with
 .CW \.
@@ -1753,11 +1756,10 @@ with a special bottom-line command
 based on the
 .CW ex
 line editor.
-The
+The advanced chapter fully explains the
 .CW ex
-commands are explained fully in the advanced
-.CW vi
-chapter,
+commands in
+.CW vi ,
 but for basic
 .CW vi
 editing you should just memorize this command:
@@ -2265,10 +2267,12 @@ by using
 .CW / ,
 or
 .CW ? .
-The direction of your search (\c
+.CW Vi
+displays
+the direction of your search (\c
 .CW / =forwards,
 .CW ? =backwards)
-is displayed at the bottom left of the screen.
+at the bottom left of the screen.
 .PP
 Continuing the previous example,
 the pattern
@@ -2533,7 +2537,7 @@ to its position when you started the search.
 .PP
 The total number of lines shown with
 .CW ^G
-can be used to give yourself a rough idea
+can give you a rough idea
 of how many lines to move.
 If you are on line 10 of a 1000-line file:
 .Ps
@@ -2548,7 +2552,7 @@ Movement by line number can get you around quickly in a large file.
 .
 .Ah "Session 3: Beyond the Basics"
 .LP 0
-You were introduced to the basic
+We introduced you to the basic
 .CW vi
 editing commands,
 .CW i ,
@@ -2650,10 +2654,12 @@ strategies for the \zA_lcuin
 .sp 1v
 .LP 0
 There can be no spaces in the pattern
-because characters after a space are interpreted as
-filenames.
+because
+.CW vi
+interprets characters after a space
+as filenames.
 .PP
-If you have to leave an editing session before you are finished,
+If you have to leave an editing session before you finish,
 you can mark your place by inserting a pattern such as
 .CW ZZZ
 or
@@ -2992,7 +2998,7 @@ set wrapmargin=15  ignorecase
 Local
 .CW \&.exrc
 files are especially useful
-when you define abbreviations, which are described in Chapter 7.
+when you define abbreviations, described in Chapter 7.
 .
 .Bh "Some Useful Options"
 .LP 0
@@ -3061,7 +3067,7 @@ or
 .PP
 Another useful option is
 .CW shiftwidth .
-This option was designed
+This option is meant
 to help programmers properly indent their programs,
 but it can also be useful to writers.
 Use the
@@ -3225,14 +3231,16 @@ and invoke them without thinking).
 .
 .Ah "Using Buffers"
 .LP 0
-You now know that your last deletion
+You now know that
+.CW vi
+saves your last deletion
 (\c
 .CW d
 or
 .CW x )
 or yank (
 .CW y )
-is saved in a buffer (a place in stored memory).
+in a buffer (a place in stored memory).
 You can access the contents of that buffer
 and put the saved text back in your file
 with the put command (\c
@@ -3240,9 +3248,8 @@ with the put command (\c
 or
 .CW P ).
 .PP
-The last nine deletions are stored by
-.CW vi
-in
+.CW Vi
+stores the last nine deletions in
 .I numbered
 buffers.
 You can access any of these numbered buffers
@@ -3277,7 +3284,7 @@ is all well and good,
 but what if you mistakenly delete 53 lines that you need?
 You can recover any of your past nine deletions,
 saved in numbered buffers.
-The last deletion is saved in buffer 1;
+The last deletion is in buffer 1;
 the second-to-last in buffer 2,
 and so on.
 .PP
@@ -3561,9 +3568,11 @@ written plan that
 .X4
 .sp 1v
 .LP 0
-Place markers are set only during the current
+.CW Vi
+remembers place markers during the current
 .CW vi
-session; they are not stored in the file.
+session.
+.\" XXX test: I think vim *does* keep these, just not in the file.
 .
 .Ah "Going Forward"
 .LP 0

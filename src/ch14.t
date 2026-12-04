@@ -40,7 +40,7 @@ The purpose of this chapter is to introduce the fundamental
 .CW nroff
 and
 .CW troff
-requests that are used for creating macros.
+requests used for creating macros.
 You'll learn the basics in this chapter.
 Then, in later chapters we can examine how to write macros
 for specific purposes, without having to make continual
@@ -66,9 +66,9 @@ months later to modify a macro you have written.
 The formatter ignores a line beginning with the sequence
 .Ps
 \&.\\" .
-Any part of a line following the sequence:
+It also ignores any part of a line following the sequence:
 .CW \e\(dq
-is treated the same way.
+as well.
 For example:
 .Ps
 \&.\\" O'Reilly & Associates, Inc. custom macro set
@@ -88,11 +88,13 @@ and:
 .Pe
 If you start the sequence
 .CW \e\(dq
-at the margin, the formatter inserts a blank line
+at the margin
+(without the leading period),
+the formatter inserts a blank line
 into the output, because this sequence by itself does
 not suppress newline generation.
 .PP
-(Note that comments can be used at any time, not just in
+(Note that you can use comments at any time, not just in
 macros.
 You can write notes to yourself in your input file
 and they never appear in the output.
@@ -189,10 +191,10 @@ internal macro, string, and number register definitions
 that a casual user never sees.
 You may be surprised when your new macro
 makes some other part of the package go haywire.
-(In an attempt to forestall this problem, most macro
+In an attempt to forestall this problem, most macro
 developers give odd, unmnemonic names to internally
 called macros.
-However, collisions still can and do occur).
+However, collisions still can and do occur.
 .PP
 Fortunately, starting with
 .CW groff \**,
@@ -224,7 +226,7 @@ request prints (in blocks of 128 characters)
 the names and sizes of all macros defined
 in a given run of the formatter.
 So, for example, creating a file containing the single request:
-.Pst
+.Ps
 \&.pm
 .Pe
 and formatting it like this:
@@ -270,6 +272,9 @@ which does not use a space before the macro name,
 you need to specify
 .CW "cut -f1"
 only.
+.\" XXX It occurs to me that packages (esp -mm)
+.\" XXX have "hook" macros that are called but not defined
+.\" XXX because they're there for users to modify. --LK 20261203
 You also need to substitute for
 .I macrofiles
 the actual filenames containing the macros of interest).
@@ -407,11 +412,11 @@ is essential if you plan any serious macro design.
 .PP
 A macro can take up to nine arguments,
 and can use them in any way.
-Arguments are described positionally
-by the character sequences
+The character sequences
 .CW \e\e$1
 through
 .CW \e\e$9 *.
+describe each argument by position. 
 .FS
 *Actually, the sequences are
 .CW \e$1
@@ -420,6 +425,8 @@ through
 with only a single backslash.
 But for reasons to be described shortly,
 you always need at least two backslashes.
+.CW Groff
+allows more than nine arguments.
 .FE
 .PP
 For example, we could define a very simple
@@ -450,9 +457,9 @@ that make up the macro.
 .PP
 Notice that there is nothing intrinsic
 about a macro that causes a break.
-The
+For instance, you can place the
 .CW .B
-macro, for instance, can be placed in the input file as in
+macro in the input file as in
 the following example:
 .Ps
 There are a number of ways to
@@ -464,9 +471,9 @@ it produces exactly the same output as:
 .Ps
 There are a number of ways to \\fBembolden\\fP text.
 .Pe
-Macro arguments are separated by spaces.
+Separate macro arguments with spaces.
 If you want to include an explicit space in an argument,
-you should enclose the entire string in quotation marks,
+enclose the entire string in quotation marks,
 like this:
 .page 417
 .Ps
@@ -519,23 +526,23 @@ formatters always read a macro at least twice:
 once when they read the definition
 (and store it away for later use),
 and once when they encounter it in the text.
-At the time the macro is defined,
+When you define the macro,
 .I "there are no arguments" ,
-so it is essential to prevent the formatter from doing
+so you need to prevent the formatter from doing
 any argument substitution.
 .ix [troff] formatter, copy mode %key troff formatter, copy mode
 .PP
 When the formatter reads the macro definition,
-it operates in what is referred to (in the
-.I "Nroff/Troff User's Manual" )
-as
+it operates in what the
+.I "Nroff/Troff User's Manual"
+calls
 .ix copy mode
 .ix macros, copy mode~in
 .I "copy mode" .
-That is, none of the requests are executed;
-they are copied (in this case, presumably into memory)
+That is, instead of executing requests,
+it copies them (in this case, presumably into memory)
 without interpretation.
-The exception is that various escape sequences
+But it does execute escape sequences
 that may have a different value at macro definition time
 than at macro execution time (most notably
 .CW \en ,
@@ -543,7 +550,7 @@ for interpolating number registers,
 .CW \e* ,
 for interpolating strings, and
 .CW \e$ ,
-for interpolating arguments) are executed,
+for interpolating arguments,
 unless you suppress interpretation with a preceding backslash.
 Other escape sequences are also interpreted,
 but because they have fixed values,
@@ -552,11 +559,13 @@ this makes no difference to the action of the macro).
 A backslash prevents interpretation of the character
 that follows it by sacrificing itself.
 The backslash tells the formatter:
-\(lqTake me but let the next guy go.\(rq
-Each time the character sequence is read,
-the backslash is stripped off\(emthat is,
+\(lqTake me, but let the next guy go.\(rq
+Each time
+.CW *roff
+reads the character sequence,
+it strips the backslash off\(emthat is,
 .CW \e\e
-is actually stored as
+becomes
 .CW \e .
 (You can think of
 .CW \e
@@ -574,7 +583,7 @@ In a similar way,
 says
 \(lqI really mean backslash.\(rq)
 .PP
-When macro definitions are nested inside one another,
+When defining macros inside one another,
 you need to add additional backslashes
 to get what you want.
 The true argument interpolation escape sequence is
@@ -583,14 +592,15 @@ The true argument interpolation escape sequence is
 rather than
 .CW \e\e$ \c
 .I n ;
-the extra backslash is needed
-because the first one is stripped
-when the macro is interpreted in copy mode.
+you need the extra backslash
+because copy mode strips the first one
+while defining the macro.
 The same rule applies when you want to interpolate
 the value of a number register or a string
 in a macro definition.
 Think through the number of times
-the definition is read before it is executed, and
+.CW *roff
+reads the definition before executing it, and
 .page 418
 specify the appropriate number of backslashes,
 so you get the actual value
@@ -608,10 +618,10 @@ did not need to be escaped, because
 .CW troff
 could just as easily interpret them
 during the macro definition.
-However, the macro would also work if they were specified
+However, the macro would also work if you specify them
 with double backslashes\(emit is just that the
 interpretation of the codes would take
-place when the macro was used.
+place when using the macro.
 .
 .Ah "Nested Macro Definitions"
 .ix [troff] formatter, nested macros %key troff formatter, nested macros
@@ -675,20 +685,20 @@ and
 .CW .el
 .I else ). (
 .ix %begin [.if] request %key if request
-The
+Use the
 .CW .if
-request is used for a single condition.
+request for a single condition.
 (\c
 \(lqIf the condition is met, do this;
 otherwise, go to the next line.\(rq\c
 )
 .ix %begin [.ie] request %key ie request
-The
+Use the
 .CW .ie
 and
 .ix %begin [.el] request %key el request
 .CW .el
-requests are used as a pair, testing a condition and then
+requests as a pair, testing a condition and then
 performing either one action or the other.
 (\c
 \(lqIf the condition is met, do this; otherwise, do that.\(rq\c
@@ -698,11 +708,11 @@ performing either one action or the other.
 .Bh "Predefined Conditions"
 .ix [troff] formatter, predefined conditions %key troff formatter, predefined conditions
 There are a number of different conditions
-that can be tested with
+that you can test with
 .CW .if
 and
 .CW .ie .
-The simplest looks to see if a predefined condition
+The simplest test looks to see if a predefined condition
 is true or false.
 There are several predefined conditions, as listed in
 Table 14-1.
@@ -781,7 +791,7 @@ request.
 .ix arithmetic expressions, in~[troff] %key arithmetic expressions, in troff
 A closely related condition tests for a nonzero
 number or a true arithmetic expression.
-This is generally used with number registers,
+Generally, you use this with number registers,
 but you could also use it to test
 the value of numeric arguments to a macro.
 For example, we could write a paragraph macro that was
@@ -812,8 +822,8 @@ telling the macro what to do.
 \&.if \\\\$1=1 .ti 5n	\\" If first arg = 1, indent 5 ens
 \&..
 .Pe
-The operators shown in Table 14-2 can be used
-in constructing an expression.
+Use the operators shown in Table 14-2
+to construct an expression.
 .ix [troff] formatter, expression operators %key troff formatter, expression operators
 .ix expression operators, in~[troff] %key expression operators, in troff
 .
@@ -833,10 +843,11 @@ _
 :#OR
 .TE
 .Te
-Expressions are evaluated from left to right,
+The formatter evaluates
+expressions from left to right,
 except where indicated otherwise
 by the presence of parentheses.
-There is no precedence of operators.
+There is no operator precedence.
 .PP
 Frequently, you see numeric conditions involving
 number registers.
@@ -850,10 +861,10 @@ Here are a few simple examples:
 (Be sure to note the double backslash before each number
 register invocation: we are assuming that these requests are
 made within a macro definition.
-If they were made outside a macro,
-you would use only a single backslash.)
-The first of these conditions is commonly used in the
-existing macro packages.
+Outside a macro,
+you would use a single backslash.)
+Existing macro packages
+make extensive use of first of these conditions.
 It takes a little getting used to\(emit is not always
 obvious to new users what is being tested
 in an expression like:
@@ -869,6 +880,8 @@ might be:
 .Ps
 \&.if \\\\nb-1
 .Pe
+.\" XXX TODO: distinguish between .if \\nb (test register b value)
+.\"           and .if n (is nroff enabled)
 .page 421
 .
 .Bh "Comparing Strings"
@@ -919,7 +932,7 @@ backslashes and braces, as in this example:
 \&.po +.25i
 \&.tl '''%'\\}
 .Pe
-The initial sequence is terminated
+This terminates the initial sequence 
 with an additional backslash to
 \(lqhide the newline.\(rq
 You could also type:
@@ -927,8 +940,8 @@ You could also type:
 \&.if o \\{ .po +.25i
 \&.tl '''%'\\}
 .Pe
-However, the syntax shown in the first example is almost
-always used, because it is easier to read.
+However, the syntax shown in the first example is most
+common, because it is easier to read.
 There is one caveat!
 You can't put any other characters, even a comment,
 following the slash.
@@ -963,6 +976,7 @@ appends a
 character to the end of the string, at least in
 our version of
 .CW troff .
+.\" XXX test: does groff do this? (I'm guessing not)
 The concluding
 .CW \e}
 should be put on the next line, after an initial
@@ -985,7 +999,7 @@ by showing nesting of conditions:
 \&.	po +.25i
 \&.	tl '''\\\\n%'\\}
 .Pe
-Conditions can be nested within each other using this syntax.
+You can nest conditions within each other using this syntax.
 However, you might wonder if a nested condition could
 instead be expressed using one of the logical
 operators
@@ -1009,11 +1023,12 @@ You might put the following requests in the page bottom macro:
 	occurs several more times in this chapter.
 	--Michael Hobgood
 ..
+.\" XXX test: need to see if Michael's (valid) comment still holds
 .B Note :
 In this and further examples,
 comments in the listings may violate
 our earlier warnings about placement.
-We include them to help explain the coding\[u2026]
+We include them to help explain the coding\[u2026]\" why not \[em] here?
 do what we say, not what we do here.
 .PP
 You might think to achieve the same result with
@@ -1115,10 +1130,10 @@ If there are two or fewer arguments,
 the value of the conditional expression shown is 0.
 However, this construct evaluates to true
 if there are more than two arguments.
-It is used in
-.CW mm 's
+The
+.CW mm
 .CW .SM
-macro because it takes a different action
+macro uses it, because it takes a different action
 on the second argument
 if there are three arguments instead of two.
 .Ps
@@ -1193,11 +1208,11 @@ for a two-character name, and
 .CW ]
 for a longer name.
 .ix number~registers, interpolating
-In the standard
+The standard
 .CW nroff
 and
 .CW troff
-documentation, this is referred to as
+documentation calls this
 \(lqinterpolating\(rq
 the value of the number register.
 The point made previously,
@@ -1223,8 +1238,8 @@ For example:
 .Pe
 .ix number~registers, scaled units
 When you add scaling indicators to the value supplied to
-a number register, be aware that values are converted to
-basic units before they are stored, and that when you
+a number register, be aware that the formatter converts values to
+basic units before storing them, and that when you
 increment the value of a number register, it is
 incremented in basic units.
 So, in the previous example, in which no units were
@@ -1236,9 +1251,9 @@ in the following case:
 \&.nr LL 6.5i
 \&.nr LL +1
 .Pe
-the value initially stored into
+the formatter converts the value initially stored into
 .CW LL
-is converted into units (i.e., for a 300 dpi output
+into units (i.e., for a 300 dpi output
 device, it contains the value 1950); after incrementing,
 it contains the value 1951 (again, assuming a 300
 dpi device).
@@ -1248,6 +1263,8 @@ If you want to increment
 by 1 inch, append the proper scaling indicator.
 Likewise, when interpolating the value of a number
 register, specify that the value is in units.
+.\" XXX Is it that adding/subtracting uses scaling,
+.\" XXX and multiplication/division uses units???
 For example, the construct:
 .page 425
 .Ps
@@ -1274,9 +1291,9 @@ First, and probably most important,
 they can generalize a macro package.
 For example, in
 .CW ms ,
-the default line length is stored in a number register
-called
-.CW LL .
+the number register
+.CW LL
+stores the default line length.
 .PP
 Periodically, macros in the package may muck with the line
 length, and then reset it to its default state.
@@ -1302,7 +1319,7 @@ Many macros take this approach.
 But there are other cases where the line length
 is a factor in another calculation.
 .PP
-For example, the output text can be centered horizontally
+For example, you can horizontally center the output text
 on the physical page, regardless of the line length, if the
 page offset is set not absolutely, but in terms of the
 line length:
@@ -1310,7 +1327,7 @@ line length:
 \&.po (8.5i-\\n(LLu)/2u
 .Pe
 In general, it is good programming practice to place values
-that are used at many different places in a program into
+used at many different places in a program into
 globally accessible variables.
 To change the action of the program, it is only necessary to
 change the value of the variable.
@@ -1328,10 +1345,10 @@ also seen number registers used as flags\(emsignals
 to a macro to act in a certain way.
 For example, in
 .CW mm ,
-paragraphs are flush left by default, but if the user sets
+paragraphs are flush left by default, but if you set
 the
 .CW Pt
-number register to 1, all paragraphs are indented.
+number register to 1, it indents all paragraphs.
 .ix %end number~registers
 .ix %end [troff] formatter, number~registers %key troff formatter, number registers
 .page 426
@@ -1345,7 +1362,7 @@ register, and acts accordingly:
 This line actually uses number registers in both ways.
 If the number register
 .CW Pt
-is set to 1, the macro indents by the value stored in
+is\~1, the macro indents by the value stored in
 another register,
 .CW Pi .
 .PP
@@ -1460,8 +1477,8 @@ sb#Maximum displacement of text baseline below its original position
 seconds#Count of seconds elapsed in the minute (0-60)*
 skw#Skew of last glyph rendered into dummy environment by \ew*
 slimit#The maximum depth of troff’s internal input stack.
-#If ≤0, there is no limit: recursion can continue until available
-#memory is exhausted. The default is 1,000.*
+#If ≤0, there is no limit: recursion can continue until
+#exhausting available memory. The default is 1,000.*
 ssc#Subscript correction of last glyph rendered into dummy environment by \ew*
 st#Maximum displacement of text baseline above its original position
 #after rendering into dummy environment by \ew*
@@ -1490,7 +1507,7 @@ _
 \&.A#Approximate output is being formatted (Boolean-valued);
 #see troff -a option*
 \&.b#Font emboldening offset; see .bd*
-\&.br#The normal control character was used to call
+\&.br#The normal control character used to call
 #the currently interpolated macro (Boolean-valued)*
 \&.c#Number of lines read from the current input file
 \&.C#T{
@@ -1568,11 +1585,11 @@ T}
 \&.lt#Title length*
 \&.m#T{
 Stroke color (string-valued); see .gcolor and \em.
-The default stroke color is named “default”*
+The default stroke color is “default”*
 T}
 \&.M#T{
 Fill color (string-valued); see .fcolor and \eM.
-The default fill color is named “default”*
+The default fill color is “default”*
 T}
 \&.n#Length of text on previous line
 \&.ne#T{
@@ -1723,7 +1740,7 @@ or
 specify a plus or a minus after the
 .CW \en
 and before the register name.
-The value that is interpolated is
+The interpolated value is
 the original value of the number register
 plus (or minus) the increment (or decrement) value.
 At the same time, the formatter updates
@@ -1743,15 +1760,15 @@ currently stored in the register.
 .ix number~registers, altering output format
 As we've seen, sometimes number registers
 supply values to requests,
-or to pass information between macros.
-But there are many cases in which the value of a number
-register is actually interpolated into the formatter output
-and printed.
+or pass information between macros.
+But there are many cases where the formatter
+interpolates the value of a number register
+into the output and prints it.
 The page number register
 .CW %
 is a good example.
-Although it might be used as the basis to test conditions
-in macros, it is usually printed as well.
+While you might use it to test conditions
+in macros, macros usually print it as well.
 .PP
 The
 .CW .af
@@ -1809,7 +1826,7 @@ stores the page number in the register
 and the request would be
 .CW ".af PN i" .
 .PP
-Alphabetic formats are generally used in macros for
+Macros generally use alphabetic formats for
 automatically numbered (or lettered) lists.
 We'll take a close look at some of these macros in
 Chapter 17.
@@ -1845,10 +1862,13 @@ and
 .CW troff
 support defined character strings,
 stored and re-invoked at will.
+.\" XXX With long name support,
+.\" XXX does the following actually apply anymore?
+.\" XXX You can use strings for reuse and other purposes.
 This is not intended as
 a general-purpose abbreviation function,
 although in certain cases it can be used that way.
-Rather, it is designed to allow you to store global string
+Rather, allows you to store global string
 variables for use throughout a package, in much the same
 way that number registers provide numeric variables.
 .\" the index has the .ds stuff on page 429, but the closest
@@ -1943,11 +1963,11 @@ in our macro package:
 .Pe
 (Note that these requests do not need to be executed from
 within a macro.
-The register values can be interpolated when the macro
-package is first read in.
+The formatter can interpolate register values
+when reading in the macro package.
 For this reason, the string and number register
-interpolations shown here are not escaped with an
-additional backslash).
+interpolations shown here do not need an
+additional backslash.)
 .PP
 .ix [troff] formatter, appending~to~a string %key troff formatter, appending to~a string
 .ix strings, appending~to
@@ -1968,7 +1988,7 @@ stored into
 .CW MO .
 Here, this is a little contrived\[em]you should
 maintain the month and the date in separate strings.
-However, the technique of appending to a string is used
+However, we use the technique of appending to a string
 appropriately in the definition of a macro to produce
 numbered section headers, as we'll see in Chapter 17.
 .
@@ -1976,13 +1996,13 @@ numbered section headers, as we'll see in Chapter 17.
 .ix diversions
 So far, we have discussed macros that you define in advance
 as a sequence of stored requests.
-There is also another class of macros that are created
+There is also another class of macros created
 by a process called
 .I diversion .
 .PP
-A diversion consists of temporary storage of text
-into a macro,
-which can be saved and output at a later time.
+A diversion consists of text
+and formatter requests stored in a macro,
+which can be output at a later time.
 In reading the chapters on
 .CW ms
 or
@@ -2002,8 +2022,8 @@ The formatter stores the text (or other output)
 in a macro created by diversion
 (such a macro is called a
 .I diversion ).
-The size (that is, the height and width)
-of the diversion is stored into number registers
+The formatter stores the size (that is, the height and width)
+of the diversion into number registers
 that your macros can test to see
 if the diversion fits on the current page,
 and how much space you need to allocate for it.
@@ -2018,9 +2038,10 @@ To create a diversion, use the
 .I divert ) (
 request.
 This request takes the name of a macro as its argument.
-All subsequent text, requests, etc.,
-are processed normally, but instead of being output,
-they are stored into the named macro.
+The formatter processes
+all subsequent text, requests, etc., normally,
+but stores everything into the named macro
+instead of outputting everything.
 .ix diversions, closing
 A
 .CW .di
@@ -2038,7 +2059,8 @@ but just to get the idea,
 let's look at a simple definition
 for a pair of keep macros.
 .PP
-In general, diversions are handled by pairs of macros\(emone
+In general, the formatter handles diversions
+by pairs of macros\(emone
 to start the diversion, the other to end it.
 However, there are other cases where that
 this is not necessary.
@@ -2062,7 +2084,7 @@ from earlier chapters,
 is to make sure a block of text
 is not split across two pages.
 A typical example of a block that should not be split
-is a figure\(emwhether it is reserved space for a
+is a figure\(emwhether reserving space for a
 figure, or an actual picture created with
 .CW pic
 or some other graphics tool.
@@ -2100,10 +2122,10 @@ In the
 macro, the break makes sure that
 the keep begins with the text following the macro; in
 .CW .KE ,
-it makes sure that the last partial line
-is included in the diversion.
+it makes sure to include the last partial line
+in the diversion.
 .PP
-It is also important to output the diversion in no-fill mode.
+Always output the diversion in no-fill mode.
 If you don't, the formatter fills and adjusts
 the text contained in the diversion a second time,
 with unpredictable results
@@ -2132,13 +2154,13 @@ You can put the text into the diversion in no-fill mode,
 and can embed any formatting requests into the diversion
 by preceding them with a backslash (e.g.,
 .CW "\e.in 5n" ).
-Any requests treated in this way are acted on when
-the diversion is output.
+The formatter acts on any requests treated in this way
+when outputting the diversion.
 .PP
 As always, you must specify the correct units.
 In the previous example, the value in
 .CW dn
-is stored using basic device units
+uses basic device units
 (as is the case with all
 scaled values stored in a number register), so you
 .I must
@@ -2164,13 +2186,13 @@ What you want to write is:
 \&.ne \\\\n(dnu
 .Pe
 .PP
-Any text and requests issued between the initial
+The
+.CW .KK
+macro stores any text and requests issued between the initial
 .CW .KS
 and the terminating
-.CW .KE
-are stored in the macro called
-.CW .KK .
-The height of the last-completed diversion is always stored
+.CW .KE .
+The height of the last-completed diversion is
 in the number register
 .CW dn .
 We can say that we need (\c
@@ -2278,7 +2300,7 @@ To change to environment 2, enter:
 To restore a previous environment, use an
 .CW .ev
 request without an argument.
-Environments are stored in a
+The formatter stores environments in a
 \(lqpush down stack.\(rq
 So if you are using multiple environment switches,
 a sequence of
@@ -2308,7 +2330,7 @@ For example, the requests:
 .Pe
 leave both environments on the stack.
 You might get away with this on one occasion,
-but if you do this in a macro that is used with any frequency,
+but if you do this in a macro that used with any frequency,
 your stack gets deeper until it overflows,
 and the formatter fails with the message
 \(lqCannot do ev.\(rq
@@ -2325,7 +2347,7 @@ However, any partially collected lines
 are part of a given environment.
 If you switch environments without breaking first,
 the formatter holds partial lines
-until the environment that contains them is restored.
+until you restore the environment that contains them.
 .PP
 What this means is best shown by example:
 .Ps
@@ -2390,8 +2412,9 @@ there are tasks that are best handled
 by an environment switch.
 .PP
 Printing footnotes is a primary example.
-Footnotes are usually collected in a diversion,
-output at the bottom of the page without causing a break
+Macro packages collect them in a diversion,
+and output them at the bottom of the page
+without causing a break
 or other interference with the text.
 .PP
 Unfortunately, you must use environment switching
@@ -2407,6 +2430,28 @@ and then read the resulting output into the source file,
 because the use of environments by the macro package that
 produced this book was incompatible with what we were
 trying to show.
+In
+.CW groff ,
+using long names for your own environments
+usually works without conflicts.
+If in doubt, use a pipeline like this to get a list
+(replacing the path name to the package you want
+to look at as needed):
+.Ps
+$ \f[CB]grep\fP '\. *ev ' /usr/local/share/groff/current/tmac/s.tmac |\\
+\f[CB]sort -u\fP
+\&.ev fn
+\&.ev h
+\&.ev k
+\&.ev ne
+\&.ev nf
+\&.ev par
+.Pe
+Note the space following
+.CW *ev :
+this eliminates
+.CW \&.ev
+requests with no arguments (popping the stack).
 .
 .Ah "Redefining Control and Escape Characters"
 .ix [.c2] request %key c2 request
@@ -2445,7 +2490,7 @@ comments must be introduced by the new escape character.
 We have not found a significant use for these requests
 in our own work, or in macros we've studied,
 although there are no doubt cases
-where they are precisely what is needed.
+where they are precisely what you need.
 .PP
 One application that immediately suggests itself is the
 representation of control and escape characters in the
@@ -2613,7 +2658,7 @@ Now, by typing in your macros
 request),
 you can reproduce the environment of the formatter,
 and watch the results as you type in text.
-As each line is completed in the input buffer,
+As the formatter completes each line in the input buffer,
 the formatter outputs the formatted result.
 .ix [.fl] request %key fl request
 .ix [troff] formatter, flushing output~buffer %key troff formatter, flushing output buffer
@@ -2621,7 +2666,7 @@ the formatter outputs the formatted result.
 You can force output of a partially completed line with the
 .CW .fl
 .I flush ) (
-request, that was designed for this purpose.
+request.
 .PP
 This method has definite limits,
 but has just as definite a place
@@ -2642,9 +2687,9 @@ The
 .CW .ig
 request acts like
 .CW .de ,
-only the input is discarded.
-The only exception to this is that autoincremented registers
-whose values are interpolated within the ignored block are
+but discards the input instead of collecting it.
+The only exception to this is that auto-incremented registers
+within the ignored block are
 still incremented or decremented.
 .PP
 This request is useful when you are trying to pin down exactly
@@ -2669,8 +2714,8 @@ more than one macro definition,
 you may want to get in the habit of specifying a special
 delimiter for the
 .CW .ig
-request, so that the
-\(lqignore\(rq is not accidentally terminated by
+request, to avoid accidentally terminating
+\(lqignore\(rq by
 the end of the first macro definition.
 This makes it much easier to find the end of the
 ignored section.
@@ -2757,12 +2802,15 @@ The
 register contains the number of free number registers.
 You can print its value
 to see if you are running out of number registers
-or coming close to the limit. (\c
+or coming close to the limit (\c
 .CW tbl
 and
 .CW eqn
 use many dynamic number registers, and it is possible
 to run out if you use a lot in your macros as well).
+In
+.CW groff ,
+the value of this register is always 10,000.
 .PP
 Although we use the tools described here to debug our
 macros, we know that they don't always help you deal with
@@ -2789,11 +2837,10 @@ can enable a trace mode
 to show the invocation of each
 request, diversion, trap, and macro call.
 For instance, suppose that a macro tests the value of a
-number register to determine whether a request should be
-executed.
-In trace mode, you can see at what point the
+number register to determine whether to execute a request.
+In trace mode, you can see when the macro invokes the
 .CW .if
-request was invoked, whether it was evaluated as true or false,
+request, whether it evaluated to true or false,
 and determine the actual value of the number register at
 that point.
 .CW Groff
@@ -2853,9 +2900,8 @@ The
 .CW mm
 macros attempt to solve the first problem
 by creating so comprehensive a macro package
-that users never need use
-many low-level formatter requests.
-However, in doing so, its developers
+that users require very few low-level formatter requests.
+However, its developers
 created an environment that is in may ways
 more complex than the raw formatter environment itself.
 And in our opinion, no macro package is comprehensive
@@ -2866,7 +2912,7 @@ There is no solution to this problem except better education.
 .PP
 To some extent, you can compensate for the second problem
 by testing for arguments and printing error messages if
-a macro is misused.
+a user misuses a macro.
 For example, if a macro requires an argument, consider
 printing a message if the user fails to supply it:
 .Ps
@@ -2904,6 +2950,9 @@ request prints its argument as an error message, just like
 .CW .tm .
 It just takes the further, definite step of quitting on the spot.
 .PP
+.ig
+	Replacing this paragraph. Squawk if you want to keep it.
+	--LK 20261127
 Probably more suitable, though,
 is a separate tool for checking macro syntax.
 Such a tool exists for
@@ -2919,6 +2968,26 @@ used in a document and reports possible errors.
 This kind of approach is especially suitable for the third
 kind of error\(emthe failure to close a set
 of paired macros.
+..
+When you want to check macro syntax,
+keep in mind the philosophy
+\[lq]the best *roff parser is *roff.\[rq]
+Redirect the output to
+.CW /dev/null ,
+and you can see any warnings and errors
+without wasting paper or deleting an output file.
+.CW Groff
+builds diagnostics into both
+.CW -ms
+and
+.CW -mm ;
+add the options
+.CW "-ww -b"
+to enable them (and redirect output to
+.CW /dev/null
+to see only the diagnotic messages).
+If you want to do something similar,
+study the source of both macro packages.
 .page 441
 .
 .Ah "Macro Style"
@@ -2953,9 +3022,9 @@ providing a few number registers and strings that the user
 is expected to modify), it has nowhere near the complexity of
 .CW mm
 in this regard.
-An
+The
 .CW mm
-user is expected to set up various number registers that affect
+developers expected users to set up various number registers that affect
 the operation of many different macros.
 .PP
 In writing your own macros (especially ones
@@ -3010,15 +3079,15 @@ They show the use of an embedded reset macro (discussed in
 Chapter 16) and the specification of values such as indents
 and interparagraph spacing by means of number registers so
 that users can change them without rewriting the macro.
-The different types of paragraphs (flush left or indented)
-are handled by defining two different macros.
+Specify different types of paragraphs (flush left or indented)
+by defining two different macros.
 .PP
 The fourth example is adapted from
 .CW mm .
-It shows how a macro can be controlled in a number of different
+It shows how to control a macro in a number of different
 ways.
-First of all, the size of the paragraph indent can be
-controlled by the user, as in
+First of all, the user can
+control the size of the paragraph indent, as in
 .CW ms .
 Second, though, users can specify whether they want an indent
 for a particular paragraph by specifying an argument to the
@@ -3040,7 +3109,7 @@ mechanisms you use.
 For example, suppose you create macros to put captions on
 figures, tables, and examples.
 If you allow the user to control the amount of space before
-the caption with an optional argument, you ought to do so
+one caption with an optional argument, you ought to do so
 in all three analogous macros.
 .PP
 As much as possible, a user should be able to infer the

@@ -63,12 +63,11 @@ program, discussed in the next chapter,
 is another text-processing program.
 It is similar to
 .CW sed ,
-in that it works from the outside
-and can be used as a filter,
+because you can use it as a filter,
 but there the resemblance ends.
 It is really not an editor at all,
 but a database manipulation program
-that can be turned into an editor.
+that can become an editor.
 Its syntax goes beyond the global substitution/regular
 expression syntax we've already seen, and so
 .CW awk
@@ -102,7 +101,7 @@ in that it not only teaches the basics of some new programs,
 but also puts them to work
 building some useful text-processing tools.
 At times, we organize material according to
-what is needed to build the tools,
+what you need to build the tools,
 rather than as a comprehensive attempt
 to teach the program itself.
 As a result, the material presented on
@@ -214,8 +213,8 @@ ignores
 .PP
 You can probably think of many other repetitive sequences
 of commands that you'd rather not type one at a time.
-For example, you are accustomed
-to working on an MS-DOS system,
+For example, you used
+to work on an MS-DOS system,
 and want to create a
 .CW dir
 command to print out the current directory
@@ -287,7 +286,7 @@ which is set up during
 the login process,
 and contains a list of directories where
 the shell should look for executable commands.
-This list is usually referred to as your
+This list is your
 .I "search path" .
 .ix search path
 .PP
@@ -307,7 +306,7 @@ The Bourne shell expects the list of directory names
 contained in the
 .CW PATH
 variable to be separated by colons.
-If your search path is defined as shown,
+If your search path looks like the above example,
 the shell searches the following directories,
 in order, whenever you type the name of a command:
 .page 345
@@ -317,6 +316,8 @@ in order, whenever you type the name of a command:
 /usr/local/bin
 \&. \fR(shorthand for the current directory)\fP
 .Pe
+.\" XXX I thought current conventions would make PATH look like:
+.\" XXX /usr/local/bin:/bin:/usr/bin ??? (no . for security) -- LK 20261122
 .LP
 The allocation of system commands to the three
 .CW bin
@@ -324,7 +325,7 @@ directories is historical and
 somewhat arbitrary, although
 .CW /usr/local/bin
 tends to contain commands that are local to a specific
-implementation of UNIX.
+UNIX system.
 It is sometimes called
 .CW /usr/lbin
 or some other name.
@@ -419,7 +420,7 @@ script where in the command line to insert the
 .I file
 argument?
 .PP
-Because all of the programs in the script are designed to read
+Because all of the programs in the script read
 standard input as well as take a filename argument, we could
 avoid the problem by writing the script thus:
 .Ps
@@ -430,6 +431,8 @@ and using it like this:
 .Ps
 $ \f(CBcat \fP\f[I]file\fP\f[CB] | format\fP
 .Pe
+.\" XXX I think soelim would be a better choice than cat,
+.\" XXX can we assume soelim is universal now? --LK 20261122
 .LP
 or like this:
 .Ps
@@ -439,8 +442,7 @@ $ \f(CBformat < \fP\f[I]file\fP
 But this still begs the question of how to pass an argument
 to a shell script.
 .PP
-Up to nine arguments can be represented by positional
-notation.
+Positional notation supports Up to nine arguments.
 The first argument is represented in the shell script
 by the symbol
 .CW $1,
@@ -496,7 +498,7 @@ $ \f(CBformat -ms\fP \fIfile\fP
 .Pe
 .LP
 However, at this point we have lost the ability to specify \(lqall
-arguments,\(rq because the first argument is used differently than
+arguments,\(rq because our script uses the first argument differently than
 all the rest.
 There are several ways to handle this situation,
 but we need to learn a few things first.
@@ -509,7 +511,7 @@ but we need to learn a few things first.
 .ix %begin conditional execution, in~shell~scripts
 .ix %begin shell~scripts, conditional execution 
 .LP
-Commands in a shell script can be executed conditionally
+You can conditionally execute commands in a shell script
 using either the
 .CW if...then...else
 .ix %begin [if] shell~command %key if shell command
@@ -534,8 +536,8 @@ $ \f(CBtest\fP \f[I]condition\fP
 .Pe
 .LP
 .I Condition
-is constructed from one or more options; some of
-the most useful are listed in Table 12-1.
+consists of one or more options;
+Table 12-1 lists some of the most useful.
 .	\" NOTE: put .ne 10 here to force table to stay with
 .	\" the table heading.
 .br
@@ -564,14 +566,14 @@ True if the integers
 .I n1
 and
 .I n2
-are algebraically equal (any of the comparisons
+are algebraically equal (you can use any of the comparisons
 .CW -ne ,
 .CW -gt ,
 .CW -ge ,
 .CW -lt ,
 and
 .CW -le
-may be used in place of
+in place of
 .CW -eq )
 T}
 .TE
@@ -606,8 +608,8 @@ argument, and the string
 .CW "-mm" \(dq\(emand \(dq
 executed the appropriate command line as a result.
 If the strings are equal,
-the first command line is executed;
-if they are not equal, the second line is executed instead.
+the shell executes the first command line;
+if they are not equal, it executes the second line instead.
 (Notice that there are spaces surrounding
 the equals sign in the test).
 .page 348
@@ -631,9 +633,9 @@ and give no alternatives.
 If the condition is not met, the script
 goes on to the next line,
 or exits if there is no next line).
-The entire sequence is terminated with the
+The
 .CW fi
-keyword.
+keyword terminates the entire sequence.
 .PP
 After you realize that each part of the sequence is really just
 a separate command, like other UNIX commands, the abbreviated
@@ -708,14 +710,14 @@ This is an important part of the syntax).
 Here's how the
 .CW case
 statement works.
-Each
+The shell compares each
 .I value
-in turn is compared (using
+in turn (using
 standard shell metacharacters like * and ?, if present)
 against the
 .I pattern
 before the close parenthesis at the start of each line.
-If the pattern matches, the line is executed.
+If the pattern matches, it executes the line.
 If not, the script tries again with the next line in the
 .CW case
 statement.
@@ -765,7 +767,7 @@ and the file to be formatted the third.
 To delay execution of the command until all of
 the options have been assembled, you can use the
 .CW case
-statement to set shell variables, which are evaluated
+statement to set shell variables, which the script evaluates
 later to make up the actual command line.
 Here's a script that makes these assumptions:
 .Ps
@@ -789,12 +791,12 @@ The whole system breaks down.
 We need a more general approach.
 .PP
 There are several ways to deal with this.
-For example, there is a program called
+For example, a program called
 .CW getopt
 .ix [getopt] command %key getopt command
-that can be used for interpreting command-line options.
+can interpret command-line options.
 However, we use another technique\(emdiscarding
-an argument after it is used, and
+an argument after using it, and
 .I shifting
 the remaining arguments.
 This is the function of the
@@ -817,9 +819,8 @@ After the
 .CW shift
 command, the old
 .CW $1
-has disappeared, as
-far as the shell is concerned, and the remaining arguments
-are all shifted one position to the left.
+disappears, and the remaining arguments
+all shift one position to the left.
 (The old
 .CW $2
 is the current
@@ -838,7 +839,7 @@ quite get the job done, because we have to establish a
 .I loop ,
 and repeat the
 .CW case
-statement until all of the arguments are used up.
+statement until using up all of the arguments.
 .
 .Bh "Repetitive Execution"
 .ix Bourne shell, repetitive execution
@@ -852,10 +853,10 @@ instruction or series of instructions that cause a
 program to do the same thing over and over again as long as
 some condition is true.
 .PP
-The
+Use the
 .CW while
 .ix [while] shell command %key while shell command
-command is used like this:
+command like this:
 .Ps
 while \fIcondition\fP
 do
@@ -959,7 +960,7 @@ options="$options $1"
 files="$files $1"
 .Pe
 .LP
-This syntax is used to
+Use this syntax to
 .I add
 a value to a variable.
 We know that we can expect at least
@@ -1004,8 +1005,8 @@ option, and that any argument
 not beginning with a minus sign is a filename.
 .PP
 This last assumption may not be a safe one\(emfor
-example, one of the filenames
-may be mistyped, or you may not be in the directory
+example, a user could mistype one of the filenames,
+or you may not be in the directory
 you expect, and the file is not found.
 We may therefore
 try a little defensive programming,
@@ -1026,10 +1027,10 @@ test checks to see whether the argument is the
 name of an existing file.
 If it is not, the script prints an
 informative message and exits.
-The
+Use the
 .CW exit
 .ix [exit] shell command %key exit shell command
-command is used to break out of a script.
+command to break out of a script.
 .ix Bourne shell, breaking out~of~a script ([exit]) %key Bourne shell, breaking out of~a script exit
 .ix shell~scripts, breaking out~of
 After this error occurs, we don't want
@@ -1041,23 +1042,22 @@ in that it shows how each element in the
 statement's condition list does not need
 to be on a single line.
 A line can contain a complex sequence of commands,
-separated by semicolons or newlines or both,
-and is not terminated until the concluding
+separated by semicolons or newlines or both;
+the concluding
 .CW ;;
-is encountered.
+terminates the list.
 .
 .Bh "Setting Default Values"
 .LP
-We've considered the case where multiple values are stored
-in the same variable.
+We've considered the case where
+the same variable contains multiple values.
 What about the other extreme, where
-no value is stored?
+a variable has no value?
 .PP
-If an option, such as
+If you omit an option on the command line, such as
 .CW -E
 for
 .CW eqn ,
-is not specified on the command line,
 the variable is undefined.
 That is, the variable has no value,
 and the variable substitution
@@ -1065,11 +1065,11 @@ and the variable substitution
 on the final line of the
 script has no effect\(emit is as if it isn't there at all.
 .PP
-On the other hand, it is possible to
+On the other hand, you can
 .CW export
 .ix Bourne shell, [export] command %key Bourne shell, export command
 .ix shell~scripts, [export] command %key shell scripts, export command
-a variable, so that it is recognized
+a variable, so that it exists
 not just in the shell that created it,
 but in any subshell.
 This means that the commands:
@@ -1077,6 +1077,7 @@ This means that the commands:
 $ \f[CB]eqn="| eqn"; export eqn\fP
 $ \f[CB]format -ms myfile\fP
 .Pe
+.\" XXX test: is "export eqn="|eqn" a bash extension?
 .LP
 have the same effect as:
 .Ps
@@ -1244,10 +1245,10 @@ we show you later.
 We've discussed
 .CW ex
 already in Chapter 7.
-As we pointed out, any command,
-or sequence of commands, that you can type at
+As we pointed out, you can save any command,
+or sequence of commands that you can type at
 .CW ex 's
-colon prompt can be saved in a file and executed with
+colon prompt, in a file and executed with
 .CW ex 's
 .CW :so
 .ix [ex] scripts, executing~with [:so] %key ex scripts, executing with [:so]
@@ -1366,7 +1367,7 @@ done
 .LP
 (The command doesn't need to be indented;
 we indented for clarity).
-Assuming this shell script is saved in a file called
+Assuming we saved this shell script in a file called
 .CW correct ,
 we can type:
 .Ps
@@ -1456,14 +1457,14 @@ And:
 for variable in `grep -l "Alcuin"`
 .Pe
 .LP
-assign
+assigns
 .CW variable
 in turn to the name of each file in which
 .CW grep
 finds the string
 .I Alcuin .
 .PP
-If no list is specified:
+If you do not specify a list:
 .Ps
 for variable
 .Pe
@@ -1536,9 +1537,9 @@ The string
 .CW end-of-script
 is entirely arbitrary\(emit just
 needs to be a string that
-won't otherwise appear in the input
-and can be used by the shell
-to recognize when the here document is finished.
+won't otherwise appear in the input.
+The shell can use it
+to recognize the end of the here document.
 By convention, many users specify the end
 of a here document with the string EOF, or E-O-F,
 to indicate
@@ -1724,7 +1725,7 @@ to your intended result as the first file on the
 .CW diff
 command line.
 This minimizes the size of the
-editing script that is produced.
+editing script produced.
 .Li
 After you have corrected the editing script
 so that it makes only the changes
@@ -1792,19 +1793,19 @@ of the shell that many people are unaware of.
 .page 360
 .PP
 If you enclose a semicolon-separated list of commands in
-parentheses, the standard output of all of the commands
-are combined, and can be redirected together.
+parentheses, it combines the standard output of all of the commands,
+and you can redirect them together.
 The immediate application is that, if you type:
 .Ps
 cat script1 script2 script3; echo '1,$p' | ex - oldfile
 .Pe
 .LP
-the results of the
+it sends the results of the
 .CW cat
-command is sent, as usual, to
-standard output, and only the results of
+command, as usual, to standard output,
+and pipes only the results of
 .CW echo
-is piped to
+to
 .CW ex .
 However, if you type:
 .Ps
@@ -1824,8 +1825,9 @@ Not only is it a line
 editor rather than a screen editor,
 but it takes the process
 one step further:
-it is a \(lqnoninteractive\(rq line editor.
-It can only be used with editing scripts.
+it is a \(lqnon-interactive\(rq line editor.
+You can only use it with editing scripts,
+although you can often define those scripts on the command line.
 It was developed in 1978 as an extension to
 .CW ed
 for three specific cases
@@ -1847,9 +1849,9 @@ in one pass through the input
 .LP
 All of these are still good reasons for using
 .CW sed .
-But these cases can be solved
-by the scripting ability of
-.CW ex
+But you can solve these cases
+with the scripting ability of
+.CW ex ,
 that we have already looked at.
 Why learn yet another editor?
 .PP
@@ -2125,10 +2127,10 @@ prefix to make the edits global,
 applies the first line in the script to the first line in the
 file, and then goes to the second line, to which it applies
 the second line in the script.
-No edits are performed on the third line.
+It performed no edits on the third line,
 .page 363
-The contents of the buffer are printed to standard output by
-the final line in the script.
+and the final line in the script
+printed the contents of the buffer to standard output.
 This is
 analogous to what would happen if you issued the same
 commands manually in
@@ -2164,11 +2166,11 @@ that gave us the annoying second copy of the input.
 .PP
 There are also some special added commands that support
 .CW sed 's
-noninteractive operation.
+non-interactive operation.
 We get to these commands in due course.
 However, in some ways, the special commands are
 easier to learn than the familiar ones.
-The cautionary example shown was intended to underline
+The cautionary example shown underlines
 the potential for confusion when commands that
 look identical produce very different results.
 .
@@ -2299,9 +2301,9 @@ To set the stage for this script,
 we need to turn back briefly
 to typesetting.
 On a typewriter-like device (including a CRT),
-an em dash is typically typed as a pair of hyphens (--).
+a pair of hyphens (--) typically represent an em dash.
 .ix em dash
-In typesetting, it is printed as a single, long dash (\[em]).
+Typesetters and laser printers print a single, long dash (\[em]).
 The
 .CW troff
 program provides a special character name for the em dash,
@@ -2327,7 +2329,7 @@ in the string
 .CW \e[em]
 because the backslash has meaning to
 .CW sed
-.\" original: as well at to
+.\" original: "as well at to"
 as well as to
 .CW troff ,
 and
@@ -2563,8 +2565,8 @@ program's
 .CW b
 .I branch ) (
 command allows you to transfer control
-to another line in the script
-that is marked with an optional label.
+to another line in the script,
+marked with an optional label.
 Using this feature, we could write the previous script like this:
 .Ps
 /^\\.ES/,/^\\.EE/bend
@@ -2593,7 +2595,7 @@ That is the form we use from now on.
 .PP
 The
 .CW b
-command is designed for flow control within the script.
+command supports flow control within the script.
 It allows you to create subscripts that only apply
 to lines matching certain patterns
 and do not apply elsewhere.
@@ -2632,9 +2634,10 @@ So, for example, we can write:
 /^.G1/,/^.G2/b
 .Pe
 .LP
-In addition, the quotation mark is used as part of
-.CW troff 's
-own comment syntax
+In addition,
+.CW troff
+uses the quotation mark is as part of
+its own comment syntax
 .CW \e" "" (
 begins a comment), so we don't want to
 change quotation marks on lines beginning with either a
@@ -2660,7 +2663,7 @@ to that one line, then goes to the next line.
 .Le
 .RE
 .LP
-When a branch dependent on a pattern match is encountered,
+When it encounters a branch dependent on a pattern match,
 it means that if a line that matches the pattern is read into
 the buffer, the branch command skips the relevant portion
 of the script
@@ -2705,7 +2708,9 @@ you can reverse the sense of a branch by combining it with
 /^\\.ES/,/^\\.EE/!b
 .Pe
 .LP
-When the first line in the script is applied to each line in
+When
+.CW sed
+applies the first line in the script to each line in
 the input, it says:
 \(lqDoes the line match the pattern?
 No? Branch to the end of the script.
@@ -2783,8 +2788,8 @@ generated by the carriage return key to a linefeed
 on input.
 (That is, when you type a
 carriage return when editing a file,
-what is actually stored is a linefeed).
-On output, the linefeed is mapped to both
+UNIX utilities actually store a linefeed).
+On output, the system maps the linefeed to both
 characters\(emthat is, a
 \f[CW]^\fP\f[I]J\fP
 in a file actually is output to
@@ -2793,7 +2798,7 @@ the terminal as a carriage return/linefeed pair
 .FE
 Terminate insert mode by typing a period
 at the start of a line,
-'followed immediately by a carriage return.
+followed immediately by a carriage return.
 In
 .CW sed ,
 you must instead type a backslash
@@ -2814,9 +2819,9 @@ followed by a nonprinting character-a newline.
 .page 370
 .LP
 appends the five lines shown in the example
-following line\~1 in the file to which the
+following line\~1 in any file that you run the
 .CW sed
-script is applied.
+script on.
 The insert ends on the fifth line, when
 .CW sed
 encounters a newline that is
@@ -2861,8 +2866,10 @@ For example:
 does not print if a line containing
 .I pattern
 is found but
+.CW sed
+did not replace
 .I oldstring
-was not replaced with
+with
 .I newstring .
 .Le
 .RE
@@ -2873,8 +2880,8 @@ a line of the form:
 s/\fIoldstring\fP/\fInewstring\fP/p
 .Pe
 .LP
-is unrestricted\(emit matches every line in
-the file\(embut you only
+matches every line in the file,
+but you only
 want to print the result of successful substitutions.
 .PP
 Using
@@ -2887,7 +2894,7 @@ facility with the ability to select not
 just single lines but larger blocks of text.
 .PP
 For example, you could create a simple online
-quick-reference document, in which topics are delineated by
+quick-reference document, where topics have
 an initial heading and a distinct terminating string, as in
 the following abbreviated example:
 .Ps
@@ -2926,15 +2933,15 @@ pattern=$*
 sed -n "/$pattern/,/%%%%/p" alcuin_online
 .Pe
 .LP
-(The entire argument list supplied to the command
+This assigns the entire argument list
 .CW $* ) (
-is assigned to the variable
+to the variable
 .CW pattern ,
-so that the user can type a
-string including spaces without having to type quotation marks).
+so you can type a
+string including spaces without having to type quotation marks.
 .PP
-We'll give an example that is perhaps a bit more realistic.
-Consider that when you are developing macros
+Our next example is perhaps more realistic.
+When you are developing macros
 for use with an existing package,
 you may often need to consult
 macros in the package you are either using
@@ -2958,6 +2965,7 @@ esac
 sed -n -e "/^\\.de *$mac/,/^\\.\\.$/p" $file
 done
 .Pe
+.\" XXX test: is this where non-groff *roffs store their macros?
 .LP
 This script has some features worth mentioning.
 First, it does not assume the name of a macro
@@ -2971,7 +2979,7 @@ package uses a space, but
 and
 .CW man
 do not.
-This is the reason
+This is why
 the search pattern includes a space followed by an asterisk
 (this pattern matches zero or more spaces).
 If you are using
@@ -3118,8 +3126,8 @@ CHAPTER  13 Let the Computer Do the Dirty Work
 .Pe
 .LP
 Because the command can be run on a series of files or
-\(lqchapters,\(rq an outline for an entire book can be produced in
-a matter of seconds.
+\(lqchapters,\(rq you can produce an outline for an entire book
+in a matter of seconds.
 We could easily adapt this script for
 .CW ms
 or
@@ -3144,9 +3152,8 @@ last line of your script:
 /\fIpattern\fP/q
 .Pe
 .LP
-After the line matching
-.I pattern
-is reached,
+After reaching the line matching
+.I pattern ,
 .CW sed
 terminates the script.\**
 .FS
@@ -3158,8 +3165,8 @@ writes its edits back to the original file (like our
 shell script shown previously).
 After
 .CW q
-is executed, no further output is produced.
-It should not be used in any case where
+executes, it produces no further output.
+Avoid using it in any case where
 you want to edit the front of the file and pass the remainder
 through unchanged.
 Using
@@ -3336,9 +3343,9 @@ command allows you to deal with this kind of problem using
 .CW sed .
 This command temporarily \(lqjoins\(rq the current line
 with the next for purposes of a pattern match.
-The position of the newline in the combined line
-can be indicated by the escape sequence
-.CW \en .
+Use the escape sequence
+.CW \en
+to indicate the position of the newline in the combined line.
 In this case, then, we could solve the
 problem with the following two-line
 .CW sed
@@ -3354,9 +3361,7 @@ We search for a particular pattern and, after we find it,
 The next substitution applies to the combined line.
 .PP
 Useful as this solution was,
-the number of cases when
-you know exactly where in the input a newline falls
-are limited.
+you usually won't know exactly where in the input a newline falls.
 Fortunately,
 .CW sed
 goes even further,
@@ -3383,16 +3388,16 @@ we've already made about how
 works.
 .page 376
 .PP
-The operations of
+We can explain the operations of
 .CW sed
-can be explained, somewhat fancifully,
+somewhat fancifully,
 in terms of an extremely deliberate scrivener or amanuensis
 toiling to make a copy of a manuscript.
 His work is bound
 by several spacial restrictions:
-the original manuscript is displayed in one room;
+the original manuscript is in one room;
 the set of instructions for copying
-the manuscript are stored in a middle room;
+the manuscript are in a middle room;
 and the quill, ink, and folio are set up in a third room.
 The original manuscript,
 as well as the set of instructions,
@@ -3472,15 +3477,16 @@ or two patterns specified:
 .RS
 .Ls B
 .Li
-If no pattern is specified,
+If there is no pattern,
 he follows the same procedure for each line.
 .Li
 If there is only one pattern,
 he follows the procedure
 for any line matching the pattern.
 .Li
-If a pattern is followed by a
-.CW ! ,
+If a
+.CW !
+follows the pattern,
 then he follows the procedure
 for all lines that do
 .I not
@@ -3506,13 +3512,13 @@ to match the second pattern.
 He interprets the second pattern
 as pattern!, so he follows the procedure
 only if there is no match.
-When the second pattern is matched, he starts
+When the second pattern matches, he starts
 looking again for the first pattern.
 .PP
 Each procedure contains one or more commands or
 .I actions .
-Remember, if a pattern is specified with a procedure,
-the pattern must be matched before the procedure is executed.
+Remember, if you specify a pattern with a procedure,
+a line must match the pattern before it executes the procedure.
 We have already shown many of the usual commands that are
 similar to other editing commands.
 However, there are several highly unusual commands.
@@ -3521,7 +3527,7 @@ For instance, the
 .CW N
 command tells the scrivener to get another line,
 adding it to the same piece of paper.
-The scrivener can be instructed to \(lqhold\(rq
+The scrivener can, if instructed, \(lqhold\(rq
 onto a single piece of scrap paper.
 The
 .CW h
@@ -3573,8 +3579,8 @@ program that searches for a particular phrase
 that might be split across two lines.
 .PP
 As powerful as regular expressions are,
-there is a limitation:
-a phrase split across two lines is not matched.
+they cannot match
+a phrase split across two lines.
 As we've shown, even though you can specify a newline,
 you have to know which two words the newline lies between.
 Using
@@ -3641,7 +3647,7 @@ command
 sends control back to the top of the list of instructions, so
 .CW sed
 reads another line into the pattern space,
-because no further editing is attempted
+because it attempts no further editing
 \(lqon the corpse of a deleted line\(rq
 (to use the phrasing of the original
 .CW sed
@@ -3703,8 +3709,8 @@ when it reaches the bottom of its instruction list.
 Last, this program always prints matching lines
 in pairs, even when the search string is found
 in its entirety on a single line of input.
-We need to match the pattern before each new line
-of input is paired with the previous line.
+We need to match the pattern before pairing each new line
+of input with the previous line.
 .PP
 Here's a generalized version of this
 .CW sed
@@ -3775,7 +3781,7 @@ The delete action passes control back to the top,
 where the N command appends
 the next line to the previous line.
 .PP
-Here's the result when the program is run on this section:
+Here's the result when the program is run on a previous version of this section:
 .Ps
 $ \f(CBphrase "the procedure is followed" sect3\fP
 If a pattern is followed by a \\f(CW!\\fP, then the procedure
@@ -3879,7 +3885,9 @@ shows the offending lines in context, and then uses
 .CW sed
 to make the corrections.
 Because many documents contain technical terms, proper names,
-and so on that are flagged as errors, the script also
+and so on that
+.CW spell
+flags as errors, the script also
 creates and maintains a local dictionary file of exceptions
 that should not be flagged as spelling errors.
 .PP
@@ -3891,11 +3899,12 @@ to which it was submitted by Mike Elola.
 The script
 as originally published contained several errors, for which we
 submitted corrections.
-The following script, which incorporates
-those corrections, was published in the January 1986 issue,
-and is reprinted with permission of
+.I "UNIX World"
+published the following script, which incorporates
+those corrections, in the January 1986 issue.
+This script is reprinted with permission of
 .I "UNIX World" .
-(Actually, we've added a few further refinements since
+(We've added a few further refinements since
 then, so the script is not exactly as published).
 .PP
 Because the contents of the script become clearer after you
@@ -3974,8 +3983,8 @@ Now let's look at the script.
 Because it is more complex than
 anything we have looked at so far,
 we have printed line numbers in the margin.
-These numbers are not part of the script but
-are used as a reference in the commentary that follows.
+These numbers are not part of the script, but
+we use them as a reference in the commentary that follows.
 The indentation of nested loops and so forth
 makes the program much easier to read.
 .Ps
@@ -4092,12 +4101,13 @@ The
 .CW echo
 command prints the prompt, and
 .CW read
-assigns whatever is typed in response
+assigns whatever you type in response
 (up to a carriage return) to a variable.
-This variable can then be used in the script.
+This variable is then available for use in the script.
 .IP
-The lines shown here prompt for the name of the local dictionary
-file, and, if none is supplied, use a default dictionary
+The lines shown here prompt for
+the name of the local dictionary file.
+If you don't give a name, the script uses a default dictionary
 in the current directory called
 .CW dict .
 In the sample run, we
@@ -4107,20 +4117,20 @@ is set to
 .CW dict .
 .IP 9
 If this is the first time the script has been run,
-there is probably no local dictionary file, and one must be
-created.
+there is probably no local dictionary file,
+and it creates one.
 The
 .CW touch
 command is a good way to do this because
 if a file already exists, it updates the access
-time that is associated with the file (as listed by
+time associated with the file (as listed by
 .CW "ls -l" ).
 If the file does not exist, however, the
 .CW touch
-command creates one.
+command creates it.
 .IP
-Although this line is included in the script as a sanity check,
-so that the script works correctly the first time,
+Although the script includes this line as a sanity check,
+so it works correctly the first time,
 you should create the local dictionary manually, at least
 for large files.
 The
@@ -4132,20 +4142,24 @@ The
 script
 handles the job of adding these words to a local dictionary,
 but doing this interactively can be quite time-consuming.
-It
-is much quicker to create a base dictionary for a document by
-redirecting the output of
+To create a base dictionary for a document,
+redirect the output of
 .CW spell
-to the dictionary, then editing
+to the dictionary, then edit
 the dictionary to
 .I remove
 authentic spelling errors and leave
 only the exception list.
-The errors can then be corrected with
+Then,
 .CW proof
+can then correct errors 
 without the tedium of endlessly repeating
 .CW n
 for words that are really not errors.
+.ig
+XXX this is redundant with the previous paragraph;
+XXX preserving the original in case I missed something.
+XXX -- LK 20261123
 .IP
 If you use this script, you should run
 .CW spell
@@ -4156,6 +4170,7 @@ at that time.
 Subsequent runs of
 .CW proof
 for later drafts are short and to the point.
+..
 .IP 10-14
 In these lines, the script sets up some variables,
 in much the same way as we've seen before.
@@ -4184,11 +4199,11 @@ but it is still worthy of note because it may take a while
 to remember.
 The output of a command enclosed in backquotes
 .CW `` ) (
-can be substituted for the argument list of another
+can become the argument list of another
 command.
 That is what is happening here; the output of the
 .CW spell
-command is used as the pattern list of a
+command becomes the pattern list of a
 .CW for
 loop.
 .IP 17-18
@@ -4214,8 +4229,9 @@ pattern-matching characters
 and
 .CW $
 (beginning and end of line,
-respectively), so that only whole words in the dictionary
-are matched.
+respectively), so
+.CW grep
+matches only whole words in the dictionary.
 Without these anchors, the presence of the word
 .CW ditroff
 in the list would prevent the discovery of misspellings like
@@ -4242,16 +4258,16 @@ multiple occurrences of a string, they must all
 be changed or left alone as a set.
 There is no provision for making individual edits.
 .IP 26-48
-After a word is offered as an error, you have the
+After the script offers a word as an error, you have the
 option to correct it or leave it alone.
 The script needs to
-keep track of which words fall into each category, because words
-that are not corrected may need to be added to the dictionary.
+keep track of which words fall into each category,
+because words you do not correct may need to be added to the dictionary.
 .IP
-If you do want to make a correction, you type it in.
+If you do want to make a correction, type it in.
 The variable
 .CW correction
-is now nonzero and can be used as
+is now nonzero and you can use it as
 the basis of a test
 .CW "test -n" ). (
 If you've typed in a correction,
@@ -4259,7 +4275,7 @@ If you've typed in a correction,
 first checks the files on the command line to see which
 ones (there can be more than
 .page 386
-one) can be corrected.
+one) you can correct.
 .CW "grep -l" "" (
 just gives the names of
 files in which the string is found into the variable
@@ -4275,7 +4291,7 @@ correction first, rather than making any edits.
 option causes
 .CW sed
 not to print the entire file on standard output, but
-only to print lines that are explicitly requested for printing
+only to print lines explicitly requested for printing
 with a
 .CW p
 command).
@@ -4294,12 +4310,12 @@ only we are making an edit at the same time.
 .IP 37-42
 If the user approves the correction,
 .CW sed
-is used once again, this time to actually make the edit.
+makes the edit.
 You should recognize this part of the script.
-Remember, it is essential in this application to enclose
+Remember, you need to enclose
 the expression used by
 .CW sed
-in quotation marks.
+in quotation marks in this application.
 .IP 50-84
 If you've understood the previous part of the shell
 script, you should be able to decipher this part, which adds
@@ -4313,9 +4329,9 @@ list into carriage returns.
 They can then be printed in five tab-separated columns by
 .CW pr .
 Study this section of the program until you do,
-because it is an excellent example of how UNIX programs that
+because it is an excellent example of how to use UNIX programs that
 appear to have a single, cut-and-dry function (or no clear
-function at all to the uninitiated) can be used in unexpected
+function at all to the uninitiated) in unexpected
 but effective ways.
 .ix %end [proof] shell~script %key proof shell script
 .ix %end proofreading, shell~script~for

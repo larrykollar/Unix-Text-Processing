@@ -16,7 +16,7 @@ process of writing
 when you begin to use a word processor.
 .PP
 The most important features of a computer program for writers
-are the ability to remember what is typed,
+are the ability to remember what you typed,
 and the ability
 to enter only the changes when revising a draft.
 For writers of a previous generation,
@@ -73,10 +73,10 @@ If you are writing a structured document
 such as a technical manual,
 your outline points become the headings in your document.
 If you are writing a free-flowing work,
-they can be subsumed gradually in the text
+you can gradually absorb them into the text
 as you flesh them out.
 In either case, you can write in small segments
-that can be moved as you reorganize your ideas.
+that you can move as you reorganize your ideas.
 .ix %end word~processors, influence~on writing~process
 .PP
 .ix %begin word~processors, characteristics~of
@@ -122,13 +122,13 @@ that echoes the characters you type,
 is analogous to a sheet of paper.
 But the workspace of a word processor
 is not so unambiguous as a sheet of paper wound into a typewriter,
-that may be added neatly to the stack of completed work when
-finished, or torn out and crumpled as a false start.
+that you add to the stack of completed work when
+finished, or throw it out as a false start.
 From the computer's point of view,
 .page 3
 your workspace is a block of memory, called a
 .I buffer ,
-that is allocated when you begin a
+allocated when you begin a
 word-processing session.
 The buffer is a temporary holding area
 for storing your work,
@@ -201,7 +201,7 @@ are missing from these programs.
 Long before word processors became popular,
 programmers used another class of programs called
 .I "text editors" .
-Text editors were designed chiefly
+Text editors are chiefly
 for entering computer programs,
 not text.
 They were designed for use by computer
@@ -236,7 +236,7 @@ that word processing software cannot match.
 Before you can get the benefits of word processing,
 there is a lot to learn.
 .PP
-Editing operations are performed by issuing commands.
+You perform editing operations by issuing commands.
 Each word-processing system has its own unique set of commands.
 At a minimum, there are commands to
 .RS
@@ -290,14 +290,14 @@ using either the arrow keys or the mouse
 .RE
 .LP 0
 When you begin a new document, the first line of text is the
-first line in the window, and the cursor is positioned on
+first line in the window, and the editor positions the cursor on
 the first character.
 If you open an existing document,
 the word processor may remember where
-you had positioned the cursor,
+you last positioned the cursor,
 and return to that spot.
 Scrolling commands change which lines
-are displayed in the window by moving forward or backward
+it displays in the window, by moving forward or backward
 through the document.
 Cursor positioning commands allow you
 to move up and down to individual lines, and along lines to
@@ -395,7 +395,7 @@ writers want as much freedom as they can get.
 Text editors were developed before word processors
 (in the rapid evolution of computers),
 and have continued to evolve.
-The oldest editors were originally designed for printing terminals,
+The oldest editors used printing terminals,
 not large LCD screens
 with sophisticated graphic user interfaces (GUI)
 that word processors and other applications now use.
@@ -479,11 +479,10 @@ UNIX line editors such as
 and
 .CW sed
 give additional
-capabilities not found in word processors\c
-\(em\c
+capabilities not found in word processors,
 .page 6
 such as the ability to write
-a script of editing commands that can be applied to multiple
+a script of editing commands that you can apply to multiple
 files.
 Such editing scripts open new ranges of capability to
 the writer.
@@ -502,7 +501,7 @@ Reports and more complex documents,
 such as technical manuals or books,
 require even greater attention to formatting.
 The format of a document
-conveys how information is organized,
+conveys how it organizes information,
 assisting in the presentation of ideas to a reader.
 This can be thought of as
 .I "shared context" .
@@ -535,7 +534,7 @@ by one or more programming languages.
 .PP
 Programmers also write reports and technical papers.
 Especially at AT&T
-(where UNIX was developed),
+(where UNIX originated),
 there was a great emphasis
 on document preparation tools
 to help the programmers and scientists of Bell Labs
@@ -560,8 +559,8 @@ that were formerly given to a human typesetter\c
 center the
 next line, indent five spaces, boldface this heading.
 .PP
-The text formatter most commonly used with the UNIX system
-is called
+The text formatter most commonly used
+with the UNIX system is
 .CW nroff .
 To use it, you must intersperse formatting
 instructions (usually one- or two-letter codes preceded by
@@ -611,7 +610,7 @@ key while
 typing the letter
 .I S ).
 For example, the following title line
-would be underlined when the document is printed:
+would be underlined when printing the document:
 .Ps
 ^SWord Processing with WordStar^S
 .Pe
@@ -624,8 +623,8 @@ construct?
 Text Processing with vi and nroff
 .Pe
 .LP 0
-The point, though, is that most word processors are oriented
-toward the production of short documents.
+The point, though, is that most word processors are designed
+to produce short documents.
 When you get beyond
 a letter, memo, or report, you start to understand that there
 is more to formatting.
@@ -653,7 +652,7 @@ be numbered sections that are further divided into three or
 four levels of subsections.
 .PP
 Document design seeks to accomplish across the entire document
-what is accomplished by the table of contents of a book.
+what the table of contents of a book accomplishes.
 It
 presents the structure of a document and helps the reader
 locate information.
@@ -678,15 +677,14 @@ especially one like
 .CW nroff
 that allows you to
 define repeated command sequences, or
-.I macros \c
-\(em\c
+.I macros \(em\c
 makes it easy:
-the style of a heading is defined once, and a code used
-to reference it.
-For example, a top-level heading might be
-specified by the code
+the macro defines the style of a heading,
+and the code that references it.
+For example, you might specify a top-level heading
+with the code
 .CW \.H1 ,
-and a secondary heading by
+and a secondary heading with
 .CW \.H2 .
 .page 8
 If you later decide to change the design,
@@ -699,12 +697,12 @@ and changing the format is a painful task.
 .Ah "Printing"
 .ix %begin printers (types~of)
 .LP
-The formatting capabilities of a word-processing system
-are limited by what can be output on a printer.
+Printers can limit
+the formatting capabilities of a word-processing system.
 For example, some printers cannot backspace
 and therefore cannot underline.
 For this discussion,
-we are considering three different classes
+we consider three different classes
 of printers: inkjet, laser printer, and phototypesetter.
 .PP
 .ix inkjet printers
@@ -734,17 +732,17 @@ or long printouts using continuous feed paper.
 .	\" -- Michael Hobgood
 .Ps
 .sp .5v
-This paragraph was printed with a dot-matrix printer.  It uses a print
-head containing 9 pins, which are adjusted to produce the shape of each
+A dot-matrix printer printed this paragraph.  It uses a print
+head containing 9 pins, which adjusted to produce the shape of each
 character.  More sophisticated dot-matrix printers have print heads
 containing up to 24 pins.  The greater the number of pins, the finer
-the dots that are printed, and the more possible it is to fool the eye
-into thinking it sees a solid character.  Dot matrix printers are also
+the dots printed, and the more possible it is to fool the eye into
+thinking it sees a solid character.  Dot matrix printers are also
 capable of printing out graphic displays.
 .Pe
 ..
 .ig
-.\" also removing this from UTP Revisited... are these even made now?
+.\" also removing this from UTP Revisited. -- LK
 .PP
 .ix letter-quality printers
 A
@@ -760,9 +758,9 @@ similar result.
 .ps 12
 .vs 14
 .sp 2p
-This paragraph was printed with a letter-
-quality printer.  It is essentially a
-computer-controlled typewriter and, like a
+This paragraph uses a letter-quality
+printer.  It is essentially a computer-
+controlled typewriter and, like a
 typewriter, uses a print ball or wheel
 containing fully formed characters.
 .ps 9
@@ -779,9 +777,9 @@ as for the final drafts of proposals and reports.
 .PP
 .ix [troff] formatter, used~with laser printers %key troff formatter, used with laser printers
 .ix laser printers
-A few years after
-.CW troff
-was introduced, inkjet and laser printers
+A few years after introducing
+.CW troff ,
+inkjet and laser printers
 that can produce near typeset quality output
 at a fraction of the cost made phototypesetters nearly obsolete.
 .	\" again, another simulated paragraph.
@@ -792,10 +790,9 @@ at a fraction of the cost made phototypesetters nearly obsolete.
 .ft B
 .ll 4.5i
 .sp 4p
-This paragraph was produced on a laser printer.
+A laser printer produced this paragraph.
 Laser printers produce
-high-resolution characters\c
-\(em\c
+high-resolution characters\(em\c
 300 to 2400 dots per inch\c
 \(em\c
 though they are not quite as finely formed as phototypeset
@@ -811,13 +808,13 @@ to take advantage of improved hardware capabilities.
 .ll
 .Pe
 .PP
-Until very recently, documents that needed a higher quality of
+In the past, documents that needed a higher quality of
 printing than that available with letter-quality printers were
 sent out for typesetting.
 Even if draft copy was word-processed,
 the material was often re-entered by the typesetter, although
-many typesetting companies can read the files created by
-popular word-processing programs and use them as a starting
+many typesetting companies read the files created by
+popular word-processing programs and used them as a starting
 point for typesetting.
 .page 9
 .Ps
@@ -843,7 +840,7 @@ but there are over 2400 dots per inch.
 .ft P
 .Pe
 .LP 0
-There are several major advantages to typesetting.
+Typesetting has several major advantages.
 The high resolution supports aesthetically pleasing type.
 The shape of the characters is much finer.
 You can mix styles
@@ -944,8 +941,8 @@ that might make a document more difficult
 for the reader than it needs to be.
 .PP
 Although many documents are written once and published or filed,
-there is also a large class of documents (manuals in particular)
-that are revised again and again.
+a large class of documents (manuals in particular)
+are revised again and again.
 Documents such as these
 require special tools for managing revisions.
 Writers can use
@@ -1025,9 +1022,9 @@ The craftsman develops the process of
 putting together a product,
 while an assembly worker follows a defined process.
 .PP
-After you are acquainted with the basic tools
+After you acquaint yourself with the basic tools
 available in UNIX
-and have spent some time using them,
+and spend some time using them,
 you can design additional tools
 to streamline your work
 and make you more productive.
@@ -1035,7 +1032,7 @@ To create these tools, you write scripts
 that use the resources of UNIX in special ways.
 There is a certain satisfaction
 that comes with taking control of the computer.
-It seems to reward careful thought.
+It rewards careful thought.
 .PP
 What programming means to us is,
 when we confront a problem
@@ -1043,7 +1040,7 @@ that submits only to tedium or brute force,
 we think of a way to get the computer to solve the problem.
 Doing this often means
 looking at the problem in a more general way
-and solving it in a way that can be applied again and again.
+and solving it in a way that you can apply again and again.
 .PP
 .ix Kernighan~and~Pike, {UNIX~Programming~Environment} %key Kernighan and~Pike, UNIX~Programming~Environment
 An important book on UNIX is
@@ -1062,7 +1059,7 @@ we are trying to apply this philosophy.
 Thus, this is a flexible system that
 gives the builders a feeling of breaking new ground.
 The UNIX text-processing environment
-is a system that can be tailored to
+is a system that you can tailor to
 the specific tasks you want to accomplish.
 In some instances,
 it can let you do just what a word processor does.

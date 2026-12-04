@@ -66,9 +66,9 @@ makes you a more productive writer.
 As we explain these basic concepts,
 using a tutorial approach,
 we demonstrate the broad capabilities of UNIX
-as an environment for text-processing.
-What you learn about UNIX in general
-can be applied to performing specific tasks
+as an environment for text processing.
+What you learn about UNIX in general,
+you can apply to performing specific tasks
 related to text-processing.
 .
 .Ah "The UNIX Shell"
@@ -103,11 +103,11 @@ most UNIX commands follow this general form:
 A
 .I command
 identifies a software program or utility.
-Commands are entered in lowercase letters.
+Most commands consist of lowercase letters.
 One typical command,
 .CW ls ,
 .ix [ls] command %key ls command
-lists the files that are available
+lists the files available
 in your immediate storage area, or
 .I directory .
 .PP
@@ -138,8 +138,7 @@ An
 .ix arguments, to~UNIX~commands
 can specify an expression or the name of a file
 on which the command is to act.
-Arguments may be required
-when you specify certain options.
+Certain options require arguments.
 You can specify more than one filename using special
 .I metacharacters
 (such as
@@ -258,7 +257,7 @@ In these programs,
 use a command to exit and return to the shell prompt.
 .PP
 The shell prompt
-signals that a command is finished
+signals that a command finished
 and you can enter another command.
 Familiarity with the power and flexibility of the UNIX shell
 is essential to working productively in the UNIX environment.
@@ -284,7 +283,7 @@ error messages (\c
 .ix errors, messages~from UNIX~commands
 The shell normally sends both types of output
 to the screen, with no distinction between them.
-They can be manipulated separately\c
+You can manipulate them separately, though\c
 \(em\c
 a feature we later put to good use.
 .PP
@@ -410,7 +409,7 @@ cat: todolist: not found
 .Pe
 .ix %end [cat] command %key cat command
 .ix %end output redirection
-The files we created are stored in our
+We create these files in our
 .I "current working directory" .
 .
 .Bh "Files and Directories"
@@ -422,7 +421,7 @@ directories perform the same function as file drawers
 in a paper file system:
 they organize files into more manageable groupings.
 The file system is hierarchical.
-A file system can be represented as an
+Many examples represent a file system as an
 inverted tree structure, with the
 .I "root directory"
 at the top.
@@ -433,12 +432,12 @@ that in turn contain other directories.\**
 .ix subdirectory
 .ix directories, sub-
 .FS
-*In addition to subdirectories,
+In addition to subdirectories,
 the root directory can contain other file systems.
 A file system is the skeletal structure of a directory tree,
 which is built on a hard drive,
 CD, DVD, or flash drive
-before any files or directories are stored on it.
+before storing any files or directories on it.
 A UNIX computer containing more than one disk,
 or a disk divided into several partitions,
 has multiple file systems.
@@ -466,9 +465,10 @@ is
 It is the location of Fred's account on the system.
 .ix home directory
 .ix directories, home
-When he logs in, his home directory
+When Fred logs in, his home directory
 is his current working directory.
-Your working directory is where you are currently located
+Your working directory is where you
+can access files without specifying a path,
 and changes as you move up and down the file system.
 .PP
 A
@@ -477,14 +477,14 @@ A
 specifies the location of a directory or file.
 An
 .I "absolute pathname"
-specifies where a file or directory
-is located off the root file system.
+specifies the location of a file or directory
+relative to the root file system.
 A
 .I "relative pathname"
-specifies the location of a file or directory in
-relation to the current working directory.
+specifies the location of a file or directory
+relative to the current working directory.
 .PP
-To find out the pathname of our current directory, enter
+To display the pathname of our current directory, enter
 .CW pwd .
 .ix [pwd] command %key pwd command
 .ix directories, printing current
@@ -540,10 +540,10 @@ memo
 In this example,
 .CW oldstuff
 is a relative pathname.
-That is, its location is specified in relation to
+That is, its location is relative to
 the current directory,
 .CW /home/fred .
-You could enter an
+You can enter an
 absolute pathname, as in the following example:
 .Ps
 $ \f[CB]ls /home/fred/oldstuff\fP
@@ -578,8 +578,8 @@ command without an argument returns you to your home directory.
 .Ps
 $ \f[CB]cd\fP
 .Pe
-When you log in, you are positioned in your home directory,
-which is thus your current working directory.
+When you log in, your home directory
+is your current working directory.
 The shell stores the name of your home directory
 in a variable that you can access
 by prefacing the name of the variable (\c
@@ -595,7 +595,7 @@ Thus:
 $ \f[CB]echo $HOME\fP
 /home/fred
 .Pe
-You could also use this variable in pathnames
+You can use this variable in pathnames
 to specify a file or directory in your home directory.
 .ix Bourne shell, variable~substitution
 .Ps
@@ -610,7 +610,7 @@ The command to create a directory is
 .ix [mkdir] command %key mkdir command
 .ix directories, creating
 .CW mkdir .
-An absolute or relative pathname can be specified:
+You can specify an absolute or relative pathname:
 .Ps
 $ \f[CB]mkdir /home/fred/reports\fP
 $ \f[CB]mkdir reports/monthly\fP
@@ -671,8 +671,9 @@ of a new or existing file as the last argument to
 .CW cp
 or
 .CW mv ,
-the file named in the first argument is copied,
-and the copy given the new name.
+it copies
+the file named in the first argument,
+and gives the new name to the copy.
 If the target file already exists,
 the copy overwrites it.
 If you give the name of a directory
@@ -748,8 +749,8 @@ tab (#);
 l lw (4i).
 owner#The user who created the file is its owner.
 group#T{
-A group to which you are assigned,
-usually consisting of users engaged in similar activities
+A group that you belong to.
+Groups usually consist of users engaged in similar activities
 and who need to share files among themselves.
 T}
 other#All other users on the system, the public.
@@ -757,8 +758,7 @@ other#All other users on the system, the public.
 .RE
 .PP
 Thus, you can set read, write, and execute permissions
-for the three levels of ownership.
-This can be represented as:
+for the three levels of ownership:
 .ig
 Michael Hobgood & I made an executive decision to
 tbl-ize this display. The problem is, groff 1.18
@@ -795,7 +795,7 @@ When you enter the command
 it displays information about the status of the file.
 You can see the file permissions,
 who owns the file,
-and with what group the file is associated.
+and the file's group designation.
 .Ps
 $ \f[CB]ls -l meet.306\fP
 -rw-rw-r-- 1 fred  techpubs  126  March 6  10:32  meet.306
@@ -846,7 +846,7 @@ and other (\c
 File permissions are important in UNIX,
 especially when you use a text editor
 to create and modify files.
-They can be used to protect information you have on the computer.
+You can use them to protect information you have on the computer.
 .ix %end files, permissions
 .
 .Ah "Special Characters"
@@ -906,7 +906,8 @@ The
 (\c
 .CW ; )
 separates multiple commands on the same command line.
-Each command is executed in sequence from left to right,
+The shell executes
+each command in sequence from left to right,
 one before the other.
 .Ps
 $ \f[CB]cd oldstuff;pwd;ls\fP
@@ -1018,10 +1019,10 @@ A message to friends
 .Pe
 .ix [mail] command %key mail command
 This command sends the mail message to three people whose names
-are defined in the
+you defined in the
 .CW friends
 environment variable.
-You can also assign pathnames to environment variables,
+You can also assign path names to environment variables,
 shortening the amount of typing:
 .Ps
 $ \f[CB]pwd\fP
@@ -1047,7 +1048,7 @@ as processing a stream of input
 and producing a stream of output.
 .ix standard input
 .ix standard output
-As we have seen, this stream can be redirected to a file.
+As we have seen, you can redirect this stream to a file.
 In addition, it can originate from or be passed to another command.
 .PP
 When you send the output of one command
@@ -1083,10 +1084,11 @@ The
 command counts the number of lines, words, and characters.
 .ix files, counting~characters~in
 .PP
-Any program that takes its input from another program,
+A
+.I filter
+is a program that takes its input from another program,
 performs some operation on that input,
-and writes the result to the standard output is called a
-.I filter .
+and writes the result to the standard output.
 Most UNIX programs work as filters.
 This is one reason UNIX programs
 do not print \(lqfriendly\(rq prompts
@@ -1184,9 +1186,9 @@ Part of the flexibility of UNIX
 is that anything you enter from the terminal
 can be put in a file and executed.
 To give a simple example,
-we'll assume that the last command example (\c
+we'll assume you stored the last command example (\c
 .CW grep )
-was stored in a file called
+in a file called
 .CW whoison :
 .Ps
 $ \f[CB]cat whoison\fP
