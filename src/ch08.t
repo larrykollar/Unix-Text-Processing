@@ -735,7 +735,7 @@ table headings and columns of data.
 .ix [tbl] preprocessor, headers %key tbl preprocessor, headers
 You can think of a table header as an extra row of data
 that may or may not have the same format as the actual data.
-If the format of the header is different, you must add another
+If the format of the header is different, add another
 line at the beginning of your format section to describe
 the header.
 .PP

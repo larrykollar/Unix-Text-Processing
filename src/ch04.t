@@ -325,7 +325,7 @@ as the typesetter reached the end of the line:
 The next word might fit exactly.
 .Li
 The next word might fit if the typesetter squeezed the words
-a little closer together.
+slightly closer together.
 .Li
 The next word could be hyphenated, with part put on the current 1ine
 and part on the next line.
@@ -1195,7 +1195,7 @@ and the
 formatter does not adjust partial lines at the ends of paragraphs.
 .PP
 The most noticeable aspect of the raw formatting
-is a little difficult to reproduce here, though we've tried.
+is difficult to reproduce here, though we've tried.
 .CW Nroff
 does not automatically allocate top or left margin.
 .
@@ -1448,7 +1448,7 @@ Follow the
 request we entered previously with
 .CW "\.ad l" .
 .PP
-Right-only justification may seem a little harder to find a use for.
+Right-only justification may seem harder to find a use for.
 Occasionally, you've probably seen ragged-left copy in advertising,
 but that's about it.
 However, it is also a good way
@@ -4700,8 +4700,8 @@ at the start of each source file, and omitting the command-line switch
 .CW -ms .
 (The
 .CW \.so
-request reads another file into the input stream, and when its contents
-have been exhausted, returns to the current file.
+request reads another file into the input stream,
+then returns to the current file.
 .ix [.so] request %key so request
 .ix [troff] formatter, [.so] request %key troff formatter, [.so] request
 Files can nest multiple

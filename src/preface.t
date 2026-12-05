@@ -57,7 +57,7 @@ Continued development,
 and in some cases complete re-writes,
 have eliminated many of the limitations
 present in 1987.
-In addition, many of the utilities
+In addition, some of the utilities
 described in this book
 have been released under open-source
 (or at least non-commercial use)
@@ -76,8 +76,7 @@ described later),
 .CW vi
 iMproved), under completely open-source licenses.
 In many cases,
-the originals have been updated
-to support some of the extensions provided by
+the originals now support some of the extensions provided by
 the independently created versions. 
 .PP
 Technical writing, as a profession,
@@ -235,7 +234,7 @@ the placement of every character on the page, as well as a
 large number of programming constructs that you can use to
 define custom formatting requests or macros.
 A number of macro
-packages have been developed to make the markup language easier
+packages make the markup language easier
 to use.
 These macro packages define commonly used formatting
 requests for different types of documents, set up default

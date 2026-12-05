@@ -1030,8 +1030,8 @@ its opposite is \fBcacography\fP.
 .SE
 .sp .8v
 .LP
-If the second argument is a word or phrase, you must
-supply the spacing:
+If the second argument is a word or phrase,
+supply the spacing like this:
 .Ps
 The ink pen has been replaced by a
 \&.I light " pen."

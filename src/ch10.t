@@ -377,7 +377,7 @@ description produces:
 .PS
 box ht .75 "Square One"
 .PE
-Even if a label does not contain blank spaces, you must
+Even if a label does not contain blank spaces,
 enclose it within double quotation marks.
 Each individually quoted item prints on a new line.
 .Ps

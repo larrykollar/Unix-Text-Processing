@@ -499,10 +499,10 @@ But if you write:
 the user can change the indent of all paragraphs
 by changing the value stored in number register
 .CW IN .
-Of course, for this to work,
-you must give a default value to the
+Of course, for this to work, the
 .CW IN
-register.
+register
+must have a default value.
 .PP
 In programming,
 .I initialization
@@ -624,7 +624,7 @@ then puts them into effect
 with individual formatting requests.
 .PP
 A number of the points shown in this initialization sequence
-can be a bit obscure,
+can be obscure,
 particularly those relating to trap positions
 for top and bottom margins.
 We'll return to the topic of page transitions shortly.
@@ -1018,7 +1018,7 @@ processing text outside a diversion.
 .ix %begin [troff] formatter, traps %key troff formatter, traps
 .ix %begin traps
 For the top of page trap to be executed on the first page,
-you must set the trap and define the top of page macro before
+set the trap and define the top of page macro before
 specifying any request that causes a break or initiates
 processing.
 You can test this with the sample macros by putting an

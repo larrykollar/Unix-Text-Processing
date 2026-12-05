@@ -321,7 +321,7 @@ mode.
 To insert lines of text,
 .ix [vi] editor, insert mode %key vi editor, insert mode
 .ix [vi] editor, inserting text %key vi editor, inserting text
-you must give a command to enter insert mode and then type away.
+give a command to enter insert mode and then type away.
 .PP
 Most commands consist of one or two characters.
 For example:
@@ -2503,7 +2503,7 @@ Use
 .CW ^G
 to display the line number to use in a command,
 or to orient yourself
-if you have been distracted from your editing session.
+if you get distracted from your editing session.
 .PP
 The
 .CW G

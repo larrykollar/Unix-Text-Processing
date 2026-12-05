@@ -724,7 +724,7 @@ at the end of the command
 because we would not expect more than one occurrence per line.
 .PP
 Actually, after you get used to this syntax,
-and admit that it is a little awkward,
+and admit that it is somewhat awkward,
 you may begin to like it.
 .
 .Ah "Pattern Matching"
@@ -1073,7 +1073,7 @@ The
 character is useful
 when you want to replay the entire search pattern and add to it.
 If you want to capture only part of the search pattern,
-you must use
+use
 .CW \e(
 and
 .CW \e)
@@ -1763,7 +1763,7 @@ The command:
 .LP
 reads in the contents of
 .CW phone
-after they have been passed through the
+after passing them through the
 .CW sort
 filter:
 .Ps
@@ -2706,7 +2706,7 @@ to undo the edit, and try again.
 Remember, the best way to define a complex
 .CW map
 is to do the edit once manually,
-writing down each keystroke that you must type.
+writing down each keystroke you type.
 .
 .Bh "Mapping Keys for Insert Mode"
 .ix function keys, mapping

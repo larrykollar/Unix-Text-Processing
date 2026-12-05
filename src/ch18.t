@@ -1696,7 +1696,7 @@ to think that
 .CW make
 isn't worth the bother.
 .PP
-However, with a little thought, you can get around this
+However, with some thought, you can get around this
 restriction.
 Instead of keeping the formatted output file, you can
 keep a zero-length file that you

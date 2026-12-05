@@ -2150,7 +2150,7 @@ argument to
 .CW .cf
 directly on standard
 output, without processing by
-.CW  ditroff  .
+.CW ditroff .
 .PP
 Unfortunately, there is a catch!
 PostScript is a page

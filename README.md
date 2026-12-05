@@ -33,7 +33,7 @@ In 2002,
 some members of the [GNU Troff](https://www.gnu.org/software/groff/)
 (*groff*) mailing list
 began transcribing the book and recreating the source code.
-It took a little over a year of manic activity,
+It took over a year of manic activity,
 punctuated by long naps,
 and we released "UTP Revival" in 2004.
 Modernizing the book ("UTP Revisited") is now under way.

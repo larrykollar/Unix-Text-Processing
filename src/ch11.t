@@ -36,7 +36,7 @@ text and code from a legacy UNIX system to a modern one,
 but most people now use Internet services
 to transfer data from one system to another.
 .PP
-UNIX has many standard programs, as a run-down of the table
+UNIX has many standard programs, as the table
 of contents for the
 .I "UNIX Reference Manual"
 demonstrates.
@@ -1380,7 +1380,7 @@ It shows each flagged word in context.
 Often, the words it flags are
 legitimate words or terms that the program does not
 recognize.
-You must cull out the proper nouns and other words
+Cull out proper nouns and other words
 .CW spell
 doesn't know about to arrive at a list of true misspellings.
 For instance, look at the results on this sample sentence:
@@ -1491,7 +1491,7 @@ and save any changes made to this point.
 To supply a local dictionary file
 of special words and terms
 specific to your site or application,
-you must first generate a word list
+generate a word list
 as described above.
 Output the list to a temporary file,
 then edit the file to keep only the words
@@ -2218,7 +2218,7 @@ $ \f(CBdiff3 test1 test2 test3\f(CW
 With the output of
 .CW diff3 ,
 it is easy to keep track of which file is which; however, the
-output is a little harder to decipher.
+output is harder to decipher.
 To bring these files into agreement,
 you have to add \[lq]apples\[rq] at the beginning of the third file;
 change line 3 of the second file to line 3 of the first file;
@@ -3257,7 +3257,7 @@ or
 .CW join
 programs operate on.
 You can use options to change the key field.
-You must sort the file in ascending ASCII sequence
+Sort the file in ascending ASCII sequence
 before sending it to
 .CW join.
 .Ps

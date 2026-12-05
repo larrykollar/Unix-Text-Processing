@@ -1570,7 +1570,7 @@ command writes the information to the file.
 There are four fields, separated by tabs.
 (In the Bourne shell, the escape sequence
 .CW \et
-produces a tab; you must use quotation marks to keep the
+produces a tab; use quotation marks to keep the
 backslash from being stripped off by the shell).
 .PP
 Here's what
@@ -2041,7 +2041,7 @@ and the sum of all orders.
 .PP
 We ignore the first two fields of each record.
 However, each record has a variable number of fields,
-depending upon how many titles have been ordered.
+depending upon how many titles were ordered.
 First, we check that the input record has
 at least three fields.
 Then a

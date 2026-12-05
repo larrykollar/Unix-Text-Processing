@@ -562,7 +562,7 @@ next line, indent five spaces, boldface this heading.
 The text formatter most commonly used
 with the UNIX system is
 .CW nroff .
-To use it, you must intersperse formatting
+To use it, intersperse formatting
 instructions (usually one- or two-letter codes preceded by
 a period) within your text, then pass the file through the
 formatter.

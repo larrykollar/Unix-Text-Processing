@@ -331,7 +331,7 @@ a page number appears in a header at the top of the page;
 .Li
 the address block still forms two long lines;
 .Li
-lines of input text have been filled, forming block paragraphs;
+the formatter filled lines of input text, forming block paragraphs;
 .Li
 the right margin is ragged, not justified as with
 .CW nroff ;
@@ -1426,7 +1426,7 @@ its opposite is \fBcacography\fP.
 .sp .8v
 .LP
 If you specify alternate arguments consisting of words or
-phrases, you must supply the spacing:
+phrases, supply the spacing like this:
 .Ps
 The ink pen has been replaced by a
 \&.I light " pen."
@@ -2663,7 +2663,7 @@ If the last argument is 1,
 the list item macro omits the blank line of space
 separating items.
 If you want to specify only this argument,
-you must specify either a value or a null value (\c
+specify either a value or a null value (\c
 .CW \(dq\(dq )
 for a
 .I "text indent" .
@@ -3637,7 +3637,7 @@ must be greater than or equal to
 and
 .CW Hu .
 The heading must be on a line by itself;
-therefore you must set a break in
+so you must set a break in
 .CW Hb
 for that level.
 The

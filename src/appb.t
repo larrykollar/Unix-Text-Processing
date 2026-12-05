@@ -2386,7 +2386,7 @@ If a command (or a sequence of commands) is set off by braces
 the first brace.
 .
 .Ch "Positioning between Objects"
-When referring to a previous object, you must use proper names.
+When referring to a previous object, use proper names.
 This can be done two ways:
 .ix	[pic] preprocessor, expressions %key pic preprocessor, expressions
 .poS

@@ -109,8 +109,8 @@ Steve Talbott of Masscomp originally developed it,
 based on the
 .CW ms
 macro package.
-These extensions have been extended and
-altered during several years of use in our technical writing
+We extended and
+altered it during several years of use in our technical writing
 and consulting business.
 Because we needed to produce technical manuals for a number
 of different clients, we needed a macro package that
@@ -1338,7 +1338,7 @@ To give the user some options with figure numbering,
 a second argument allows the user to turn it off entirely.
 In addition, for unnumbered sections,
 it omits the section number and hyphen.
-This involves a little juggling of strings
+This involves juggling strings
 and number registers (which is something you should
 get used to when you write macros).
 Notice that we use the string

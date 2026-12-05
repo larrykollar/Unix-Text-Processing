@@ -296,7 +296,7 @@ $ \f(CBmakedev B\fP             \fRCompile the bold font\fP
 .Ah "Font Usage Limitations"
 .LP
 You can use fonts other than the \(lqmounted\(rq fonts
-that have been listed in
+in
 .CW DESC .
 You can refer to any font the output device supports
 within a document,

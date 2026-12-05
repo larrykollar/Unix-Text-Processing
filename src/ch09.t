@@ -730,7 +730,7 @@ Some equations also require you to type chemical symbols like:
 ..
 Because
 .CW sup
-technically means a superscript on something, you must use a
+technically means a superscript on something, use a
 placeholder (a pair of double quotation marks) before the word
 .ix [eqn] preprocessor, quotation~marks %key eqn preprocessor, quotation marks
 .CW sup
@@ -1275,7 +1275,7 @@ as in:
 .EQ I
 2C sub o /D sup half
 .EN
-Creating a cube root or a higher root sign requires a little
+Creating a cube root or a higher root sign requires some
 imagination.
 You can think of a cube root sign, for example, as consisting of
 two parts: a superscript 3 (with nothing before it) and a
@@ -1287,7 +1287,7 @@ However, you can't type:
 because a
 .CW sup
 is a superscript on something.
-You must use a pair of double quotation marks as a placeholder for
+Use a pair of double quotation marks as a placeholder for
 .ix [eqn] preprocessor, square~root signs %key eqn preprocessor, square root signs
 .CW sup .
 For example:
@@ -1369,7 +1369,7 @@ part, although technically you can't have a
 .CW right
 without an accompanying
 .CW left .
-To get around this, you must type:
+To get around this, type:
 .Ps
 #left "" expression right )#
 .Pe
@@ -1670,7 +1670,7 @@ yields:
 .EQ I
 italic "cos(x)" + cos (x)
 .EN
-To print a literal quotation mark, you must escape it with a
+To print a literal quotation mark, escape it with a
 backslash character in the form
 .CW \e" .
 .

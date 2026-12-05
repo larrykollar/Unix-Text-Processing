@@ -2984,9 +2984,9 @@ the search pattern includes a space followed by an asterisk
 (this pattern matches zero or more spaces).
 If you are using
 .CW groff ,
-you must separate the macro name from the
+separate the macro name from the
 .CW \&.de
-request, so this applies only to the Plan9-based typesetters.
+request, because this applies only to the Plan9-based typesetters.
 .PP
 Second, we use the
 .CW -n

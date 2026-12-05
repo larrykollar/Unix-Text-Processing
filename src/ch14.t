@@ -341,7 +341,7 @@ macro renames an existing macro:
 \&.rn ^( H1  \\" Rename ^( to H1; easier to remember
 .Pe
 The old name no longer works.
-You must use the new name to invoke the macro.
+Use the new name to invoke the macro.
 .PP
 A good trick that you can
 .I sometimes
@@ -484,10 +484,10 @@ If you didn't enclose the phrase
 .I "make text stand out"
 in quotation marks, a single word,
 .I make ,
-would have been interpreted as the first argument, the next
+would be the first argument, the next
 word,
 .I text ,
-as the second argument, and so on.
+the second argument, and so on.
 This wouldn't cause a program error\(emthere is no
 requirement that arguments to a macro be used
 by that macro\(embut the unused arguments would
@@ -865,8 +865,8 @@ Outside a macro,
 you would use a single backslash.)
 Existing macro packages
 make extensive use of first of these conditions.
-It takes a little getting used to\(emit is not always
-obvious to new users what is being tested
+Study those examples\(emnew users
+may not immediately see what is being tested
 in an expression like:
 .Ps
 \&.if \e\enb
@@ -1719,7 +1719,9 @@ You can also
 or
 .I autodecrement
 a register whenever you interpolate its value.
-To make this work, you must supply two values to an initial
+To make this work, supply
+.I two
+values to an initial
 .CW .nr
 request: the starting value and the increment value.
 For example:
@@ -1986,7 +1988,7 @@ You could write the last line of the previous sequence:
 to append the day and year to whatever value had been
 stored into
 .CW MO .
-Here, this is a little contrived\[em]you should
+Here, this is somewhat contrived\[em]you should
 maintain the month and the date in separate strings.
 However, we use the technique of appending to a string
 appropriately in the definition of a macro to produce
@@ -2405,7 +2407,7 @@ were in this environment.
 .sp .8v
 .PP
 Environments are very powerful and versatile.
-The previous example could have been handled
+The previous example could be handled
 more appropriately with a macro.
 However,
 there are tasks that are best handled
@@ -2596,12 +2598,12 @@ There are several tools that you can use in debugging macros.
 First, and most obviously,
 you can look carefully at the output.
 Try to reconstruct the sequence of instructions and text
-that was executed
+executed
 to produce the (presumably) undesirable result.
 Often, this is all you need to do\(emthink
 like a text formatter,
-and go through the requests that have been executed,
-in the order that they are executed.
+and go through the executed requests
+in order.
 .PP
 Many problems stem from an incorrect understanding
 of the action of one of the requests or escape sequences,
